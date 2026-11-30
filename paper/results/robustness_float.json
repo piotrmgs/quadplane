@@ -1,0 +1,3332 @@
+{
+  "script": "robustness_float.py",
+  "environment": {
+    "quadplane": "1.1.0",
+    "python": "3.13.18",
+    "sympy": "1.14.0",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "seed": 20261130,
+  "maps_per_orbit": 100,
+  "boundary": [
+    {
+      "A": "f1",
+      "B": "f2",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 0.0001,
+      "largest_eps_with_B": 1e-05,
+      "uncertain_from_to": [
+        2e-05,
+        5e-05
+      ],
+      "uncertain_values": 2,
+      "other": []
+    },
+    {
+      "A": "f1_0",
+      "B": "f2",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 5e-09,
+      "largest_eps_with_B": 5e-11,
+      "uncertain_from_to": [
+        1e-10,
+        2e-09
+      ],
+      "uncertain_values": 5,
+      "other": []
+    },
+    {
+      "A": "f1",
+      "B": "f3",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 2e-09,
+      "largest_eps_with_B": 5e-11,
+      "uncertain_from_to": [
+        1e-10,
+        1e-09
+      ],
+      "uncertain_values": 4,
+      "other": []
+    },
+    {
+      "A": "f3",
+      "B": "f4",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 5e-08,
+      "largest_eps_with_B": 5e-10,
+      "uncertain_from_to": [
+        1e-09,
+        2e-08
+      ],
+      "uncertain_values": 5,
+      "other": []
+    },
+    {
+      "A": "f2",
+      "B": "f5",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 1e-06,
+      "largest_eps_with_B": 2e-08,
+      "uncertain_from_to": [
+        5e-08,
+        5e-07
+      ],
+      "uncertain_values": 4,
+      "other": []
+    },
+    {
+      "A": "f5",
+      "B": "f6",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 5e-08,
+      "largest_eps_with_B": 1e-09,
+      "uncertain_from_to": [
+        2e-09,
+        2e-08
+      ],
+      "uncertain_values": 4,
+      "other": []
+    },
+    {
+      "A": "f7",
+      "B": "f8",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 1e-09,
+      "largest_eps_with_B": 2e-11,
+      "uncertain_from_to": [
+        5e-11,
+        5e-10
+      ],
+      "uncertain_values": 4,
+      "other": []
+    },
+    {
+      "A": "f7",
+      "B": "f9",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 1e-09,
+      "largest_eps_with_B": 2e-11,
+      "uncertain_from_to": [
+        5e-11,
+        5e-10
+      ],
+      "uncertain_values": 4,
+      "other": []
+    },
+    {
+      "A": "f9",
+      "B": "f10",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 5e-07,
+      "largest_eps_with_B": 1e-08,
+      "uncertain_from_to": [
+        2e-08,
+        2e-07
+      ],
+      "uncertain_values": 4,
+      "other": []
+    },
+    {
+      "A": "f10",
+      "B": "f11",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 5e-07,
+      "largest_eps_with_B": 1e-08,
+      "uncertain_from_to": [
+        2e-08,
+        2e-07
+      ],
+      "uncertain_values": 4,
+      "other": []
+    },
+    {
+      "A": "f13",
+      "B": "f15",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 2e-09,
+      "largest_eps_with_B": 5e-11,
+      "uncertain_from_to": [
+        1e-10,
+        1e-09
+      ],
+      "uncertain_values": 4,
+      "other": []
+    },
+    {
+      "A": "f14",
+      "B": "f15",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 5e-07,
+      "largest_eps_with_B": 5e-09,
+      "uncertain_from_to": [
+        1e-08,
+        2e-07
+      ],
+      "uncertain_values": 5,
+      "other": []
+    },
+    {
+      "A": "f12",
+      "B": "f16",
+      "eps": [
+        0.5,
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01,
+        0.005,
+        0.002,
+        0.001,
+        0.0005,
+        0.0002,
+        0.0001,
+        5e-05,
+        2e-05,
+        1e-05,
+        5e-06,
+        2e-06,
+        1e-06,
+        5e-07,
+        2e-07,
+        1e-07,
+        5e-08,
+        2e-08,
+        1e-08,
+        5e-09,
+        2e-09,
+        1e-09,
+        5e-10,
+        2e-10,
+        1e-10,
+        5e-11,
+        2e-11,
+        1e-11,
+        5e-12,
+        2e-12,
+        1e-12,
+        5e-13,
+        2e-13,
+        1e-13,
+        5e-14,
+        2e-14,
+        1e-14,
+        5e-15,
+        2e-15,
+        1e-15,
+        5e-16,
+        2e-16,
+        1e-16
+      ],
+      "outcomes": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B",
+        "B"
+      ],
+      "smallest_eps_with_A": 2e-10,
+      "largest_eps_with_B": 5e-12,
+      "uncertain_from_to": [
+        1e-11,
+        1e-10
+      ],
+      "uncertain_values": 4,
+      "other": []
+    }
+  ],
+  "tangent_family_values_of_eps_checked": 48,
+  "perturbation": {
+    "f1": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "unperturbed": 100
+      },
+      "1e-09": {
+        "unperturbed": 100
+      },
+      "1e-08": {
+        "unperturbed": 100
+      },
+      "1e-07": {
+        "unperturbed": 100
+      },
+      "1e-06": {
+        "unperturbed": 100
+      },
+      "1e-05": {
+        "unperturbed": 100
+      },
+      "1e-04": {
+        "unperturbed": 100
+      },
+      "1e-03": {
+        "unperturbed": 99,
+        "perturbed": 1,
+        "perturbed_generic": 1
+      },
+      "1e-02": {
+        "unperturbed": 97,
+        "perturbed": 3,
+        "perturbed_generic": 3
+      },
+      "1e-01": {
+        "unperturbed": 96,
+        "perturbed": 4,
+        "perturbed_generic": 4
+      }
+    },
+    "f1_0": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "unperturbed": 100
+      },
+      "1e-09": {
+        "unperturbed": 100
+      },
+      "1e-08": {
+        "unperturbed": 100
+      },
+      "1e-07": {
+        "unperturbed": 100
+      },
+      "1e-06": {
+        "unperturbed": 100
+      },
+      "1e-05": {
+        "unperturbed": 100
+      },
+      "1e-04": {
+        "unperturbed": 99,
+        "perturbed": 1,
+        "perturbed_generic": 1
+      },
+      "1e-03": {
+        "unperturbed": 95,
+        "perturbed": 5,
+        "perturbed_generic": 5
+      },
+      "1e-02": {
+        "unperturbed": 90,
+        "perturbed": 10,
+        "perturbed_generic": 10
+      },
+      "1e-01": {
+        "perturbed": 38,
+        "perturbed_generic": 38,
+        "unperturbed": 62
+      }
+    },
+    "f2": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "unperturbed": 50,
+        "uncertain": 50
+      },
+      "1e-09": {
+        "uncertain": 88,
+        "perturbed": 9,
+        "perturbed_generic": 9,
+        "unperturbed": 3
+      },
+      "1e-08": {
+        "uncertain": 14,
+        "perturbed": 85,
+        "perturbed_generic": 85,
+        "unperturbed": 1
+      },
+      "1e-07": {
+        "perturbed": 99,
+        "perturbed_generic": 99,
+        "uncertain": 1
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f3": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "unperturbed": 59,
+        "uncertain": 41
+      },
+      "1e-09": {
+        "uncertain": 85,
+        "perturbed": 8,
+        "perturbed_generic": 8,
+        "unperturbed": 7
+      },
+      "1e-08": {
+        "uncertain": 23,
+        "perturbed": 77,
+        "perturbed_generic": 77
+      },
+      "1e-07": {
+        "perturbed": 97,
+        "perturbed_generic": 97,
+        "uncertain": 3
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f4": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 82,
+        "unperturbed": 18
+      },
+      "1e-09": {
+        "uncertain": 95,
+        "other": 5,
+        "other:f3": 5,
+        "other:f3:corners_examined": 5,
+        "other:f3:sign_change_found": 3
+      },
+      "1e-08": {
+        "uncertain": 36,
+        "perturbed": 58,
+        "perturbed_generic": 58,
+        "other": 6,
+        "other:f3": 6,
+        "other:f3:corners_examined": 6,
+        "other:f3:sign_change_found": 5
+      },
+      "1e-07": {
+        "perturbed": 96,
+        "perturbed_generic": 96,
+        "uncertain": 4
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f4_0": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 73,
+        "unperturbed": 27
+      },
+      "1e-09": {
+        "uncertain": 99,
+        "other": 1,
+        "other:f3": 1,
+        "other:f3:corners_examined": 1,
+        "other:f3:sign_change_found": 0
+      },
+      "1e-08": {
+        "uncertain": 21,
+        "perturbed": 79,
+        "perturbed_generic": 79
+      },
+      "1e-07": {
+        "perturbed": 98,
+        "perturbed_generic": 98,
+        "uncertain": 2
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f5": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 76,
+        "unperturbed": 24
+      },
+      "1e-09": {
+        "uncertain": 90,
+        "perturbed": 10,
+        "perturbed_generic": 10
+      },
+      "1e-08": {
+        "perturbed": 85,
+        "perturbed_generic": 85,
+        "uncertain": 15
+      },
+      "1e-07": {
+        "perturbed": 98,
+        "perturbed_generic": 98,
+        "uncertain": 2
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f6": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "unperturbed": 15,
+        "uncertain": 85
+      },
+      "1e-09": {
+        "uncertain": 100
+      },
+      "1e-08": {
+        "uncertain": 40,
+        "perturbed": 55,
+        "perturbed_generic": 55,
+        "other": 5,
+        "other:f3": 5,
+        "other:f3:corners_examined": 5,
+        "other:f3:sign_change_found": 2
+      },
+      "1e-07": {
+        "perturbed": 93,
+        "perturbed_generic": 93,
+        "uncertain": 7
+      },
+      "1e-06": {
+        "perturbed": 99,
+        "perturbed_generic": 99,
+        "uncertain": 1
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f7": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 84,
+        "unperturbed": 16
+      },
+      "1e-09": {
+        "uncertain": 100
+      },
+      "1e-08": {
+        "perturbed": 76,
+        "perturbed_generic": 76,
+        "uncertain": 24
+      },
+      "1e-07": {
+        "perturbed": 97,
+        "perturbed_generic": 97,
+        "uncertain": 3
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f7_0": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 85,
+        "unperturbed": 15
+      },
+      "1e-09": {
+        "uncertain": 100
+      },
+      "1e-08": {
+        "perturbed": 84,
+        "perturbed_generic": 84,
+        "uncertain": 16
+      },
+      "1e-07": {
+        "perturbed": 99,
+        "perturbed_generic": 99,
+        "uncertain": 1
+      },
+      "1e-06": {
+        "perturbed": 99,
+        "perturbed_generic": 99,
+        "uncertain": 1
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f8": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "unperturbed": 15,
+        "uncertain": 85
+      },
+      "1e-09": {
+        "uncertain": 98,
+        "other": 2,
+        "other:f5": 1,
+        "other:f2": 1,
+        "other:f2:corners_examined": 1,
+        "other:f2:sign_change_found": 1
+      },
+      "1e-08": {
+        "perturbed": 77,
+        "perturbed_generic": 77,
+        "uncertain": 22,
+        "other": 1,
+        "other:f5": 1
+      },
+      "1e-07": {
+        "perturbed": 96,
+        "perturbed_generic": 96,
+        "uncertain": 4
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f9": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 96,
+        "unperturbed": 4
+      },
+      "1e-09": {
+        "uncertain": 100
+      },
+      "1e-08": {
+        "uncertain": 43,
+        "perturbed": 56,
+        "perturbed_generic": 56,
+        "other": 1,
+        "other:f3": 1,
+        "other:f3:corners_examined": 1,
+        "other:f3:sign_change_found": 1
+      },
+      "1e-07": {
+        "perturbed": 91,
+        "perturbed_generic": 91,
+        "uncertain": 8,
+        "other": 1,
+        "other:f5": 1
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f10": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 92,
+        "unperturbed": 8
+      },
+      "1e-09": {
+        "uncertain": 100
+      },
+      "1e-08": {
+        "perturbed": 69,
+        "perturbed_generic": 69,
+        "other": 2,
+        "other:f2": 2,
+        "other:f2:corners_examined": 2,
+        "other:f2:sign_change_found": 0,
+        "uncertain": 29
+      },
+      "1e-07": {
+        "uncertain": 5,
+        "perturbed": 95,
+        "perturbed_generic": 95
+      },
+      "1e-06": {
+        "perturbed": 99,
+        "perturbed_generic": 99,
+        "uncertain": 1
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f11": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "unperturbed": 6,
+        "uncertain": 94
+      },
+      "1e-09": {
+        "uncertain": 100
+      },
+      "1e-08": {
+        "perturbed": 52,
+        "perturbed_generic": 52,
+        "uncertain": 47,
+        "other": 1,
+        "other:f3": 1,
+        "other:f3:corners_examined": 1,
+        "other:f3:sign_change_found": 1
+      },
+      "1e-07": {
+        "perturbed": 97,
+        "perturbed_generic": 97,
+        "uncertain": 3
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f12": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 100
+      },
+      "1e-09": {
+        "uncertain": 100
+      },
+      "1e-08": {
+        "uncertain": 50,
+        "perturbed": 49,
+        "perturbed_generic": 49,
+        "other": 1,
+        "other:f3": 1,
+        "other:f3:corners_examined": 1,
+        "other:f3:sign_change_found": 1
+      },
+      "1e-07": {
+        "perturbed": 98,
+        "perturbed_generic": 98,
+        "uncertain": 2
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f13": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 99,
+        "unperturbed": 1
+      },
+      "1e-09": {
+        "uncertain": 100
+      },
+      "1e-08": {
+        "uncertain": 63,
+        "perturbed": 33,
+        "perturbed_generic": 33,
+        "other": 4,
+        "other:f3": 3,
+        "other:f3:corners_examined": 3,
+        "other:f3:sign_change_found": 3,
+        "other:f2": 1,
+        "other:f2:corners_examined": 1,
+        "other:f2:sign_change_found": 1
+      },
+      "1e-07": {
+        "perturbed": 91,
+        "perturbed_generic": 91,
+        "uncertain": 9
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f13_0": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 99,
+        "unperturbed": 1
+      },
+      "1e-09": {
+        "uncertain": 100
+      },
+      "1e-08": {
+        "uncertain": 60,
+        "perturbed": 34,
+        "perturbed_generic": 34,
+        "other": 6,
+        "other:f3": 6,
+        "other:f3:corners_examined": 6,
+        "other:f3:sign_change_found": 4
+      },
+      "1e-07": {
+        "perturbed": 95,
+        "perturbed_generic": 95,
+        "uncertain": 4,
+        "other": 1,
+        "other:f3": 1,
+        "other:f3:corners_examined": 1,
+        "other:f3:sign_change_found": 0
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f14": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 100
+      },
+      "1e-09": {
+        "uncertain": 99,
+        "other": 1,
+        "other:f5": 1
+      },
+      "1e-08": {
+        "uncertain": 70,
+        "perturbed": 28,
+        "perturbed_generic": 28,
+        "other": 2,
+        "other:f3": 2,
+        "other:f3:corners_examined": 2,
+        "other:f3:sign_change_found": 2
+      },
+      "1e-07": {
+        "perturbed": 96,
+        "perturbed_generic": 96,
+        "other": 2,
+        "other:f2": 2,
+        "other:f2:corners_examined": 2,
+        "other:f2:sign_change_found": 2,
+        "uncertain": 2
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f15": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 100
+      },
+      "1e-09": {
+        "uncertain": 100
+      },
+      "1e-08": {
+        "other": 77,
+        "other:f3": 76,
+        "other:f3:corners_examined": 76,
+        "other:f3:sign_change_found": 5,
+        "uncertain": 23,
+        "other:f5": 1
+      },
+      "1e-07": {
+        "other": 99,
+        "other:f3": 99,
+        "other:f3:corners_examined": 99,
+        "other:f3:sign_change_found": 0,
+        "uncertain": 1
+      },
+      "1e-06": {
+        "uncertain": 66,
+        "other": 30,
+        "other:f3": 30,
+        "other:f3:corners_examined": 30,
+        "other:f3:sign_change_found": 0,
+        "perturbed": 4,
+        "perturbed_generic": 4
+      },
+      "1e-05": {
+        "perturbed": 98,
+        "perturbed_generic": 98,
+        "uncertain": 2
+      },
+      "1e-04": {
+        "perturbed": 99,
+        "perturbed_generic": 99,
+        "uncertain": 1
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    },
+    "f16": {
+      "0e+00": {
+        "unperturbed": 100
+      },
+      "1e-16": {
+        "unperturbed": 100
+      },
+      "1e-15": {
+        "unperturbed": 100
+      },
+      "1e-14": {
+        "unperturbed": 100
+      },
+      "1e-13": {
+        "unperturbed": 100
+      },
+      "1e-12": {
+        "unperturbed": 100
+      },
+      "1e-11": {
+        "unperturbed": 100
+      },
+      "1e-10": {
+        "uncertain": 100
+      },
+      "1e-09": {
+        "uncertain": 100
+      },
+      "1e-08": {
+        "perturbed": 42,
+        "perturbed_generic": 42,
+        "uncertain": 55,
+        "other": 3,
+        "other:f3": 2,
+        "other:f3:corners_examined": 2,
+        "other:f3:sign_change_found": 2,
+        "other:f2": 1,
+        "other:f2:corners_examined": 1,
+        "other:f2:sign_change_found": 1
+      },
+      "1e-07": {
+        "perturbed": 95,
+        "perturbed_generic": 95,
+        "uncertain": 5
+      },
+      "1e-06": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-05": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-04": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-03": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-02": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      },
+      "1e-01": {
+        "perturbed": 100,
+        "perturbed_generic": 100
+      }
+    }
+  },
+  "conditioning": {
+    "L": {
+      "0": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 420
+      },
+      "4": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 420
+      },
+      "8": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 420
+      },
+      "12": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 420
+      },
+      "16": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 420
+      },
+      "20": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 420
+      },
+      "24": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 420
+      },
+      "28": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 420
+      },
+      "32": {
+        "maps": 420,
+        "uncertain": 300,
+        "correct": 120,
+        "correct_certified": 120
+      }
+    },
+    "R": {
+      "0": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 227,
+        "correct_numerical": 193
+      },
+      "4": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 182,
+        "correct_numerical": 238
+      },
+      "8": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 182,
+        "correct_numerical": 238
+      },
+      "12": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 180,
+        "correct_numerical": 240
+      },
+      "16": {
+        "maps": 420,
+        "uncertain": 233,
+        "correct": 185,
+        "correct_certified": 62,
+        "correct_numerical": 123,
+        "numerical_smaller_orbit": 2
+      },
+      "20": {
+        "maps": 420,
+        "numerical_smaller_orbit": 215,
+        "uncertain": 3,
+        "correct": 182,
+        "correct_numerical": 119,
+        "numerical_other_orbit": 20,
+        "other:f8->f9": 20,
+        "correct_certified": 63
+      },
+      "24": {
+        "maps": 420,
+        "numerical_smaller_orbit": 218,
+        "correct": 181,
+        "correct_numerical": 121,
+        "numerical_other_orbit": 20,
+        "other:f8->f9": 20,
+        "correct_certified": 60,
+        "uncertain": 1
+      },
+      "28": {
+        "maps": 420,
+        "numerical_smaller_orbit": 191,
+        "uncertain": 42,
+        "correct": 171,
+        "correct_numerical": 111,
+        "numerical_other_orbit": 16,
+        "other:f8->f9": 16,
+        "correct_certified": 60
+      },
+      "32": {
+        "maps": 420,
+        "uncertain": 308,
+        "numerical_smaller_orbit": 27,
+        "correct": 85,
+        "correct_numerical": 45,
+        "correct_certified": 40
+      }
+    },
+    "L and R": {
+      "0": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 136,
+        "correct_numerical": 284
+      },
+      "4": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 82,
+        "correct_numerical": 338
+      },
+      "8": {
+        "maps": 420,
+        "correct": 420,
+        "correct_certified": 83,
+        "correct_numerical": 337
+      },
+      "12": {
+        "maps": 420,
+        "numerical_smaller_orbit": 95,
+        "uncertain": 63,
+        "numerical_other_orbit": 1,
+        "other:f4->f2": 1,
+        "correct": 261,
+        "correct_numerical": 221,
+        "correct_certified": 40
+      },
+      "16": {
+        "maps": 420,
+        "uncertain": 261,
+        "numerical_smaller_orbit": 31,
+        "correct": 128,
+        "correct_numerical": 96,
+        "correct_certified": 32
+      },
+      "20": {
+        "maps": 420,
+        "numerical_smaller_orbit": 289,
+        "uncertain": 30,
+        "correct": 101,
+        "correct_numerical": 80,
+        "correct_certified": 21
+      },
+      "24": {
+        "maps": 420,
+        "numerical_smaller_orbit": 312,
+        "uncertain": 6,
+        "correct": 101,
+        "correct_numerical": 81,
+        "numerical_other_orbit": 1,
+        "other:f8->f10": 1,
+        "correct_certified": 20
+      },
+      "28": {
+        "maps": 420,
+        "numerical_smaller_orbit": 228,
+        "uncertain": 98,
+        "correct": 94,
+        "correct_numerical": 72,
+        "correct_certified": 22
+      },
+      "32": {
+        "maps": 420,
+        "uncertain": 260,
+        "numerical_smaller_orbit": 96,
+        "correct": 64,
+        "correct_certified": 22,
+        "correct_numerical": 42
+      }
+    }
+  },
+  "scaling": {
+    "cases_per_kind": 252,
+    "target_changed": 0,
+    "source_changed": 62,
+    "source_exact_id_changed": 0,
+    "examples_source": [
+      [
+        "f1",
+        -300,
+        [
+          "f12",
+          "numerical",
+          "f1"
+        ]
+      ],
+      [
+        "f1",
+        -200,
+        [
+          "f12",
+          "numerical",
+          "f1"
+        ]
+      ],
+      [
+        "f1",
+        -100,
+        [
+          "f12",
+          "numerical",
+          "f1"
+        ]
+      ],
+      [
+        "f1",
+        -60,
+        [
+          "f12",
+          "numerical",
+          "f1"
+        ]
+      ],
+      [
+        "f1",
+        -30,
+        [
+          "f1",
+          "uncertain",
+          "f1"
+        ]
+      ],
+      [
+        "f1",
+        30,
+        [
+          "f1",
+          "uncertain",
+          "f1"
+        ]
+      ]
+    ],
+    "examples_target": []
+  },
+  "guarantee_checks": {
+    "cases": 45964,
+    "exact_id_differs_from_exact_backend": 0,
+    "certified": 22383,
+    "certified_but_not_exact_orbit": 0
+  },
+  "summary_perturbation": {
+    "orbits": [
+      "f2",
+      "f3",
+      "f4",
+      "f4_0",
+      "f5",
+      "f6",
+      "f7",
+      "f7_0",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f13_0",
+      "f14",
+      "f15",
+      "f16"
+    ],
+    "per_delta": {
+      "0e+00": {
+        "maps": 1800,
+        "unperturbed_orbit": 1800,
+        "uncertain": 0,
+        "uncertain_percent": 0.0,
+        "certified_orbit_of_perturbed_input": 0,
+        "of_these_generic": 0,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-16": {
+        "maps": 1800,
+        "unperturbed_orbit": 1800,
+        "uncertain": 0,
+        "uncertain_percent": 0.0,
+        "certified_orbit_of_perturbed_input": 0,
+        "of_these_generic": 0,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-15": {
+        "maps": 1800,
+        "unperturbed_orbit": 1800,
+        "uncertain": 0,
+        "uncertain_percent": 0.0,
+        "certified_orbit_of_perturbed_input": 0,
+        "of_these_generic": 0,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-14": {
+        "maps": 1800,
+        "unperturbed_orbit": 1800,
+        "uncertain": 0,
+        "uncertain_percent": 0.0,
+        "certified_orbit_of_perturbed_input": 0,
+        "of_these_generic": 0,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-13": {
+        "maps": 1800,
+        "unperturbed_orbit": 1800,
+        "uncertain": 0,
+        "uncertain_percent": 0.0,
+        "certified_orbit_of_perturbed_input": 0,
+        "of_these_generic": 0,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-12": {
+        "maps": 1800,
+        "unperturbed_orbit": 1800,
+        "uncertain": 0,
+        "uncertain_percent": 0.0,
+        "certified_orbit_of_perturbed_input": 0,
+        "of_these_generic": 0,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-11": {
+        "maps": 1800,
+        "unperturbed_orbit": 1800,
+        "uncertain": 0,
+        "uncertain_percent": 0.0,
+        "certified_orbit_of_perturbed_input": 0,
+        "of_these_generic": 0,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-10": {
+        "maps": 1800,
+        "unperturbed_orbit": 259,
+        "uncertain": 1541,
+        "uncertain_percent": 85.6,
+        "certified_orbit_of_perturbed_input": 0,
+        "of_these_generic": 0,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-09": {
+        "maps": 1800,
+        "unperturbed_orbit": 10,
+        "uncertain": 1754,
+        "uncertain_percent": 97.4,
+        "certified_orbit_of_perturbed_input": 27,
+        "of_these_generic": 27,
+        "another_orbit_numerical": 9,
+        "another_orbit_percent": 0.5
+      },
+      "1e-08": {
+        "maps": 1800,
+        "unperturbed_orbit": 1,
+        "uncertain": 651,
+        "uncertain_percent": 36.2,
+        "certified_orbit_of_perturbed_input": 1039,
+        "of_these_generic": 1039,
+        "another_orbit_numerical": 109,
+        "another_orbit_percent": 6.1
+      },
+      "1e-07": {
+        "maps": 1800,
+        "unperturbed_orbit": 0,
+        "uncertain": 66,
+        "uncertain_percent": 3.7,
+        "certified_orbit_of_perturbed_input": 1631,
+        "of_these_generic": 1631,
+        "another_orbit_numerical": 103,
+        "another_orbit_percent": 5.7
+      },
+      "1e-06": {
+        "maps": 1800,
+        "unperturbed_orbit": 0,
+        "uncertain": 69,
+        "uncertain_percent": 3.8,
+        "certified_orbit_of_perturbed_input": 1701,
+        "of_these_generic": 1701,
+        "another_orbit_numerical": 30,
+        "another_orbit_percent": 1.7
+      },
+      "1e-05": {
+        "maps": 1800,
+        "unperturbed_orbit": 0,
+        "uncertain": 2,
+        "uncertain_percent": 0.1,
+        "certified_orbit_of_perturbed_input": 1798,
+        "of_these_generic": 1798,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-04": {
+        "maps": 1800,
+        "unperturbed_orbit": 0,
+        "uncertain": 1,
+        "uncertain_percent": 0.1,
+        "certified_orbit_of_perturbed_input": 1799,
+        "of_these_generic": 1799,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-03": {
+        "maps": 1800,
+        "unperturbed_orbit": 0,
+        "uncertain": 0,
+        "uncertain_percent": 0.0,
+        "certified_orbit_of_perturbed_input": 1800,
+        "of_these_generic": 1800,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-02": {
+        "maps": 1800,
+        "unperturbed_orbit": 0,
+        "uncertain": 0,
+        "uncertain_percent": 0.0,
+        "certified_orbit_of_perturbed_input": 1800,
+        "of_these_generic": 1800,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      },
+      "1e-01": {
+        "maps": 1800,
+        "unperturbed_orbit": 0,
+        "uncertain": 0,
+        "uncertain_percent": 0.0,
+        "certified_orbit_of_perturbed_input": 1800,
+        "of_these_generic": 1800,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
+      }
+    },
+    "another_orbit_for_delta_1e-8_to_1e-6": {
+      "maps": 242,
+      "perturbations_of_f15": 206,
+      "perturbations_of_f15_reported_as_f3": 205,
+      "of_these_corners_examined": 205,
+      "of_these_sign_change_of_det_phi2_found": 5
+    },
+    "maps_with_delta_ge_1e-5": 9000,
+    "not_certified_with_delta_ge_1e-5": 3
+  },
+  "summary_conditioning": {
+    "log2_product_le_28": {
+      "maps": 6300,
+      "correct": 6300,
+      "uncertain": 0,
+      "numerical_another_orbit": 0,
+      "of_these_not_in_closure_of_correct_orbit": 0,
+      "certified_orbit_of_rounded_input": 0,
+      "percent_correct_uncertain_another": [
+        100,
+        0,
+        0
+      ]
+    },
+    "log2_product_ge_32": {
+      "maps": 5040,
+      "correct": 1673,
+      "uncertain": 1605,
+      "numerical_another_orbit": 1762,
+      "of_these_not_in_closure_of_correct_orbit": 58,
+      "certified_orbit_of_rounded_input": 0,
+      "percent_correct_uncertain_another": [
+        33,
+        32,
+        35
+      ]
+    }
+  }
+}

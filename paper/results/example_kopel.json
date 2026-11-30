@@ -1,0 +1,52 @@
+{
+  "script": "example_kopel.py",
+  "environment": {
+    "quadplane": "1.1.0",
+    "python": "3.13.18",
+    "sympy": "1.14.0",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "symbolic_invariants": {
+    "det_phi1": "-16*mu1**2*mu2**2*rho1**2*rho2**2",
+    "det_phi2": "-32*mu1**2*mu2**2*rho1**2*rho2**2*(rho1 - 1)*(rho2 - 1)",
+    "minors_of_psi1": [
+      "4*mu1*mu2*rho1*rho2*(rho2 - 1)",
+      "0",
+      "0",
+      "4*mu1*mu2*rho1*rho2*(rho1 - 1)"
+    ]
+  },
+  "grid": {
+    "parameter_values": 400,
+    "orbits": {
+      "f1": 256,
+      "f3": 128,
+      "f4": 16
+    },
+    "mismatches_with_the_rule": 0
+  },
+  "instance": {
+    "parameters": "rho1 = rho2 = 1/2, mu1 = mu2 = 3",
+    "orbit": "f1",
+    "critical_set": "hyperbola",
+    "critical_set_equation_over_hyperbola_of_bischi_kopel": "-9",
+    "critical_values_polynomial": "32*u**3 + 192*u**2*v**2 - 240*u**2*v + 15*u**2 - 240*u*v**2 + 306*u*v - 60*u + 32*v**3 + 15*v**2 - 60*v + 16",
+    "degree": 4,
+    "irreducible_over_Q": true,
+    "singular_points": [
+      "(1/2, 1/2)",
+      "(11/16 - sqrt(3)*I/16, 11/16 + sqrt(3)*I/16)",
+      "(11/16 + sqrt(3)*I/16, 11/16 - sqrt(3)*I/16)"
+    ],
+    "real_singular_points": [
+      "(1/2, 1/2)"
+    ],
+    "cusp_from_closed_formula": "(Fraction(1, 2), Fraction(1, 2))",
+    "real_preimages": {
+      "(1/4, 1/4)": 4,
+      "(3/5, 3/5)": 2,
+      "(9/10, 9/10)": 0
+    }
+  }
+}

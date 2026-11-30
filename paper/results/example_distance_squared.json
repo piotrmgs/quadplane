@@ -1,0 +1,17 @@
+{
+  "script": "example_distance_squared.py",
+  "environment": {
+    "quadplane": "1.1.0",
+    "python": "3.13.18",
+    "sympy": "1.14.0",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "maps": 2080,
+  "orbits": {
+    "general position: f1": 1456,
+    "p0 = p1: f4": 208,
+    "special position: f3": 416
+  },
+  "mismatches_with_the_rule": 0
+}

@@ -1,0 +1,843 @@
+{
+  "script": "generic_solver.py",
+  "environment": {
+    "quadplane": "1.1.0",
+    "python": "3.13.18",
+    "sympy": "1.14.0",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "seed": 20261130,
+  "z3_version": "5.4.1",
+  "time_limit_seconds": 60.0,
+  "rational_conjugates": [
+    {
+      "orbit": "f1",
+      "answer": "timeout",
+      "seconds": 60.10152264899989,
+      "witness_verified": null
+    },
+    {
+      "orbit": "f1_0",
+      "answer": "timeout",
+      "seconds": 60.10338550199958,
+      "witness_verified": null
+    },
+    {
+      "orbit": "f2",
+      "answer": "sat",
+      "seconds": 0.10459385899957852,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f3",
+      "answer": "sat",
+      "seconds": 0.04108871999960684,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f4",
+      "answer": "sat",
+      "seconds": 0.0313324239996291,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f4_0",
+      "answer": "sat",
+      "seconds": 0.009688592999737011,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f5",
+      "answer": "sat",
+      "seconds": 0.024936007000178506,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f6",
+      "answer": "sat",
+      "seconds": 0.0034272269995199167,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f7",
+      "answer": "sat",
+      "seconds": 0.005994481000016094,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f7_0",
+      "answer": "sat",
+      "seconds": 0.0065630870003587916,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f8",
+      "answer": "sat",
+      "seconds": 0.0036938639996151323,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f9",
+      "answer": "sat",
+      "seconds": 0.0044665220002571004,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f10",
+      "answer": "sat",
+      "seconds": 0.004405722999763384,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f11",
+      "answer": "sat",
+      "seconds": 0.004988124999727006,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f12",
+      "answer": "sat",
+      "seconds": 0.004730011999527051,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f13",
+      "answer": "sat",
+      "seconds": 0.004779070999575197,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f13_0",
+      "answer": "sat",
+      "seconds": 0.0037322950001907884,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f14",
+      "answer": "sat",
+      "seconds": 0.0035130930000377703,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f15",
+      "answer": "sat",
+      "seconds": 0.003105650000179594,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f16",
+      "answer": "sat",
+      "seconds": 0.002851764999832085,
+      "witness_verified": true
+    },
+    {
+      "orbit": "f17",
+      "answer": "sat",
+      "seconds": 0.001885270999991917,
+      "witness_verified": true
+    }
+  ],
+  "integer_maps": [
+    {
+      "map": [
+        [
+          3,
+          2,
+          -2,
+          2,
+          -1,
+          -3
+        ],
+        [
+          1,
+          -2,
+          -1,
+          0,
+          -3,
+          -3
+        ]
+      ],
+      "exact_orbit": "f1_0",
+      "exact_backend_seconds": 0.24584512000001268,
+      "refuted": 17,
+      "refuted_max_seconds": 0.9898892800001704,
+      "undecided": [
+        "f1_0",
+        "f4_0",
+        "f7_0",
+        "f13_0"
+      ],
+      "true_orbit_answer": "timeout",
+      "answers": {
+        "f1": {
+          "answer": "unsat",
+          "seconds": 0.10415401299997029,
+          "witness_verified": null
+        },
+        "f1_0": {
+          "answer": "timeout",
+          "seconds": 60.110852380000324,
+          "witness_verified": null
+        },
+        "f2": {
+          "answer": "unsat",
+          "seconds": 0.9181682549997277,
+          "witness_verified": null
+        },
+        "f3": {
+          "answer": "unsat",
+          "seconds": 0.0982635289992686,
+          "witness_verified": null
+        },
+        "f4": {
+          "answer": "unsat",
+          "seconds": 0.09405448300003627,
+          "witness_verified": null
+        },
+        "f4_0": {
+          "answer": "timeout",
+          "seconds": 60.03656595499979,
+          "witness_verified": null
+        },
+        "f5": {
+          "answer": "unsat",
+          "seconds": 0.9306174840003223,
+          "witness_verified": null
+        },
+        "f6": {
+          "answer": "unsat",
+          "seconds": 0.9898892800001704,
+          "witness_verified": null
+        },
+        "f7": {
+          "answer": "unsat",
+          "seconds": 0.05420402599975205,
+          "witness_verified": null
+        },
+        "f7_0": {
+          "answer": "timeout",
+          "seconds": 60.102952447999996,
+          "witness_verified": null
+        },
+        "f8": {
+          "answer": "unsat",
+          "seconds": 0.09018048800044198,
+          "witness_verified": null
+        },
+        "f9": {
+          "answer": "unsat",
+          "seconds": 0.13385144000039872,
+          "witness_verified": null
+        },
+        "f10": {
+          "answer": "unsat",
+          "seconds": 0.12894679000055476,
+          "witness_verified": null
+        },
+        "f11": {
+          "answer": "unsat",
+          "seconds": 0.12534043499999825,
+          "witness_verified": null
+        },
+        "f12": {
+          "answer": "unsat",
+          "seconds": 0.014263093999943521,
+          "witness_verified": null
+        },
+        "f13": {
+          "answer": "unsat",
+          "seconds": 0.055186562999551825,
+          "witness_verified": null
+        },
+        "f13_0": {
+          "answer": "timeout",
+          "seconds": 60.104984919000344,
+          "witness_verified": null
+        },
+        "f14": {
+          "answer": "unsat",
+          "seconds": 0.12420757500058244,
+          "witness_verified": null
+        },
+        "f15": {
+          "answer": "unsat",
+          "seconds": 0.12319314400065196,
+          "witness_verified": null
+        },
+        "f16": {
+          "answer": "unsat",
+          "seconds": 0.014731647000189696,
+          "witness_verified": null
+        },
+        "f17": {
+          "answer": "unsat",
+          "seconds": 0.014183870000124443,
+          "witness_verified": null
+        }
+      }
+    },
+    {
+      "map": [
+        [
+          -1,
+          3,
+          -2,
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          -3,
+          -2,
+          0,
+          3
+        ]
+      ],
+      "exact_orbit": "f1_0",
+      "exact_backend_seconds": 0.001728148000438523,
+      "refuted": 19,
+      "refuted_max_seconds": 4.1463815659999455,
+      "undecided": [
+        "f1_0",
+        "f4_0"
+      ],
+      "true_orbit_answer": "timeout",
+      "answers": {
+        "f1": {
+          "answer": "unsat",
+          "seconds": 0.043875972999558144,
+          "witness_verified": null
+        },
+        "f1_0": {
+          "answer": "timeout",
+          "seconds": 60.1027588550005,
+          "witness_verified": null
+        },
+        "f2": {
+          "answer": "unsat",
+          "seconds": 0.6177025079996383,
+          "witness_verified": null
+        },
+        "f3": {
+          "answer": "unsat",
+          "seconds": 0.04405379299987544,
+          "witness_verified": null
+        },
+        "f4": {
+          "answer": "unsat",
+          "seconds": 0.04753047499980312,
+          "witness_verified": null
+        },
+        "f4_0": {
+          "answer": "timeout",
+          "seconds": 60.02050780500031,
+          "witness_verified": null
+        },
+        "f5": {
+          "answer": "unsat",
+          "seconds": 0.4469060270002956,
+          "witness_verified": null
+        },
+        "f6": {
+          "answer": "unsat",
+          "seconds": 0.44691168300050776,
+          "witness_verified": null
+        },
+        "f7": {
+          "answer": "unsat",
+          "seconds": 0.03170858900011808,
+          "witness_verified": null
+        },
+        "f7_0": {
+          "answer": "unsat",
+          "seconds": 4.106160100000125,
+          "witness_verified": null
+        },
+        "f8": {
+          "answer": "unsat",
+          "seconds": 0.026462634000381513,
+          "witness_verified": null
+        },
+        "f9": {
+          "answer": "unsat",
+          "seconds": 0.06303102599940758,
+          "witness_verified": null
+        },
+        "f10": {
+          "answer": "unsat",
+          "seconds": 0.06375917599962122,
+          "witness_verified": null
+        },
+        "f11": {
+          "answer": "unsat",
+          "seconds": 0.0633152259997587,
+          "witness_verified": null
+        },
+        "f12": {
+          "answer": "unsat",
+          "seconds": 0.009925143000145908,
+          "witness_verified": null
+        },
+        "f13": {
+          "answer": "unsat",
+          "seconds": 0.021862573999896995,
+          "witness_verified": null
+        },
+        "f13_0": {
+          "answer": "unsat",
+          "seconds": 4.1463815659999455,
+          "witness_verified": null
+        },
+        "f14": {
+          "answer": "unsat",
+          "seconds": 0.06321066100008466,
+          "witness_verified": null
+        },
+        "f15": {
+          "answer": "unsat",
+          "seconds": 0.06430626300061704,
+          "witness_verified": null
+        },
+        "f16": {
+          "answer": "unsat",
+          "seconds": 0.01098075499976403,
+          "witness_verified": null
+        },
+        "f17": {
+          "answer": "unsat",
+          "seconds": 0.010991668000315258,
+          "witness_verified": null
+        }
+      }
+    },
+    {
+      "map": [
+        [
+          0,
+          -2,
+          -2,
+          1,
+          2,
+          2
+        ],
+        [
+          -2,
+          0,
+          -1,
+          -1,
+          1,
+          2
+        ]
+      ],
+      "exact_orbit": "f1",
+      "exact_backend_seconds": 0.0015284920000340207,
+      "refuted": 20,
+      "refuted_max_seconds": 1.3527341970002453,
+      "undecided": [
+        "f1"
+      ],
+      "true_orbit_answer": "timeout",
+      "answers": {
+        "f1": {
+          "answer": "timeout",
+          "seconds": 60.10886616100015,
+          "witness_verified": null
+        },
+        "f1_0": {
+          "answer": "unsat",
+          "seconds": 0.1643769380007143,
+          "witness_verified": null
+        },
+        "f2": {
+          "answer": "unsat",
+          "seconds": 0.041847939000035694,
+          "witness_verified": null
+        },
+        "f3": {
+          "answer": "unsat",
+          "seconds": 1.3527341970002453,
+          "witness_verified": null
+        },
+        "f4": {
+          "answer": "unsat",
+          "seconds": 0.05505805699976918,
+          "witness_verified": null
+        },
+        "f4_0": {
+          "answer": "unsat",
+          "seconds": 0.1483337469999242,
+          "witness_verified": null
+        },
+        "f5": {
+          "answer": "unsat",
+          "seconds": 0.039142899000580655,
+          "witness_verified": null
+        },
+        "f6": {
+          "answer": "unsat",
+          "seconds": 0.03978114199981064,
+          "witness_verified": null
+        },
+        "f7": {
+          "answer": "unsat",
+          "seconds": 0.019485771999825374,
+          "witness_verified": null
+        },
+        "f7_0": {
+          "answer": "unsat",
+          "seconds": 0.1258421169995927,
+          "witness_verified": null
+        },
+        "f8": {
+          "answer": "unsat",
+          "seconds": 0.00877384900013567,
+          "witness_verified": null
+        },
+        "f9": {
+          "answer": "unsat",
+          "seconds": 0.019806300000709598,
+          "witness_verified": null
+        },
+        "f10": {
+          "answer": "unsat",
+          "seconds": 0.021375196000008145,
+          "witness_verified": null
+        },
+        "f11": {
+          "answer": "unsat",
+          "seconds": 0.01938428399989789,
+          "witness_verified": null
+        },
+        "f12": {
+          "answer": "unsat",
+          "seconds": 0.017792394000025524,
+          "witness_verified": null
+        },
+        "f13": {
+          "answer": "unsat",
+          "seconds": 0.02247317999990628,
+          "witness_verified": null
+        },
+        "f13_0": {
+          "answer": "unsat",
+          "seconds": 0.13001121699926443,
+          "witness_verified": null
+        },
+        "f14": {
+          "answer": "unsat",
+          "seconds": 0.019477480999739782,
+          "witness_verified": null
+        },
+        "f15": {
+          "answer": "unsat",
+          "seconds": 0.019794283000010182,
+          "witness_verified": null
+        },
+        "f16": {
+          "answer": "unsat",
+          "seconds": 0.01873126600003161,
+          "witness_verified": null
+        },
+        "f17": {
+          "answer": "unsat",
+          "seconds": 0.01954341900000145,
+          "witness_verified": null
+        }
+      }
+    },
+    {
+      "map": [
+        [
+          3,
+          1,
+          2,
+          1,
+          -1,
+          2
+        ],
+        [
+          1,
+          2,
+          -1,
+          3,
+          0,
+          -3
+        ]
+      ],
+      "exact_orbit": "f1",
+      "exact_backend_seconds": 0.0016479569994771737,
+      "refuted": 20,
+      "refuted_max_seconds": 0.28458131899969885,
+      "undecided": [
+        "f1"
+      ],
+      "true_orbit_answer": "timeout",
+      "answers": {
+        "f1": {
+          "answer": "timeout",
+          "seconds": 60.10962368299988,
+          "witness_verified": null
+        },
+        "f1_0": {
+          "answer": "unsat",
+          "seconds": 0.19935777800037613,
+          "witness_verified": null
+        },
+        "f2": {
+          "answer": "unsat",
+          "seconds": 0.07158863700078655,
+          "witness_verified": null
+        },
+        "f3": {
+          "answer": "unsat",
+          "seconds": 0.28458131899969885,
+          "witness_verified": null
+        },
+        "f4": {
+          "answer": "unsat",
+          "seconds": 0.1783447019997766,
+          "witness_verified": null
+        },
+        "f4_0": {
+          "answer": "unsat",
+          "seconds": 0.1327230030001374,
+          "witness_verified": null
+        },
+        "f5": {
+          "answer": "unsat",
+          "seconds": 0.06926281599953654,
+          "witness_verified": null
+        },
+        "f6": {
+          "answer": "unsat",
+          "seconds": 0.055735652999828744,
+          "witness_verified": null
+        },
+        "f7": {
+          "answer": "unsat",
+          "seconds": 0.08332717800021783,
+          "witness_verified": null
+        },
+        "f7_0": {
+          "answer": "unsat",
+          "seconds": 0.07137420700018993,
+          "witness_verified": null
+        },
+        "f8": {
+          "answer": "unsat",
+          "seconds": 0.007704136999564071,
+          "witness_verified": null
+        },
+        "f9": {
+          "answer": "unsat",
+          "seconds": 0.044659694000074524,
+          "witness_verified": null
+        },
+        "f10": {
+          "answer": "unsat",
+          "seconds": 0.05940368099982152,
+          "witness_verified": null
+        },
+        "f11": {
+          "answer": "unsat",
+          "seconds": 0.04703147100008209,
+          "witness_verified": null
+        },
+        "f12": {
+          "answer": "unsat",
+          "seconds": 0.025433132000216574,
+          "witness_verified": null
+        },
+        "f13": {
+          "answer": "unsat",
+          "seconds": 0.05599754699960613,
+          "witness_verified": null
+        },
+        "f13_0": {
+          "answer": "unsat",
+          "seconds": 0.05601482099973509,
+          "witness_verified": null
+        },
+        "f14": {
+          "answer": "unsat",
+          "seconds": 0.06200208100017335,
+          "witness_verified": null
+        },
+        "f15": {
+          "answer": "unsat",
+          "seconds": 0.04232797100030439,
+          "witness_verified": null
+        },
+        "f16": {
+          "answer": "unsat",
+          "seconds": 0.03708659499989153,
+          "witness_verified": null
+        },
+        "f17": {
+          "answer": "unsat",
+          "seconds": 0.025668680999842763,
+          "witness_verified": null
+        }
+      }
+    },
+    {
+      "map": [
+        [
+          3,
+          -2,
+          -1,
+          -1,
+          3,
+          0
+        ],
+        [
+          -2,
+          3,
+          0,
+          2,
+          -1,
+          2
+        ]
+      ],
+      "exact_orbit": "f1_0",
+      "exact_backend_seconds": 0.001553686000079324,
+      "refuted": 19,
+      "refuted_max_seconds": 0.7896221629998763,
+      "undecided": [
+        "f1_0",
+        "f4_0"
+      ],
+      "true_orbit_answer": "timeout",
+      "answers": {
+        "f1": {
+          "answer": "unsat",
+          "seconds": 0.047596608999810996,
+          "witness_verified": null
+        },
+        "f1_0": {
+          "answer": "timeout",
+          "seconds": 60.1059304800001,
+          "witness_verified": null
+        },
+        "f2": {
+          "answer": "unsat",
+          "seconds": 0.42991973100015457,
+          "witness_verified": null
+        },
+        "f3": {
+          "answer": "unsat",
+          "seconds": 0.03388418600025034,
+          "witness_verified": null
+        },
+        "f4": {
+          "answer": "unsat",
+          "seconds": 0.04926123099994584,
+          "witness_verified": null
+        },
+        "f4_0": {
+          "answer": "timeout",
+          "seconds": 60.10862671799987,
+          "witness_verified": null
+        },
+        "f5": {
+          "answer": "unsat",
+          "seconds": 0.6027859250007168,
+          "witness_verified": null
+        },
+        "f6": {
+          "answer": "unsat",
+          "seconds": 0.6035418470000877,
+          "witness_verified": null
+        },
+        "f7": {
+          "answer": "unsat",
+          "seconds": 0.016588034000051266,
+          "witness_verified": null
+        },
+        "f7_0": {
+          "answer": "unsat",
+          "seconds": 0.7896221629998763,
+          "witness_verified": null
+        },
+        "f8": {
+          "answer": "unsat",
+          "seconds": 0.03643807400021615,
+          "witness_verified": null
+        },
+        "f9": {
+          "answer": "unsat",
+          "seconds": 0.0656846609999775,
+          "witness_verified": null
+        },
+        "f10": {
+          "answer": "unsat",
+          "seconds": 0.08118220300002577,
+          "witness_verified": null
+        },
+        "f11": {
+          "answer": "unsat",
+          "seconds": 0.06665212700045231,
+          "witness_verified": null
+        },
+        "f12": {
+          "answer": "unsat",
+          "seconds": 0.006332427999950596,
+          "witness_verified": null
+        },
+        "f13": {
+          "answer": "unsat",
+          "seconds": 0.017142446000434575,
+          "witness_verified": null
+        },
+        "f13_0": {
+          "answer": "unsat",
+          "seconds": 0.7353937019997829,
+          "witness_verified": null
+        },
+        "f14": {
+          "answer": "unsat",
+          "seconds": 0.06616006799958996,
+          "witness_verified": null
+        },
+        "f15": {
+          "answer": "unsat",
+          "seconds": 0.0654295149997779,
+          "witness_verified": null
+        },
+        "f16": {
+          "answer": "unsat",
+          "seconds": 0.006354705999910948,
+          "witness_verified": null
+        },
+        "f17": {
+          "answer": "unsat",
+          "seconds": 0.006380719999469875,
+          "witness_verified": null
+        }
+      }
+    }
+  ],
+  "a_sat": 19,
+  "a_sat_max_seconds": 0.10459385899957852,
+  "a_no_answer": [
+    "f1",
+    "f1_0"
+  ],
+  "a_witnesses_verified": 19,
+  "b_true_orbits": [
+    "f1_0",
+    "f1_0",
+    "f1",
+    "f1",
+    "f1_0"
+  ],
+  "b_true_orbit_confirmed": 0,
+  "b_refuted_min_max": [
+    17,
+    20
+  ],
+  "b_refuted_max_seconds": 4.1463815659999455
+}

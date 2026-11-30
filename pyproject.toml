@@ -1,0 +1,130 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quadplane"
+dynamic = ["version"]
+description = "Classification of quadratic polynomial maps of the plane up to affine equivalence, with exact and floating-point backends."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "BSD-3-Clause"
+license-files = ["LICENSE.txt"]
+authors = [
+  { name = "Piotr Migus", email = "migus.piotr@gmail.com" },
+]
+keywords = [
+  "quadratic maps",
+  "polynomial maps",
+  "affine equivalence",
+  "classification",
+  "critical set",
+  "discriminant",
+  "computer algebra",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+# Exact (rational) mode and the derived geometry need SymPy.
+exact = [
+  "sympy>=1.12",
+]
+# Tools used by the documented development commands. The formatter and the type
+# checker are pinned because their output changes between releases. NumPy is
+# used by two tests only (NumPy scalars as coefficients).
+dev = [
+  "pytest>=8.0",
+  "ruff==0.17.6",
+  "mypy==2.4.1",
+  "numpy",
+]
+
+[project.urls]
+Homepage = "https://github.com/piotrmgs/quadplane"
+Documentation = "https://github.com/piotrmgs/quadplane/tree/main/docs"
+Issues = "https://github.com/piotrmgs/quadplane/issues"
+
+[tool.hatch.version]
+path = "src/quadplane/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quadplane"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/examples",
+  "/docs",
+  "/README.md",
+  "/LICENSE.txt",
+  "/CHANGELOG.md",
+  "/CITATION.cff",
+]
+
+# ----------------------------- Ruff (lint + format) -----------------------------
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.ruff.lint]
+select = [
+  "E",    # pycodestyle errors
+  "F",    # pyflakes
+  "I",    # import sorting
+  "UP",   # pyupgrade
+  "B",    # bugbear
+  "SIM",  # simplifications
+  "RUF",  # ruff-specific
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401"]  # re-exports
+# The gradient vectors have equal lengths by construction; zip(strict=True) is slower.
+"src/quadplane/backend_float.py" = ["B905"]
+
+# ----------------------------- Mypy (types) ------------------------------------
+
+[tool.mypy]
+files = ["src/quadplane"]
+python_version = "3.10"
+warn_unused_configs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+no_implicit_optional = true
+check_untyped_defs = true
+disallow_incomplete_defs = true
+# The core is generic over the coefficient type and performs arithmetic on type
+# variables; mypy cannot check those operators without a numeric protocol.
+disable_error_code = ["operator"]
+# SymPy is an optional dependency; it can be absent or come without type information.
+ignore_missing_imports = true
+
+# ----------------------------- Pytest ------------------------------------------
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+# Lets `pytest` run from a clone even when the package is not installed.
+pythonpath = ["src"]

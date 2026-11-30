@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "quadplane: classification of quadratic polynomial maps of the plane up to affine equivalence"
+type: software
+authors:
+  - family-names: "Migus"
+    given-names: "Piotr"
+    orcid: "https://orcid.org/0000-0002-8399-7509"
+    affiliation: "Air Force Institute of Technology, Warsaw, Poland"
+version: "1.1.0"
+license: BSD-3-Clause
+repository-code: "https://github.com/piotrmgs/quadplane"
+keywords:
+  - quadratic maps
+  - polynomial maps
+  - affine equivalence
+  - classification
+  - critical set
+  - discriminant
+references:
+  - type: article
+    title: "On quadratic polynomial mappings of the plane"
+    authors:
+      - family-names: "Farnik"
+        given-names: "M."
+      - family-names: "Jelonek"
+        given-names: "Z."
+    journal: "Linear Algebra and its Applications"
+    volume: 529
+    start: 441
+    end: 456
+    year: 2017
+    doi: "10.1016/j.laa.2017.05.020"
