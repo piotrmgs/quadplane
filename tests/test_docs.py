@@ -81,7 +81,7 @@ def _catalog_row(orbit_id: str) -> str:
     f = orbit_representative(orbit_id)
     kind = critical_type(f).replace("_", " ")
     mu = "-" if info.mu is None else str(info.mu)
-    return f"| {orbit_id} | {f} | {kind} | {info.dimension} | {mu} |"
+    return f"| {orbit_id} | `{f}` | {kind} | {info.dimension} | {mu} |"
 
 
 @pytest.mark.parametrize("name", ["README.md", "docs/orbits.md"])

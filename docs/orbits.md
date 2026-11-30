@@ -24,27 +24,27 @@ OrbitInfo(orbit_id='f4_0', field=<Field.REAL: 'R'>, complex_orbit_id='f4', dimen
 
 | orbit | normal form | critical set over R | dim | μ |
 |---|---|---|---:|---:|
-| f1 | (x^2 + y, y^2 + x) | hyperbola | 12 | 4 |
-| f1_0 | (x^2 - y^2 + x, 2*x*y - y) | ellipse | 12 | 4 |
-| f2 | (x^2 + y, x*y) | parabola | 11 | 3 |
-| f3 | (x^2 + y, y^2) | intersecting lines | 11 | 4 |
-| f4 | (x^2, y^2) | intersecting lines | 10 | 4 |
-| f4_0 | (x^2 - y^2, x*y) | point | 10 | 4 |
-| f5 | (x^2 - x, x*y) | parallel lines | 10 | 2 |
-| f6 | (x^2, x*y) | double line | 9 | 2 |
-| f7 | (x*y, x + y) | line | 10 | 2 |
-| f7_0 | (x^2 + y^2, x) | line | 10 | 2 |
-| f8 | (x, x*y) | line | 9 | 1 |
-| f9 | (x^2, y) | line | 9 | 2 |
-| f10 | (x^2 + y, x) | empty | 8 | 1 |
-| f11 | (x^2, x) | plane | 7 | - |
-| f12 | (x, y) | empty | 6 | 1 |
-| f13 | (x*y, 0) | plane | 8 | - |
-| f13_0 | (x^2 + y^2, 0) | plane | 8 | - |
-| f14 | (x^2 + y, 0) | plane | 7 | - |
-| f15 | (x^2, 0) | plane | 6 | - |
-| f16 | (x, 0) | plane | 5 | - |
-| f17 | (0, 0) | plane | 2 | - |
+| f1 | `(x^2 + y, y^2 + x)` | hyperbola | 12 | 4 |
+| f1_0 | `(x^2 - y^2 + x, 2*x*y - y)` | ellipse | 12 | 4 |
+| f2 | `(x^2 + y, x*y)` | parabola | 11 | 3 |
+| f3 | `(x^2 + y, y^2)` | intersecting lines | 11 | 4 |
+| f4 | `(x^2, y^2)` | intersecting lines | 10 | 4 |
+| f4_0 | `(x^2 - y^2, x*y)` | point | 10 | 4 |
+| f5 | `(x^2 - x, x*y)` | parallel lines | 10 | 2 |
+| f6 | `(x^2, x*y)` | double line | 9 | 2 |
+| f7 | `(x*y, x + y)` | line | 10 | 2 |
+| f7_0 | `(x^2 + y^2, x)` | line | 10 | 2 |
+| f8 | `(x, x*y)` | line | 9 | 1 |
+| f9 | `(x^2, y)` | line | 9 | 2 |
+| f10 | `(x^2 + y, x)` | empty | 8 | 1 |
+| f11 | `(x^2, x)` | plane | 7 | - |
+| f12 | `(x, y)` | empty | 6 | 1 |
+| f13 | `(x*y, 0)` | plane | 8 | - |
+| f13_0 | `(x^2 + y^2, 0)` | plane | 8 | - |
+| f14 | `(x^2 + y, 0)` | plane | 7 | - |
+| f15 | `(x^2, 0)` | plane | 6 | - |
+| f16 | `(x, 0)` | plane | 5 | - |
+| f17 | `(0, 0)` | plane | 2 | - |
 
 - *critical set over R*: type of the set of real points of `C(f) = {J(f) = 0}`, as returned by
   `critical_type` (which writes `intersecting_lines`, `parallel_lines`, `double_line`).
