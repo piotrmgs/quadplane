@@ -273,7 +273,8 @@ coefficients call `critical_analyze(f, mode=Mode.FLOAT)`.
 In FLOAT mode `critical_set(f)` returns a conic whose coefficients are the Jacobian coefficients
 rounded to floats. Its own `analyze(mode=Mode.FLOAT)` therefore describes, and certifies, that
 rounded conic. For the type of the critical set of the map `f` use `critical_analyze` or
-`critical_type`, which work with the exact Jacobian.
+`critical_type`: in FLOAT mode they report the type for the orbit that `classify` reports, in EXACT
+mode they use the exact Jacobian.
 
 ```python
 from quadplane import critical_analyze, critical_set, critical_type
@@ -323,7 +324,7 @@ point intersecting_lines
 Both functions require `Mode.EXACT` (the default for them) and return a `DiscriminantResult`
 describing an algebraic set in the target plane with coordinates `(u, v) = (g, h)`:
 
-- `critical_values(f)`: the closure of `f(C(f))`;
+- `critical_values(f)`: the Zariski closure of `f(C(f))`;
 - `discriminant(f, field=Field.COMPLEX)`: the critical values together with the points at which `f`
   is not proper;
 - `discriminant(f, field=Field.REAL)`: the same as `critical_values(f)`.

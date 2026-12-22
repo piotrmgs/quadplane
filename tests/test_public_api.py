@@ -102,7 +102,7 @@ def test_exported_names() -> None:
 
 
 def test_version() -> None:
-    assert quadplane.__version__ == "1.1.0"
+    assert quadplane.__version__ == "1.1.1"
 
 
 def test_float_mode_needs_no_third_party_package() -> None:

@@ -83,7 +83,7 @@ are not proper (`f5`, `f6`, `f8`) it is larger than the set of critical values. 
 and `f12` are polynomial automorphisms of the plane.
 
 For the orbits `f11` and `f13`, ..., `f17` the Jacobian vanishes identically and the discriminant is
-not defined. `critical_values` then returns the closure of the image of the map: the parabola
+not defined. `critical_values` then returns the Zariski closure of the image of the map: the parabola
 `u = v^2` for `f11`, the line `v = 0` for `f13`, ..., `f16`, and a point for `f17`.
 
 The equations are available from `critical_values_for_orbit` and `discriminant_for_orbit`:

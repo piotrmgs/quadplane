@@ -100,7 +100,7 @@ def test_certificate_and_diagnostics() -> None:
     assert diag["uncertain"] is False and diag["uncertain_reasons"] == ()
     assert [t["name"] for t in diag["tests"]] == ["det_phi1", "det_phi2"]
     for t in diag["tests"]:
-        assert set(t) == {"name", "status", "exact_nonzero", "margin"}
+        assert set(t) == {"name", "status", "exact_nonzero", "margin", "bound"}
         assert t["status"] == "nonzero" and t["exact_nonzero"] is True
         assert t["margin"] > 1e8
 
@@ -301,7 +301,9 @@ def test_family_approaching_f4() -> None:
             assert res.orbit_id_real == "f4"
             assert set(res.candidates) == {"f1", "f4"}
         else:
-            assert {"f1", "f4"} <= set(res.candidates)
+            # f4 is a candidate unless a test certified on the box rules it out
+            assert "f1" in res.candidates
+            assert "f4" in res.candidates or "f4" in res.diagnostics["excluded"]
             assert res.diagnostics["uncertain"] is True
             assert res.diagnostics["uncertain_reasons"]
         levels.append(res.confidence)
@@ -419,6 +421,9 @@ def test_undecided_sign_matters_only_over_the_reals(monkeypatch: pytest.MonkeyPa
         )
 
     monkeypatch.setattr(classification, "evaluate_tree", fake_tree)
+    # The fake tree is not computed from the input; for the normal form of f7 the real
+    # tests would exclude f7_0 (its discriminant is certified positive).
+    monkeypatch.setattr(classification, "excluded_orbits", lambda ev, orbits: {})
     f = cast(orbit_representative("f7"), float)
     real = classify(f, field=Field.REAL)
     assert real.confidence is Confidence.UNCERTAIN
@@ -439,7 +444,7 @@ def test_borderline_real_sign_lists_both_real_orbits() -> None:
         seen.add((res.confidence, res.orbit_id_real))
         if res.confidence is Confidence.UNCERTAIN:
             assert {"f1", "f1_0"} & set(res.candidates)
-            assert "f2" in res.candidates
+            assert "f2" in res.candidates or "f2" in res.diagnostics["excluded"]
     assert (Confidence.CERTIFIED, "f1") in seen or (Confidence.CERTIFIED, "f1_0") in seen
     assert (Confidence.CERTIFIED, "f2") in seen
 

@@ -56,9 +56,13 @@ strings are rejected ([float_mode.md](float_mode.md), "The stored input"). The f
 certificate are rounded values (`0.0` or `±inf` outside the range of floats); the ranks are exact.
 
 `diagnostics` in FLOAT mode: `"tol"`, `"uncertainty_band"`, `"tests"` (a tuple of dictionaries with
-the keys `"name"`, `"status"`, `"exact_nonzero"`, `"margin"`, in the order of the decision),
-`"uncertain"`, `"uncertain_reasons"`, `"rank_Phi1"`, `"rank_Phi2"`, `"rank_Psi1"`, `"det_Phi1"`,
-`"det_Phi2"`. The names of the tests are explained in `quadplane.backend_float.TEST_DESCRIPTIONS`.
+the keys `"name"`, `"status"`, `"exact_nonzero"`, `"margin"` and `"bound"`, in the order of the
+decision; `"bound"` is `"taylor"` if the status was decided with the bound of the exact Taylor
+expansion, otherwise `"propagated"`), `"uncertain"`, `"uncertain_reasons"`, `"excluded"` (a dictionary
+from the orbits removed from the candidates, because signs that the tests certify on the box rule
+them out, to the reason), `"rank_Phi1"`, `"rank_Phi2"`, `"rank_Psi1"`, `"det_Phi1"`, `"det_Phi2"`. The names
+of the tests are explained in `quadplane.backend_float.TEST_DESCRIPTIONS`
+([float_mode.md](float_mode.md)).
 
 ## Catalog of orbits
 
@@ -91,7 +95,11 @@ An unknown identifier raises `NotSupportedError`.
   `as_coeffs()`; properties `A`, ..., `F`.
 - `ConicAnalysis` – fields `conic`, `mode`, `field`, `kind`, `confidence` (a `Confidence`),
   `invariants`, `factors`, `parametrization`, `notes`, `exact_kind`. `str(analysis)` is a one-line
-  summary.
+  summary. In FLOAT mode, for the critical set of a map, `invariants` contains `"orbit"` (the orbit
+  that `classify` reports with the same `tol` and band; `kind` is the type of its critical set),
+  the tests of `classify`, `"excluded"` (the orbits that `classify` excludes, as `"orbit: reason"`)
+  and `"candidates"` (the types of the critical sets of the candidates of `classify`); for a conic,
+  the tests of the conic, `"candidates"` (types) and an empty `"excluded"`.
 - `ConicKind` – `PLANE`, `EMPTY`, `LINE`, `DOUBLE_LINE`, `PARALLEL_LINES`, `INTERSECTING_LINES`,
   `PARABOLA`, `HYPERBOLA`, `ELLIPSE`, `POINT`, `UNKNOWN` (values: the lower-case names). With
   `field=Field.COMPLEX`, `HYPERBOLA` and `ELLIPSE` denote the same complex affine type (a smooth
@@ -108,8 +116,9 @@ An unknown identifier raises `NotSupportedError`.
 
 These functions need SymPy and work in `Mode.EXACT` only.
 
-- `critical_values(f, *, mode=Mode.EXACT, field=Field.REAL, orbit_id=None, cfg=None)` – the closure
-  of `f(C(f))`.
+- `critical_values(f, *, mode=Mode.EXACT, field=Field.REAL, orbit_id=None, cfg=None)` – the ideal
+  of the Zariski closure of `f(C(f))`, computed exactly (over R the set of critical values can be a
+  proper subset of its real zero set; it is not computed).
 - `discriminant(f, *, mode=Mode.EXACT, field=Field.REAL, orbit_id=None, cfg=None)` – the
   discriminant; over R it equals the critical values.
 - `critical_values_for_orbit(orbit_id, *, mode=Mode.EXACT, field=Field.REAL, cfg=None)`,
@@ -148,7 +157,7 @@ for a family of maps with parameters ([user_guide.md](user_guide.md), "Families 
 
 ## Version
 
-- `__version__` – the version string, `"1.1.0"`.
+- `__version__` – the version string, `"1.1.1"`.
 
 ## Other modules
 
@@ -157,7 +166,7 @@ are documented in the source files.
 
 | module | contents |
 |---|---|
-| `quadplane.backend_float` | exact evaluation of the invariants of float input and the perturbation bounds ([float_mode.md](float_mode.md)) |
+| `quadplane.backend_float` | exact evaluation of the invariants of float input, the perturbation bounds, and the signs of the tests on the orbits (`ORBIT_SIGNS`, `ORBIT_PAIR_SIGNS`, `ORBIT_TRIPLE_SIGNS`, `excluded_orbits`) ([float_mode.md](float_mode.md), [method.md](method.md)) |
 | `quadplane.backend_exact` | conversion to rationals and the exact predicates |
 | `quadplane.classification_exact` | the exact classifier |
 | `quadplane.cas` | SymPy helpers: `expr_from_map(f, x, y)`, `expr_from_coeffs(p, x, y)`, `jacobian_expr(f, x, y)` |

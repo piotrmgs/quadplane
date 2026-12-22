@@ -146,11 +146,12 @@ Why this is the same procedure:
 1. *Branch `det Φ1 = 0`, `(A, B, C) ≠ 0`.* The quadratic part of `J` is a square. If `A ≠ 0`, then
    `B^2 = 4AC` gives `det Φ2 = −(BD − 2AE)^2 / (2A)` and `2CD − BE = (B/2A)(BD − 2AE)`; if `A = 0`,
    then `B = 0`, `det Φ2 = −2CD^2` and `2CD − BE = 2CD`. So `det Φ2 = 0` iff both `BD − 2AE` and
-   `2CD − BE` vanish. Among the maps with `r1 = 1`, `r2 < 3`, the orbit `f5` has `rank Ψ1 = 3` and
-   `f6` has `rank Ψ1 = 2`.
-2. *Branch `A = B = C = 0`.* Write `g2 = α q`, `h2 = β q` with a quadratic form `q` and
-   `(α, β) ≠ (0, 0)`. The combination `β g − α h` has no quadratic part; its linear part
-   `l = β g1 − α h1` is, up to a nonzero factor, the reduced linear part `h1` of the tables. A direct
+   `2CD − BE` vanish. (In `Mode.FLOAT` the test of `det Φ2` is also consulted before `f2` is reported,
+   see [float_mode.md](float_mode.md#the-answer-f2).) Among the maps with `r1 = 1`, `r2 < 3`, the orbit
+   `f5` has `rank Ψ1 = 3` and `f6` has `rank Ψ1 = 2`.
+2. *Branch `A = B = C = 0`.* Write `g2 = λ_g q`, `h2 = λ_h q` with a quadratic form `q` and
+   `(λ_g, λ_h) ≠ (0, 0)`. The combination `λ_h g − λ_g h` has no quadratic part; its linear part
+   `l = λ_h g1 − λ_g h1` is, up to a nonzero factor, the reduced linear part `h1` of the tables. A direct
    computation gives `J = −{q, l} + F`, where `{q, l} = q_x l_y − q_y l_x`, i.e.
    `(D, E) = −hess(q)·l⊥`.
    - `(D, E) = 0` iff `l = 0`, or `q = 0`, or `q` is a square divisible by `l`. Hence `(D, E) ≠ 0`
@@ -162,8 +163,8 @@ Why this is the same procedure:
      iff `l = 0`. If `l ≠ 0` the map is in `f11`. If `l = 0`, the rows `(g2, g1)` and `(h2, h1)` are
      multiples of one row `(q, m)` and Thm 2.15 applies to `(q + m, 0)`; for a square `q`, the form
      `m` divides `q` (or vanishes) iff `hess(q)·m⊥ = 0`.
-3. *Signs.* If `g2 = α q` and `h2 = β q`, then `disc(g2) = α^2 disc(q)` and
-   `disc(h2) = β^2 disc(q)`, so the sign of the discriminant of `q` can be read from either.
+3. *Signs.* If `g2 = λ_g q` and `h2 = λ_h q`, then `disc(g2) = λ_g^2 disc(q)` and
+   `disc(h2) = λ_h^2 disc(q)`, so the sign of the discriminant of `q` can be read from either.
 
 The tests are chosen so that a test does not vanish to second order merely because the earlier
 tests of its branch vanish. This matters for the tolerance tests of `Mode.FLOAT`. On the branch
@@ -171,17 +172,107 @@ tests of its branch vanish. This matters for the tolerance tests of `Mode.FLOAT`
 for a square `q`; they are replaced by `(BD − 2AE, 2CD − BE)` and by `hess(q)·l⊥`. For the same
 reason the orbits `f5` and `f6` are separated by the rank of `Ψ1` and not by the rank of `Φ2`.
 
-This does not make every test vanish to first order at every point of the set it detects. Three
-tests have a vanishing gradient on part of that set:
+This does not make every test vanish to first order at every point of the set it detects. Apart
+from constant maps, four tests have a vanishing gradient on part of that set:
 
 - `det Φ2` on the orbits `f4` and `f4_0` (for `(x^2 + ηy, y^2 + ηx)` it equals `32η^2`);
 - `det Φ1` at every map with `A = B = C = 0`;
-- `(A, B, C)` at the maps without quadratic part (`f12`, `f16`, `f17`).
+- `(A, B, C)` at the maps without quadratic part (`f12`, `f16`);
+- `F` at the maps without linear part (for example the normal forms of `f13`, `f13_0` and `f15`).
 
 In each case the next test of the tree is of first order, and the bound of
 [float_mode.md](float_mode.md) uses the gradient at the input, so the guarantees stated there are
 not affected. The visible effect is that near these sets a test is `zero` or `borderline` in a
-wider range than `tol`: `(x^2 + ηy, y^2 + ηx)` with `η = 1e-10` is reported as `f3`, `uncertain`.
+wider range than `tol`: `(x^2 + ηy, y^2 + ηx)` with `η = 1e-10` is reported as `f1`, `uncertain`,
+with `f3` and `f4` among the candidates.
+
+## Signs of the tests on the orbits
+
+Every orbit forces signs on the polynomials of the tests, also on those that its branch of the tree
+does not use. `Mode.FLOAT` compares the following tabulated relations with the signs that the tests
+certify on the perturbation box
+([float_mode.md](float_mode.md#compatibility-with-the-certified-tests)): components that vanish or
+have a fixed sign on an orbit, and products of two or three components that have a fixed sign
+there. The tables are `quadplane.backend_float.ORBIT_SIGNS`, `ORBIT_PAIR_SIGNS` and
+`ORBIT_TRIPLE_SIGNS`; `tests/test_consistency.py` proves
+every entry as a polynomial identity in the entries of `L` and `R` for `L ∘ (normal form) ∘ R`, and
+checks at explicit maps that every component not listed takes both signs on the orbit.
+
+**Single components.** At every real map of the orbits listed, every component of the test
+vanishes, is `≥ 0`, or is `≤ 0`:
+
+| test | vanishes on | `≥ 0` on | `≤ 0` on |
+|---|---|---|---|
+| `det_phi1` | `f2`, `f5`–`f17` | `f1_0`, `f4_0` | `f1`, `f3`, `f4` |
+| `det_phi2` | `f3`–`f17` | | |
+| `jac_quadratic`, `jac_trace` | `f7`–`f17` | | |
+| `degenerate_parabola` | `f5`–`f17` | | |
+| `psi1_minors` | `f4`, `f4_0`, `f6`, `f9`–`f17` | | |
+| `jac_linear` | `f10`–`f17` | | |
+| `jac_constant` | `f11`, `f13`–`f17` | | |
+| `parallel_lines` | `f6`, `f10`–`f17` | `f3`, `f4`, `f5`, `f7`, `f7_0`, `f8`, `f9` | `f4_0` |
+| `quadratic_parts` | `f12`, `f16`, `f17` | | |
+| `linear_parts` | `f17` | | |
+| `disc_quadratic` | `f9`–`f12`, `f14`–`f17` | `f1_0`, `f2`, `f4_0`, `f5`, `f6`, `f7`, `f8`, `f13` | `f7_0`, `f13_0` |
+| `null_direction` | `f5`, `f6`, `f8`–`f17` | | |
+| `mixed_minors` | `f12`–`f17` | | |
+| `hess_on_linear` | `f11`, `f12`, `f15`–`f17` | | |
+
+(A range includes the orbits with the suffix `_0` between its ends, in the order of the catalog.) The vanishing entries
+restate the conditions of the decision procedure, the ranks of `Φ1`, `Φ2`, `Ψ1` and the reduction
+for `r1 = 0`, on each orbit. The sign of `det Φ1` is invariant (formula above). Two signs of tests on
+the decision path are implied by the orbit but not checked there:
+
+- *`f3`: `det Φ1 < 0`* [FJ, p. 455]. Directly: if `det Φ1 ≠ 0` and `det Φ2 = 0`, the centre `p` of
+  the conic `J = 0` is a real point with `J(p) = 0` and `∇J(p) = 0`, so `rank Df(p) ≤ 1`. If
+  `Df(p) = 0`, the four affine functions `g_x, g_y, h_x, h_y` vanish at `p` and `rank Ψ1 ≤ 2`. If
+  `rank Df(p) = 1`, real affine changes give `p = 0`, `g = x + g2`, `h = h2`; then `D = b2`,
+  `E = 2c2`, so `∇J(0) = 0` forces `b2 = c2 = 0`, and `det Φ1 = −16 a2^2 c1^2 ≤ 0`. Hence
+  `det Φ1 > 0` and `det Φ2 = 0` imply `rank Ψ1 ≤ 2`, i.e. the orbit `f4_0`.
+- *`f8`: discriminants `≥ 0`*. The direction `(E, −D)` of the critical line is a real null
+  direction of the form `q`, which is not a square, so `q` is a product of two real linear forms.
+
+The other signs of the discriminants: for `r1 = 0`, `g2 = λ_g q` and `h2 = λ_h q` give
+`disc(g2) = λ_g^2 disc(q)`; on `f2`, `f5`, `f6` the quadratic parts are multiples of one linear form,
+and on `f1_0`, `f4_0` they span a pencil of indefinite forms (`x^2 − y^2`, `xy`); and
+`disc(q ∘ M) = det(M)^2 disc(q)`. For `D^2 + E^2 − 4F(A + C)`: if
+`J = κ(a x + b y + c)(a' x + b' y + c')`, it equals `κ^2 ((ac' − a'c)^2 + (bc' − b'c)^2) ≥ 0`
+(`f3`, `f4`, `f5`; zero for the double line of `f6`); if `J = κ(ℓ1^2 + ℓ2^2)` with affine `ℓ1`,
+`ℓ2` (`f4_0`), it is `≤ 0` by the identity of Lagrange; if `J` is of degree one (`f7`–`f9`), it is
+`D^2 + E^2`.
+
+**Pairs of components.** `ORBIT_PAIR_SIGNS` lists 81 products of two components, each taking
+both signs on the orbit, that have a fixed sign at every map of it. Examples: `A·C`, `A·(A + C)`,
+`C·(A + C) ≥ 0` where the quadratic part of `J` is semidefinite (`f1_0`, `f2`, `f4_0`, `f5`,
+`f6`); `A·det Φ2 ≤ 0` on `f1_0` (the critical set is a real ellipse) and on `f2` (where
+`2A·det Φ2 = −(BD − 2AE)^2`); `A·F ≥ 0` where `J` itself is semidefinite (`f4_0`, `f6`);
+`a1·c1 ≥ 0` where the quadratic parts are semidefinite (`f7_0`, `f9`–`f11`, `f13_0`, `f14`,
+`f15`).
+
+**Products of three components.** `ORBIT_TRIPLE_SIGNS` lists 152 products of three components,
+each taking both signs on the orbit and no two of them a pair of `ORBIT_PAIR_SIGNS`, that have a
+fixed sign at every map of the orbit: 8 on `f4`, 48 on `f4_0`, 32 on `f6`, 12 on `f7`, 28 on
+`f7_0`, 12 on `f8` and 12 on `f10`. Examples: `F·(a1d2 − a2d1)·(2a1e1 − b1d1) ≤ 0` on `f6`;
+`(BD − 2AE)·(b1^2 − 4a1c1)·(2a1e1 − b1d1) ≤ 0` on `f4`.
+
+**Relations that are not used.** `paper/check_consistency.py` looks for relations without the
+tables. At 2000 random maps of each real orbit, it records every set of two, three or four
+components, each taking both signs on the orbit and containing no smaller such set, for which the
+product of the signs is the same at all the maps where none of them vanishes (at least 50). The
+sets of two and three components it records are exactly the 81 and 152 entries of the tables. It
+also records 533 sets of four components; for example, the product of the four `3×3` minors of `Ψ1`
+is never negative at these maps of `f3`. These are not proved and not used. Not used either are
+combinations of signs that no map of an orbit has although no product has a fixed sign. Examples
+exist on `f8`: with the notation of point 2 of the preceding section, `q` divisible by `l = d x + e y`
+gives, for the mixed minors `m1 = a1e2 − a2e1`, `m2 = b1d2 − b2d1` and `m5 = c1e2 − c2e1`,
+
+```text
+D·e^2 = m1·e^2 − m5·d^2 = m2·e^2 − 2·m5·d^2
+```
+
+so that `m1 > 0 > m5`, or `m2 > 0 > m5`, forces `D > 0`.
+[float_mode.md](float_mode.md#compatibility-with-the-certified-tests) counts the answers that
+contradict one of these relations.
 
 ## Critical values and discriminant
 

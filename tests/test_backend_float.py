@@ -491,3 +491,173 @@ def test_invalid_parameters_are_rejected() -> None:
         InvariantEvaluator([1.0] * 5, [1.0] * 5, tol=Fraction(0), band=Fraction(1, 2))
     with pytest.raises(ValueError):
         ConicEvaluator([1.0] * 6, tol=Fraction(-1), band=Fraction(5))
+
+
+# ----------------------------------------------------------------------------
+# The bound of the exact Taylor expansion
+# ----------------------------------------------------------------------------
+
+
+def _taylor_value(poly: object, u: list[Fraction]) -> Fraction:
+    """Value of a ``_Taylor`` polynomial at the point ``u`` (8 bits per exponent)."""
+    total = Fraction(0)
+    for key, c in poly.terms.items():  # type: ignore[attr-defined]
+        term = Fraction(c)
+        for i, ui in enumerate(u):
+            term *= ui ** ((key >> (8 * i)) & 255)
+        total += term
+    return total
+
+
+def _fractions(rng: random.Random) -> tuple[list[Fraction], list[Fraction]]:
+    g, h = _random_coefficients(rng)
+    return [Fraction(v) for v in g], [Fraction(v) for v in h]
+
+
+def _moved(
+    g: list[Fraction], h: list[Fraction], tol: Fraction, u: list[Fraction]
+) -> InvariantEvaluator:
+    """The evaluator at z + d with d_i = tol * s * u_i (s = s_g or s_h)."""
+    sg = max(abs(v) for v in g)
+    sh = max(abs(v) for v in h)
+    gp = [v + tol * sg * ui for v, ui in zip(g, u[:5], strict=True)]
+    hp = [v + tol * sh * ui for v, ui in zip(h, u[5:], strict=True)]
+    return InvariantEvaluator(gp, hp, tol=Fraction(0), band=Fraction(5))
+
+
+def test_taylor_expansion_is_exact() -> None:
+    """The expansion, evaluated at u, is the component at the perturbed coefficients."""
+    rng = random.Random(41)
+    tol = Fraction(1, 64)
+    checked = 0
+    for _ in range(12):
+        g, h = _fractions(rng)
+        if max(map(abs, g)) == 0 or max(map(abs, h)) == 0:
+            continue
+        ev = InvariantEvaluator(g, h, tol=tol, band=Fraction(5))
+        kg, kh = ev._factors
+        for _ in range(3):
+            u = [Fraction(rng.randint(-8, 8), 8) for _ in range(10)]
+            moved = _moved(g, h, tol, u)
+            mg, mh = moved._factors
+            for name in MAP_TESTS:
+                for poly, comp, (i, j) in zip(
+                    ev._taylor_components(name),
+                    moved._components(name),
+                    BIDEGREES[name],
+                    strict=True,
+                ):
+                    expected = Fraction(comp[0], mg**i * mh**j)
+                    assert _taylor_value(poly, u) / (kg**i * kh**j) == expected, name
+                    checked += 1
+    assert checked > 1000
+
+
+def test_taylor_bound_is_sound_and_not_larger_than_the_propagated_bound() -> None:
+    """sum |c_alpha| bounds |p(z + d) - p(z)| at all vertices and random points of the box,
+    and never exceeds Delta = sigma + rho."""
+    rng = random.Random(42)
+    tol = Fraction(1, 32)
+    vertices = [[Fraction(1 - 2 * ((k >> i) & 1)) for i in range(10)] for k in range(1024)]
+    checked = 0
+    for n in range(6):
+        g, h = _fractions(rng)
+        if max(map(abs, g)) == 0 or max(map(abs, h)) == 0:
+            continue
+        ev = InvariantEvaluator(g, h, tol=tol, band=Fraction(5))
+        kg, kh = ev._factors
+        bounds = {}
+        for name in MAP_TESTS:
+            for k, (poly, comp, (i, j)) in enumerate(
+                zip(ev._taylor_components(name), ev._components(name), BIDEGREES[name], strict=True)
+            ):
+                assert poly.bound() <= ev._delta(comp), name
+                unit = kg**i * kh**j
+                bounds[(name, k)] = (Fraction(comp[0], unit), Fraction(poly.bound(), unit))
+        points = vertices if n < 2 else []
+        points = points + [
+            [Fraction(rng.randint(-16, 16), 16) for _ in range(10)] for _ in range(20)
+        ]
+        for u in points:
+            moved = _moved(g, h, tol, u)
+            mg, mh = moved._factors
+            for name in MAP_TESTS:
+                for k, (comp, (i, j)) in enumerate(
+                    zip(moved._components(name), BIDEGREES[name], strict=True)
+                ):
+                    value, bound = bounds[(name, k)]
+                    assert abs(Fraction(comp[0], mg**i * mh**j) - value) <= bound, name
+                    checked += 1
+    assert checked > 50_000
+
+
+def test_taylor_bound_shrinks_at_least_linearly_with_the_tolerance() -> None:
+    """Delta_T(tol / b) <= Delta_T(tol) / b for b >= 1, as used for property (G3)."""
+    rng = random.Random(43)
+    tol, band = Fraction(1, 2**20), Fraction(5)
+    for _ in range(20):
+        g, h = _fractions(rng)
+        if max(map(abs, g)) == 0 or max(map(abs, h)) == 0:
+            continue
+        outer = InvariantEvaluator(g, h, tol=tol, band=band)
+        inner = InvariantEvaluator(g, h, tol=tol / band, band=band)
+        for name in MAP_TESTS:
+            for p_out, p_in, (i, j) in zip(
+                outer._taylor_components(name),
+                inner._taylor_components(name),
+                BIDEGREES[name],
+                strict=True,
+            ):
+                kg, kh = outer._factors
+                lg, lh = inner._factors
+                big = Fraction(p_out.bound(), kg**i * kh**j)
+                small = Fraction(p_in.bound(), lg**i * lh**j)
+                assert small <= big / band, name
+
+
+def test_taylor_bound_is_used_only_where_it_can_decide() -> None:
+    """A perturbation of size 1e-7 of a conjugate of f15 (orbit f1): Delta of det Phi2 is
+    dominated by its higher-order part; the exact expansion decides det Phi2 != 0."""
+    g = [-6.09279077164978e-07, 9.119480137131955e-07, -10.666665964970562]
+    g += [6.541916729649565e-07, -3.0476184066636587]
+    h = [-4.563601024811146e-07, 3.0474144579151223e-07, 12.0000005565473]
+    h += [8.511560591792332e-07, 3.428572340693232]
+    ev = _evaluator(g, h, Fraction(1, 10**10))
+    assert ev.outcome("det_phi1").bound == "propagated"  # decided by Delta itself
+    out = ev.outcome("det_phi2")
+    assert (out.status, out.bound) == (Status.NONZERO, "taylor")
+    comp = ev.det_phi2
+    assert 0.0102 < abs(comp[0]) / ev._delta(comp) < 0.0103  # zero with Delta alone
+    assert 77 < out.margin < 78
+
+
+def test_taylor_expansion_of_a_conic_is_exact() -> None:
+    rng = random.Random(44)
+    tol = Fraction(1, 64)
+    degree = {"det_phi1": 2, "det_phi2": 3, "degenerate_parabola": 2, "parallel_lines": 2}
+    checked = 0
+    for _ in range(20):
+        c = [Fraction(rng.randint(-64, 64), 16) for _ in range(6)]
+        if max(map(abs, c)) == 0:
+            continue
+        ev = ConicEvaluator(c, tol=tol, band=Fraction(5))
+        s = max(map(abs, c))
+        u = [Fraction(rng.randint(-8, 8), 8) for _ in range(6)]
+        moved = ConicEvaluator(
+            [v + tol * s * ui for v, ui in zip(c, u, strict=True)],
+            tol=Fraction(0),
+            band=Fraction(5),
+        )
+        for name in CONIC_TESTS:
+            d = degree.get(name, 1)
+            for poly, comp, moved_comp in zip(
+                ev._taylor_components(name),
+                ev._components(name),
+                moved._components(name),
+                strict=True,
+            ):
+                expected = Fraction(moved_comp[0], moved._jac_factor**d)
+                assert _taylor_value(poly, u) / ev._jac_factor**d == expected, name
+                assert poly.bound() <= ev._delta(comp), name
+                checked += 1
+    assert checked > 100
