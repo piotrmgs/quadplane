@@ -67,15 +67,20 @@ class Confidence(str, Enum):
         that every map within the tolerance has the same orbit.
     NUMERICAL
         ``Mode.FLOAT``: the stored input lies in ``exact_orbit_id_*``, but some
-        invariant separating it from the (more degenerate) reported orbit is
-        smaller than the bound on its change under perturbations within the
-        tolerance.  The reported orbit is the one obtained when such invariants
-        are set to zero.
+        invariant separating it from the reported orbit is smaller than the
+        bound on its change under perturbations within the tolerance.  The
+        reported orbit is the one obtained when such invariants are set to zero:
+        in most cases a more degenerate orbit, in some cases one of the same
+        dimension (``f9`` for a stored input in ``f8``).
     UNCERTAIN
         ``Mode.FLOAT``: at least one invariant used by the decision lies in the
-        uncertainty band around its threshold, or a sign needed to choose
-        between two real orbits is not decided; ``candidates`` lists the orbits
-        that are compatible with the undecided tests.
+        uncertainty band around its threshold; or a sign needed to choose
+        between two real orbits is not decided; or the tests lead to an orbit
+        that does not fit them, and the orbit of the stored input is reported
+        instead: the signs certified on the perturbation box exclude the orbit
+        reached, or it is ``f2`` although ``det Phi2``, which is nonzero on
+        ``f2``, is zero at the tolerance.  ``candidates`` lists the orbits
+        compatible with the tests; it can be the orbit of the stored input alone.
     """
 
     EXACT = "exact"

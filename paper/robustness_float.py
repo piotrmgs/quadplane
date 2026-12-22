@@ -31,13 +31,16 @@ from fractions import Fraction as Fr
 from itertools import product
 
 from common import (
+    box_radii,
     compose,
+    det_phi2,
     exact_orbit,
     exact_value_of_floats,
     float_outcome,
-    in_closure,
+    in_complex_closure,
     random_affine,
     save_json,
+    taylor_change_bound,
 )
 
 from quadplane import ORBIT_IDS_REAL, Field, orbit_representative
@@ -226,6 +229,13 @@ def experiment_perturbation(rng, n, guard):
                         counts[f"other:{orbit}:sign_change_found"] += box_contains_zero(
                             g, 0 if orbit == "f2" else 1
                         )
+                    # For f3: a bound from the exact Taylor expansion of det Phi2 (common.py)
+                    # that is smaller than |det Phi2| proves that det Phi2 has no zero in the
+                    # box, so that the box contains no map of f3.
+                    if orbit == "f3" and exact_id in ("f1", "f1_0"):
+                        z = [Fr(v) for v in g[0][:5]] + [Fr(v) for v in g[1][:5]]
+                        bound, _ = taylor_change_bound(z, box_radii(z, Fr(1, 10**10)))
+                        counts["other:f3:taylor_bound_excludes_f3"] += abs(det_phi2(z)) > bound
             table.setdefault(oid, {})[f"{delta:.0e}"] = dict(counts)
     return table
 
@@ -281,10 +291,10 @@ def experiment_conditioning(rng, n, guard):
                         counts[f"correct_{confidence}"] += 1
                     elif confidence == "certified":  # rounding moved the input to another orbit
                         counts["certified_orbit_of_rounded_input"] += 1
-                    elif in_closure(orbit, oid):
-                        counts["numerical_smaller_orbit"] += 1
+                    elif in_complex_closure(orbit, oid):
+                        counts["numerical_complex_orbit_in_closure"] += 1
                     else:
-                        counts["numerical_other_orbit"] += 1
+                        counts["numerical_complex_orbit_not_in_closure"] += 1
                         counts[f"other:{oid}->{orbit}"] += 1
             table.setdefault(side, {})[k] = dict(counts)
     return table
@@ -359,6 +369,7 @@ def summarise_perturbation(table):
             "perturbations_of_f15_reported_as_f3": f15["other:f3"],
             "of_these_corners_examined": f15["other:f3:corners_examined"],
             "of_these_sign_change_of_det_phi2_found": f15["other:f3:sign_change_found"],
+            "of_these_taylor_bound_excludes_f3": f15["other:f3:taylor_bound_excludes_f3"],
         },
         "maps_with_delta_ge_1e-5": sum(per_delta[d]["maps"] for d in per_delta if float(d) >= 1e-5),
         "not_certified_with_delta_ge_1e-5": sum(
@@ -381,13 +392,18 @@ def summarise_conditioning(table):
                     groups[name][key] += value
     out = {}
     for name, c in groups.items():
-        another = c["numerical_smaller_orbit"] + c["numerical_other_orbit"]
+        another = (
+            c["numerical_complex_orbit_in_closure"] + c["numerical_complex_orbit_not_in_closure"]
+        )
         out[name] = {
             "maps": c["maps"],
             "correct": c["correct"],
             "uncertain": c["uncertain"],
             "numerical_another_orbit": another,
-            "of_these_not_in_closure_of_correct_orbit": c["numerical_other_orbit"],
+            # complex orbits: closure relation of common.py
+            "of_these_complex_orbit_not_in_closure_of_correct_complex_orbit": c[
+                "numerical_complex_orbit_not_in_closure"
+            ],
             "certified_orbit_of_rounded_input": c["certified_orbit_of_rounded_input"],
             "percent_correct_uncertain_another": [
                 round(100 * v / c["maps"]) for v in (c["correct"], c["uncertain"], another)

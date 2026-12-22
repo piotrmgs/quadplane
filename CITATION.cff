@@ -7,7 +7,7 @@ authors:
     given-names: "Piotr"
     orcid: "https://orcid.org/0000-0002-8399-7509"
     affiliation: "Air Force Institute of Technology, Warsaw, Poland"
-version: "1.1.0"
+version: "1.1.1"
 license: BSD-3-Clause
 repository-code: "https://github.com/piotrmgs/quadplane"
 keywords:

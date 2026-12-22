@@ -151,9 +151,9 @@ def main() -> None:
         [
             "critical set C(f):",
             "type of the conic, lines;",
-            "critical values and",
-            "discriminant, computed",
-            "exactly with SymPy",
+            "ideals of the critical",
+            "values and discriminant,",
+            "exact (SymPy)",
         ],
         fill=AUX_FILL,
         edge=RULE,
@@ -165,7 +165,7 @@ def main() -> None:
         36,
         17.5,
         "orbit catalogue",
-        ["21 normal forms,", "dimension, generic", "degree, properness"],
+        ["21 normal forms;", "dimension, properness,", "complex preimages (μ)"],
         fill=AUX_FILL,
         edge=RULE,
     )

@@ -16,13 +16,20 @@ from math import frexp, inf
 from typing import Any
 
 from .backend_exact import require_QQ_map
-from .backend_float import InvariantEvaluator, exact_ratios, to_fraction
+from .backend_float import (
+    CRITICAL_SET_TYPES,
+    InvariantEvaluator,
+    Status,
+    exact_ratios,
+    to_fraction,
+)
+from .classification import decide_float
 from .coef import Coeffs
-from .conic import Conic, ConicAnalysis, ConicFloatConfig, float_conic_analysis
+from .conic import Conic, ConicAnalysis, ConicFloatConfig, ConicKind, Line
 from .exceptions import InvalidMapError
 from .invariants import jacobian_coeffs
 from .quadratic_map import QuadraticMap, require_map
-from .types import Field, Mode, as_field, as_mode
+from .types import Confidence, Field, Mode, as_field, as_mode
 
 
 @dataclass(frozen=True, slots=True)
@@ -108,8 +115,9 @@ def critical_set(
     first multiplied by a common power of two; the set ``J = 0`` is the same.
 
     The returned conic has rounded coefficients.  To determine the type of the
-    critical set use :func:`critical_analyze` or :func:`critical_type`, which
-    work with the exact Jacobian.
+    critical set use :func:`critical_analyze` or :func:`critical_type`: in FLOAT
+    mode they report the type for the orbit that :func:`quadplane.classify`
+    reports, in EXACT mode they use the exact Jacobian.
     """
     f = require_map(f, operation="critical_set")
     mode = as_mode(mode)
@@ -146,9 +154,13 @@ def critical_analyze(
 
     The default mode is EXACT (requires SymPy and rational input), because the
     lines of a degenerate conic and a parametrization are only available
-    there.  In FLOAT mode the type of the critical set of the stored input is
-    computed exactly and checked for stability under perturbations of the
-    coefficients *of the map* of relative size ``cfg.float_cfg.tol``.
+    there.  In FLOAT mode the result is the type of the critical set of the
+    orbit that :func:`quadplane.classify` reports with the same tolerance and
+    uncertainty band, with the same confidence; ``exact_kind`` is the type for
+    the orbit of the stored input and ``invariants["candidates"]`` are the
+    types for the candidate orbits.  Over C, where ``hyperbola`` and
+    ``ellipse`` name the same type, the name follows the sign of ``det Phi1``
+    of the stored input.
 
     Returns a :class:`~quadplane.conic.ConicAnalysis`.
     """
@@ -163,7 +175,7 @@ def critical_analyze(
         conic: Conic[Any] | None = _float_conic(ev)
         if conic is None:  # report the exact rational coefficients instead
             conic = Conic(Coeffs(*(ev.exact_value(name) for name in "ABCDEF")))
-        return float_conic_analysis(conic, ev, field=field, cfg=cfg.float_cfg)
+        return _critical_set_of_the_orbit(conic, ev, field=field, cfg=cfg.float_cfg)
 
     con = critical_set(f, mode=Mode.EXACT, cfg=cfg)
     return con.analyze(
@@ -171,6 +183,57 @@ def critical_analyze(
         field=field,
         with_factors=with_factors,
         with_parametrization=with_parametrization,
+    )
+
+
+def _critical_set_of_the_orbit(
+    conic: Conic[Any],
+    ev: InvariantEvaluator,
+    *,
+    field: Field,
+    cfg: ConicFloatConfig,
+) -> ConicAnalysis[Any]:
+    """FLOAT analysis of the critical set: the type for the orbit that ``classify`` reports."""
+    decision = decide_float(ev, field=field)
+    idx = 1 if field is Field.REAL else 0
+    positive = ev.exact_value("det_phi1") > 0
+
+    def kind(orbit_id: str) -> str:
+        if field is Field.REAL:
+            return CRITICAL_SET_TYPES[orbit_id][1]
+        if orbit_id == "f1":  # the complex orbit of f1 and f1_0
+            return "ellipse" if positive else "hyperbola"
+        return CRITICAL_SET_TYPES[orbit_id][0]
+
+    reported = ConicKind(kind(decision.reported[idx]))
+    r1, r2 = ev.exact_phi_ranks()
+    det_phi1 = ev.float_value("det_phi1")
+    inv: dict[str, Any] = {
+        "disc": -det_phi1,
+        "det_Phi1": det_phi1,
+        "det_Phi2": ev.float_value("det_phi2"),
+        "rank_Phi1": r1,
+        "rank_Phi2": r2,
+        "tol": float(cfg.tol),
+        "uncertainty_band": float(cfg.uncertainty_band),
+        "orbit": decision.reported[idx],
+        "tests": tuple(t.as_dict() for t in decision.tests),
+        "candidates": tuple(sorted({kind(oid) for oid in decision.candidates})),
+        "uncertain": decision.confidence is Confidence.UNCERTAIN,
+        "borderline_tests": tuple(t.name for t in decision.tests if t.status is Status.BORDERLINE),
+        "undecided_signs": decision.undecided_signs,
+        "excluded": tuple(f"{oid}: {why}" for oid, why in decision.excluded.items()),
+    }
+    factors = (Line(conic.D, conic.E, conic.F),) if reported is ConicKind.LINE else None
+    return ConicAnalysis(
+        conic,
+        Mode.FLOAT,
+        field,
+        reported,
+        decision.confidence,
+        inv,
+        factors=factors,
+        exact_kind=ConicKind(kind(decision.exact[idx])),
     )
 
 

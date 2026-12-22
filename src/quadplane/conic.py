@@ -903,10 +903,10 @@ def float_conic_analysis(
     FLOAT analysis of ``conic`` from an evaluator of its coefficients.
 
     ``ev`` supplies the exact values of ``A`` ... ``F`` and their perturbation
-    bounds; it is either a :class:`~quadplane.backend_float.ConicEvaluator`
-    (a conic given by its coefficients) or an
-    :class:`~quadplane.backend_float.InvariantEvaluator` (the Jacobian conic of
-    a map, perturbations measured on the coefficients of the map).
+    bounds, normally a :class:`~quadplane.backend_float.ConicEvaluator` (a
+    conic given by its coefficients).  The critical set of a map is analysed by
+    :func:`quadplane.critical_analyze`, which reports the type for the orbit
+    that :func:`quadplane.classify` reports.
     """
     field = as_field(field)
     te = evaluate_tree(ev, conic_tree)
@@ -935,6 +935,7 @@ def float_conic_analysis(
         "uncertain": te.uncertain,
         "borderline_tests": tuple(t.name for t in te.tests if t.status is Status.BORDERLINE),
         "undecided_signs": te.undecided_signs,
+        "excluded": (),
     }
 
     factors: tuple[Line[Any], ...] | None = None

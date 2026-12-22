@@ -80,7 +80,7 @@ from .orbits import ORBIT_IDS_COMPLEX, ORBIT_IDS_REAL, OrbitInfo, orbit_info, or
 from .quadratic_map import QuadraticMap
 from .types import Field, Mode
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 
 __all__ = [

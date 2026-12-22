@@ -1,843 +1,5391 @@
 {
   "script": "generic_solver.py",
   "environment": {
-    "quadplane": "1.1.0",
+    "quadplane": "1.1.1",
     "python": "3.13.18",
     "sympy": "1.14.0",
-    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
     "machine": "x86_64"
   },
   "seed": 20261130,
   "z3_version": "5.4.1",
+  "z3_solver_package": "5.4.1.0",
   "time_limit_seconds": 60.0,
-  "rational_conjugates": [
-    {
-      "orbit": "f1",
-      "answer": "timeout",
-      "seconds": 60.10152264899989,
-      "witness_verified": null
-    },
-    {
-      "orbit": "f1_0",
-      "answer": "timeout",
-      "seconds": 60.10338550199958,
-      "witness_verified": null
-    },
-    {
-      "orbit": "f2",
-      "answer": "sat",
-      "seconds": 0.10459385899957852,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f3",
-      "answer": "sat",
-      "seconds": 0.04108871999960684,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f4",
-      "answer": "sat",
-      "seconds": 0.0313324239996291,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f4_0",
-      "answer": "sat",
-      "seconds": 0.009688592999737011,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f5",
-      "answer": "sat",
-      "seconds": 0.024936007000178506,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f6",
-      "answer": "sat",
-      "seconds": 0.0034272269995199167,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f7",
-      "answer": "sat",
-      "seconds": 0.005994481000016094,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f7_0",
-      "answer": "sat",
-      "seconds": 0.0065630870003587916,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f8",
-      "answer": "sat",
-      "seconds": 0.0036938639996151323,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f9",
-      "answer": "sat",
-      "seconds": 0.0044665220002571004,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f10",
-      "answer": "sat",
-      "seconds": 0.004405722999763384,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f11",
-      "answer": "sat",
-      "seconds": 0.004988124999727006,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f12",
-      "answer": "sat",
-      "seconds": 0.004730011999527051,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f13",
-      "answer": "sat",
-      "seconds": 0.004779070999575197,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f13_0",
-      "answer": "sat",
-      "seconds": 0.0037322950001907884,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f14",
-      "answer": "sat",
-      "seconds": 0.0035130930000377703,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f15",
-      "answer": "sat",
-      "seconds": 0.003105650000179594,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f16",
-      "answer": "sat",
-      "seconds": 0.002851764999832085,
-      "witness_verified": true
-    },
-    {
-      "orbit": "f17",
-      "answer": "sat",
-      "seconds": 0.001885270999991917,
-      "witness_verified": true
-    }
+  "query_order": [
+    "f1",
+    "f1_0",
+    "f2",
+    "f3",
+    "f4",
+    "f4_0",
+    "f5",
+    "f6",
+    "f7",
+    "f7_0",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f13_0",
+    "f14",
+    "f15",
+    "f16",
+    "f17"
   ],
-  "integer_maps": [
+  "inputs": [
     {
+      "input": "conjugate of f1",
       "map": [
         [
-          3,
-          2,
-          -2,
-          2,
-          -1,
-          -3
+          "195/16",
+          "-27",
+          "123/4",
+          "381/20",
+          "-363/10",
+          "121/10"
         ],
         [
-          1,
-          -2,
-          -1,
-          0,
-          -3,
-          -3
-        ]
-      ],
-      "exact_orbit": "f1_0",
-      "exact_backend_seconds": 0.24584512000001268,
-      "refuted": 17,
-      "refuted_max_seconds": 0.9898892800001704,
-      "undecided": [
-        "f1_0",
-        "f4_0",
-        "f7_0",
-        "f13_0"
-      ],
-      "true_orbit_answer": "timeout",
-      "answers": {
-        "f1": {
-          "answer": "unsat",
-          "seconds": 0.10415401299997029,
-          "witness_verified": null
-        },
-        "f1_0": {
-          "answer": "timeout",
-          "seconds": 60.110852380000324,
-          "witness_verified": null
-        },
-        "f2": {
-          "answer": "unsat",
-          "seconds": 0.9181682549997277,
-          "witness_verified": null
-        },
-        "f3": {
-          "answer": "unsat",
-          "seconds": 0.0982635289992686,
-          "witness_verified": null
-        },
-        "f4": {
-          "answer": "unsat",
-          "seconds": 0.09405448300003627,
-          "witness_verified": null
-        },
-        "f4_0": {
-          "answer": "timeout",
-          "seconds": 60.03656595499979,
-          "witness_verified": null
-        },
-        "f5": {
-          "answer": "unsat",
-          "seconds": 0.9306174840003223,
-          "witness_verified": null
-        },
-        "f6": {
-          "answer": "unsat",
-          "seconds": 0.9898892800001704,
-          "witness_verified": null
-        },
-        "f7": {
-          "answer": "unsat",
-          "seconds": 0.05420402599975205,
-          "witness_verified": null
-        },
-        "f7_0": {
-          "answer": "timeout",
-          "seconds": 60.102952447999996,
-          "witness_verified": null
-        },
-        "f8": {
-          "answer": "unsat",
-          "seconds": 0.09018048800044198,
-          "witness_verified": null
-        },
-        "f9": {
-          "answer": "unsat",
-          "seconds": 0.13385144000039872,
-          "witness_verified": null
-        },
-        "f10": {
-          "answer": "unsat",
-          "seconds": 0.12894679000055476,
-          "witness_verified": null
-        },
-        "f11": {
-          "answer": "unsat",
-          "seconds": 0.12534043499999825,
-          "witness_verified": null
-        },
-        "f12": {
-          "answer": "unsat",
-          "seconds": 0.014263093999943521,
-          "witness_verified": null
-        },
-        "f13": {
-          "answer": "unsat",
-          "seconds": 0.055186562999551825,
-          "witness_verified": null
-        },
-        "f13_0": {
-          "answer": "timeout",
-          "seconds": 60.104984919000344,
-          "witness_verified": null
-        },
-        "f14": {
-          "answer": "unsat",
-          "seconds": 0.12420757500058244,
-          "witness_verified": null
-        },
-        "f15": {
-          "answer": "unsat",
-          "seconds": 0.12319314400065196,
-          "witness_verified": null
-        },
-        "f16": {
-          "answer": "unsat",
-          "seconds": 0.014731647000189696,
-          "witness_verified": null
-        },
-        "f17": {
-          "answer": "unsat",
-          "seconds": 0.014183870000124443,
-          "witness_verified": null
-        }
-      }
-    },
-    {
-      "map": [
-        [
-          -1,
-          3,
-          -2,
-          -1,
-          0,
-          0
-        ],
-        [
-          0,
-          2,
-          -3,
-          -2,
-          0,
-          3
-        ]
-      ],
-      "exact_orbit": "f1_0",
-      "exact_backend_seconds": 0.001728148000438523,
-      "refuted": 19,
-      "refuted_max_seconds": 4.1463815659999455,
-      "undecided": [
-        "f1_0",
-        "f4_0"
-      ],
-      "true_orbit_answer": "timeout",
-      "answers": {
-        "f1": {
-          "answer": "unsat",
-          "seconds": 0.043875972999558144,
-          "witness_verified": null
-        },
-        "f1_0": {
-          "answer": "timeout",
-          "seconds": 60.1027588550005,
-          "witness_verified": null
-        },
-        "f2": {
-          "answer": "unsat",
-          "seconds": 0.6177025079996383,
-          "witness_verified": null
-        },
-        "f3": {
-          "answer": "unsat",
-          "seconds": 0.04405379299987544,
-          "witness_verified": null
-        },
-        "f4": {
-          "answer": "unsat",
-          "seconds": 0.04753047499980312,
-          "witness_verified": null
-        },
-        "f4_0": {
-          "answer": "timeout",
-          "seconds": 60.02050780500031,
-          "witness_verified": null
-        },
-        "f5": {
-          "answer": "unsat",
-          "seconds": 0.4469060270002956,
-          "witness_verified": null
-        },
-        "f6": {
-          "answer": "unsat",
-          "seconds": 0.44691168300050776,
-          "witness_verified": null
-        },
-        "f7": {
-          "answer": "unsat",
-          "seconds": 0.03170858900011808,
-          "witness_verified": null
-        },
-        "f7_0": {
-          "answer": "unsat",
-          "seconds": 4.106160100000125,
-          "witness_verified": null
-        },
-        "f8": {
-          "answer": "unsat",
-          "seconds": 0.026462634000381513,
-          "witness_verified": null
-        },
-        "f9": {
-          "answer": "unsat",
-          "seconds": 0.06303102599940758,
-          "witness_verified": null
-        },
-        "f10": {
-          "answer": "unsat",
-          "seconds": 0.06375917599962122,
-          "witness_verified": null
-        },
-        "f11": {
-          "answer": "unsat",
-          "seconds": 0.0633152259997587,
-          "witness_verified": null
-        },
-        "f12": {
-          "answer": "unsat",
-          "seconds": 0.009925143000145908,
-          "witness_verified": null
-        },
-        "f13": {
-          "answer": "unsat",
-          "seconds": 0.021862573999896995,
-          "witness_verified": null
-        },
-        "f13_0": {
-          "answer": "unsat",
-          "seconds": 4.1463815659999455,
-          "witness_verified": null
-        },
-        "f14": {
-          "answer": "unsat",
-          "seconds": 0.06321066100008466,
-          "witness_verified": null
-        },
-        "f15": {
-          "answer": "unsat",
-          "seconds": 0.06430626300061704,
-          "witness_verified": null
-        },
-        "f16": {
-          "answer": "unsat",
-          "seconds": 0.01098075499976403,
-          "witness_verified": null
-        },
-        "f17": {
-          "answer": "unsat",
-          "seconds": 0.010991668000315258,
-          "witness_verified": null
-        }
-      }
-    },
-    {
-      "map": [
-        [
-          0,
-          -2,
-          -2,
-          1,
-          2,
-          2
-        ],
-        [
-          -2,
-          0,
-          -1,
-          -1,
-          1,
-          2
+          "-35/24",
+          "4/3",
+          "-121/12",
+          "-307/60",
+          "163/15",
+          "-16/3"
         ]
       ],
       "exact_orbit": "f1",
-      "exact_backend_seconds": 0.0015284920000340207,
-      "refuted": 20,
-      "refuted_max_seconds": 1.3527341970002453,
-      "undecided": [
-        "f1"
-      ],
-      "true_orbit_answer": "timeout",
-      "answers": {
-        "f1": {
-          "answer": "timeout",
-          "seconds": 60.10886616100015,
-          "witness_verified": null
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.631698999517539,
+          "peak_kB": 17.43359375,
+          "answer": "f1"
         },
-        "f1_0": {
-          "answer": "unsat",
-          "seconds": 0.1643769380007143,
-          "witness_verified": null
+        "quadplane_float": {
+          "ms": 0.4063709993715747,
+          "peak_kB": 15.3125,
+          "answer": [
+            "f1",
+            "certified"
+          ]
         },
-        "f2": {
-          "answer": "unsat",
-          "seconds": 0.041847939000035694,
-          "witness_verified": null
-        },
-        "f3": {
-          "answer": "unsat",
-          "seconds": 1.3527341970002453,
-          "witness_verified": null
-        },
-        "f4": {
-          "answer": "unsat",
-          "seconds": 0.05505805699976918,
-          "witness_verified": null
-        },
-        "f4_0": {
-          "answer": "unsat",
-          "seconds": 0.1483337469999242,
-          "witness_verified": null
-        },
-        "f5": {
-          "answer": "unsat",
-          "seconds": 0.039142899000580655,
-          "witness_verified": null
-        },
-        "f6": {
-          "answer": "unsat",
-          "seconds": 0.03978114199981064,
-          "witness_verified": null
-        },
-        "f7": {
-          "answer": "unsat",
-          "seconds": 0.019485771999825374,
-          "witness_verified": null
-        },
-        "f7_0": {
-          "answer": "unsat",
-          "seconds": 0.1258421169995927,
-          "witness_verified": null
-        },
-        "f8": {
-          "answer": "unsat",
-          "seconds": 0.00877384900013567,
-          "witness_verified": null
-        },
-        "f9": {
-          "answer": "unsat",
-          "seconds": 0.019806300000709598,
-          "witness_verified": null
-        },
-        "f10": {
-          "answer": "unsat",
-          "seconds": 0.021375196000008145,
-          "witness_verified": null
-        },
-        "f11": {
-          "answer": "unsat",
-          "seconds": 0.01938428399989789,
-          "witness_verified": null
-        },
-        "f12": {
-          "answer": "unsat",
-          "seconds": 0.017792394000025524,
-          "witness_verified": null
-        },
-        "f13": {
-          "answer": "unsat",
-          "seconds": 0.02247317999990628,
-          "witness_verified": null
-        },
-        "f13_0": {
-          "answer": "unsat",
-          "seconds": 0.13001121699926443,
-          "witness_verified": null
-        },
-        "f14": {
-          "answer": "unsat",
-          "seconds": 0.019477480999739782,
-          "witness_verified": null
-        },
-        "f15": {
-          "answer": "unsat",
-          "seconds": 0.019794283000010182,
-          "witness_verified": null
-        },
-        "f16": {
-          "answer": "unsat",
-          "seconds": 0.01873126600003161,
-          "witness_verified": null
-        },
-        "f17": {
-          "answer": "unsat",
-          "seconds": 0.01954341900000145,
-          "witness_verified": null
+        "baseline": {
+          "ms": 0.14689799991174368,
+          "peak_kB": 3.484375,
+          "answer": "f1"
         }
-      }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "timeout",
+          "seconds": 60.06532890999915,
+          "witness_verified": null,
+          "peak_kB": 22712
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.35035370100013097,
+          "witness_verified": null,
+          "peak_kB": 5724
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.15261856899996928,
+          "witness_verified": null,
+          "peak_kB": 4580
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.4284436210000422,
+          "witness_verified": null,
+          "peak_kB": 5876
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.1921446840005956,
+          "witness_verified": null,
+          "peak_kB": 4564
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.45474226199985424,
+          "witness_verified": null,
+          "peak_kB": 5712
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.18453561299975263,
+          "witness_verified": null,
+          "peak_kB": 4576
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.20660833999954775,
+          "witness_verified": null,
+          "peak_kB": 4580
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.0665389050000158,
+          "witness_verified": null,
+          "peak_kB": 5476
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.14133241399940744,
+          "witness_verified": null,
+          "peak_kB": 5524
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.03170775899980072,
+          "witness_verified": null,
+          "peak_kB": 4404
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.07657446400025947,
+          "witness_verified": null,
+          "peak_kB": 5504
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.09343861800061859,
+          "witness_verified": null,
+          "peak_kB": 5500
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.08620821499971498,
+          "witness_verified": null,
+          "peak_kB": 5504
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.03302310999970359,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.08607660999950895,
+          "witness_verified": null,
+          "peak_kB": 5480
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.16070535899962124,
+          "witness_verified": null,
+          "peak_kB": 5524
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.09280525599933753,
+          "witness_verified": null,
+          "peak_kB": 5500
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.10409060000074533,
+          "witness_verified": null,
+          "peak_kB": 5500
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.025054319000446412,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.02470237299985456,
+          "witness_verified": null,
+          "peak_kB": 4344
+        }
+      ],
+      "z3_total_seconds": 63.05703370199808,
+      "z3_first_sat": null,
+      "z3_seconds_to_first_sat": null,
+      "z3_answers": {
+        "sat": 0,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 1,
+        "error": 0
+      },
+      "z3_own_normal_form": "timeout",
+      "z3_peak_kB_max": 22712
     },
     {
+      "input": "conjugate of f1_0",
       "map": [
         [
-          3,
-          1,
-          2,
-          1,
-          -1,
-          2
+          "149/3",
+          "74/15",
+          "-4/5",
+          "-257/2",
+          "19/5",
+          "53"
         ],
         [
-          1,
-          2,
-          -1,
-          3,
-          0,
-          -3
-        ]
-      ],
-      "exact_orbit": "f1",
-      "exact_backend_seconds": 0.0016479569994771737,
-      "refuted": 20,
-      "refuted_max_seconds": 0.28458131899969885,
-      "undecided": [
-        "f1"
-      ],
-      "true_orbit_answer": "timeout",
-      "answers": {
-        "f1": {
-          "answer": "timeout",
-          "seconds": 60.10962368299988,
-          "witness_verified": null
-        },
-        "f1_0": {
-          "answer": "unsat",
-          "seconds": 0.19935777800037613,
-          "witness_verified": null
-        },
-        "f2": {
-          "answer": "unsat",
-          "seconds": 0.07158863700078655,
-          "witness_verified": null
-        },
-        "f3": {
-          "answer": "unsat",
-          "seconds": 0.28458131899969885,
-          "witness_verified": null
-        },
-        "f4": {
-          "answer": "unsat",
-          "seconds": 0.1783447019997766,
-          "witness_verified": null
-        },
-        "f4_0": {
-          "answer": "unsat",
-          "seconds": 0.1327230030001374,
-          "witness_verified": null
-        },
-        "f5": {
-          "answer": "unsat",
-          "seconds": 0.06926281599953654,
-          "witness_verified": null
-        },
-        "f6": {
-          "answer": "unsat",
-          "seconds": 0.055735652999828744,
-          "witness_verified": null
-        },
-        "f7": {
-          "answer": "unsat",
-          "seconds": 0.08332717800021783,
-          "witness_verified": null
-        },
-        "f7_0": {
-          "answer": "unsat",
-          "seconds": 0.07137420700018993,
-          "witness_verified": null
-        },
-        "f8": {
-          "answer": "unsat",
-          "seconds": 0.007704136999564071,
-          "witness_verified": null
-        },
-        "f9": {
-          "answer": "unsat",
-          "seconds": 0.044659694000074524,
-          "witness_verified": null
-        },
-        "f10": {
-          "answer": "unsat",
-          "seconds": 0.05940368099982152,
-          "witness_verified": null
-        },
-        "f11": {
-          "answer": "unsat",
-          "seconds": 0.04703147100008209,
-          "witness_verified": null
-        },
-        "f12": {
-          "answer": "unsat",
-          "seconds": 0.025433132000216574,
-          "witness_verified": null
-        },
-        "f13": {
-          "answer": "unsat",
-          "seconds": 0.05599754699960613,
-          "witness_verified": null
-        },
-        "f13_0": {
-          "answer": "unsat",
-          "seconds": 0.05601482099973509,
-          "witness_verified": null
-        },
-        "f14": {
-          "answer": "unsat",
-          "seconds": 0.06200208100017335,
-          "witness_verified": null
-        },
-        "f15": {
-          "answer": "unsat",
-          "seconds": 0.04232797100030439,
-          "witness_verified": null
-        },
-        "f16": {
-          "answer": "unsat",
-          "seconds": 0.03708659499989153,
-          "witness_verified": null
-        },
-        "f17": {
-          "answer": "unsat",
-          "seconds": 0.025668680999842763,
-          "witness_verified": null
-        }
-      }
-    },
-    {
-      "map": [
-        [
-          3,
-          -2,
-          -1,
-          -1,
-          3,
-          0
-        ],
-        [
-          -2,
-          3,
-          0,
-          2,
-          -1,
-          2
+          "-30",
+          "46/5",
+          "-12/25",
+          "9/2",
+          "-21/5",
+          "25/2"
         ]
       ],
       "exact_orbit": "f1_0",
-      "exact_backend_seconds": 0.001553686000079324,
-      "refuted": 19,
-      "refuted_max_seconds": 0.7896221629998763,
-      "undecided": [
-        "f1_0",
-        "f4_0"
-      ],
-      "true_orbit_answer": "timeout",
-      "answers": {
-        "f1": {
-          "answer": "unsat",
-          "seconds": 0.047596608999810996,
-          "witness_verified": null
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.285575000110839,
+          "peak_kB": 16.677734375,
+          "answer": "f1_0"
         },
-        "f1_0": {
-          "answer": "timeout",
-          "seconds": 60.1059304800001,
-          "witness_verified": null
+        "quadplane_float": {
+          "ms": 0.4818030001842999,
+          "peak_kB": 15.14453125,
+          "answer": [
+            "f1_0",
+            "certified"
+          ]
         },
-        "f2": {
-          "answer": "unsat",
-          "seconds": 0.42991973100015457,
-          "witness_verified": null
-        },
-        "f3": {
-          "answer": "unsat",
-          "seconds": 0.03388418600025034,
-          "witness_verified": null
-        },
-        "f4": {
-          "answer": "unsat",
-          "seconds": 0.04926123099994584,
-          "witness_verified": null
-        },
-        "f4_0": {
-          "answer": "timeout",
-          "seconds": 60.10862671799987,
-          "witness_verified": null
-        },
-        "f5": {
-          "answer": "unsat",
-          "seconds": 0.6027859250007168,
-          "witness_verified": null
-        },
-        "f6": {
-          "answer": "unsat",
-          "seconds": 0.6035418470000877,
-          "witness_verified": null
-        },
-        "f7": {
-          "answer": "unsat",
-          "seconds": 0.016588034000051266,
-          "witness_verified": null
-        },
-        "f7_0": {
-          "answer": "unsat",
-          "seconds": 0.7896221629998763,
-          "witness_verified": null
-        },
-        "f8": {
-          "answer": "unsat",
-          "seconds": 0.03643807400021615,
-          "witness_verified": null
-        },
-        "f9": {
-          "answer": "unsat",
-          "seconds": 0.0656846609999775,
-          "witness_verified": null
-        },
-        "f10": {
-          "answer": "unsat",
-          "seconds": 0.08118220300002577,
-          "witness_verified": null
-        },
-        "f11": {
-          "answer": "unsat",
-          "seconds": 0.06665212700045231,
-          "witness_verified": null
-        },
-        "f12": {
-          "answer": "unsat",
-          "seconds": 0.006332427999950596,
-          "witness_verified": null
-        },
-        "f13": {
-          "answer": "unsat",
-          "seconds": 0.017142446000434575,
-          "witness_verified": null
-        },
-        "f13_0": {
-          "answer": "unsat",
-          "seconds": 0.7353937019997829,
-          "witness_verified": null
-        },
-        "f14": {
-          "answer": "unsat",
-          "seconds": 0.06616006799958996,
-          "witness_verified": null
-        },
-        "f15": {
-          "answer": "unsat",
-          "seconds": 0.0654295149997779,
-          "witness_verified": null
-        },
-        "f16": {
-          "answer": "unsat",
-          "seconds": 0.006354705999910948,
-          "witness_verified": null
-        },
-        "f17": {
-          "answer": "unsat",
-          "seconds": 0.006380719999469875,
-          "witness_verified": null
+        "baseline": {
+          "ms": 0.11419899965403602,
+          "peak_kB": 3.765625,
+          "answer": "f1_0"
         }
-      }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.4240648800005147,
+          "witness_verified": null,
+          "peak_kB": 5716
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "timeout",
+          "seconds": 60.06444830000055,
+          "witness_verified": null,
+          "peak_kB": 23400
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 2.920458921000318,
+          "witness_verified": null,
+          "peak_kB": 6192
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.38610783199965226,
+          "witness_verified": null,
+          "peak_kB": 5720
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.3924183479994099,
+          "witness_verified": null,
+          "peak_kB": 5716
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "timeout",
+          "seconds": 60.06239321599969,
+          "witness_verified": null,
+          "peak_kB": 19492
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 2.7574727639994308,
+          "witness_verified": null,
+          "peak_kB": 6204
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 2.5008884959997886,
+          "witness_verified": null,
+          "peak_kB": 6196
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.10593357800007652,
+          "witness_verified": null,
+          "peak_kB": 5496
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 4.291940509999222,
+          "witness_verified": null,
+          "peak_kB": 6768
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.1818948009995438,
+          "witness_verified": null,
+          "peak_kB": 5620
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.4236614149995148,
+          "witness_verified": null,
+          "peak_kB": 5712
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.36502839399963705,
+          "witness_verified": null,
+          "peak_kB": 5696
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.29858690699984436,
+          "witness_verified": null,
+          "peak_kB": 5712
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.019485507999888796,
+          "witness_verified": null,
+          "peak_kB": 5364
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.08654844500051695,
+          "witness_verified": null,
+          "peak_kB": 5496
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 3.9051864940001906,
+          "witness_verified": null,
+          "peak_kB": 6776
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.3317145060000257,
+          "witness_verified": null,
+          "peak_kB": 5692
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.3255365830000301,
+          "witness_verified": null,
+          "peak_kB": 5704
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.018809203999808233,
+          "witness_verified": null,
+          "peak_kB": 5364
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.018721553999967,
+          "witness_verified": null,
+          "peak_kB": 5360
+        }
+      ],
+      "z3_total_seconds": 139.88130065599762,
+      "z3_first_sat": null,
+      "z3_seconds_to_first_sat": null,
+      "z3_answers": {
+        "sat": 0,
+        "unsat": 19,
+        "unknown": 0,
+        "timeout": 2,
+        "error": 0
+      },
+      "z3_own_normal_form": "timeout",
+      "z3_peak_kB_max": 23400
+    },
+    {
+      "input": "conjugate of f2",
+      "map": [
+        [
+          "39/80",
+          "-1/8",
+          "-5",
+          "-67/40",
+          "29/4",
+          "-11/5"
+        ],
+        [
+          "-19/8",
+          "65/12",
+          "25/3",
+          "17/4",
+          "-185/6",
+          "51/5"
+        ]
+      ],
+      "exact_orbit": "f2",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.6588239996053744,
+          "peak_kB": 15.03125,
+          "answer": "f2"
+        },
+        "quadplane_float": {
+          "ms": 0.6209659995874972,
+          "peak_kB": 15.03515625,
+          "answer": [
+            "f2",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.0994060001175967,
+          "peak_kB": 3.234375,
+          "answer": "f2"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.07563438299985137,
+          "witness_verified": null,
+          "peak_kB": 4548
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.05167677999997977,
+          "witness_verified": null,
+          "peak_kB": 4456
+        },
+        {
+          "normal_form": "f2",
+          "answer": "sat",
+          "seconds": 0.12854296200021054,
+          "witness_verified": true,
+          "peak_kB": 5028
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.056032219999906374,
+          "witness_verified": null,
+          "peak_kB": 4548
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.07407552900076553,
+          "witness_verified": null,
+          "peak_kB": 4548
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.04489491100048326,
+          "witness_verified": null,
+          "peak_kB": 4460
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.08028534999994008,
+          "witness_verified": null,
+          "peak_kB": 5720
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.09088733999942633,
+          "witness_verified": null,
+          "peak_kB": 5724
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.036437089999708405,
+          "witness_verified": null,
+          "peak_kB": 4468
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.49060407300021325,
+          "witness_verified": null,
+          "peak_kB": 5868
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.025839177999841922,
+          "witness_verified": null,
+          "peak_kB": 4448
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.01606627299952379,
+          "witness_verified": null,
+          "peak_kB": 4392
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.016424396000729757,
+          "witness_verified": null,
+          "peak_kB": 4400
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.018029536000540247,
+          "witness_verified": null,
+          "peak_kB": 4392
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.025936897000065073,
+          "witness_verified": null,
+          "peak_kB": 4420
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.036379987000145775,
+          "witness_verified": null,
+          "peak_kB": 4464
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.44023672899947996,
+          "witness_verified": null,
+          "peak_kB": 5856
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.015077242000188562,
+          "witness_verified": null,
+          "peak_kB": 4404
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.018435589999171498,
+          "witness_verified": null,
+          "peak_kB": 4392
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.028548729999783973,
+          "witness_verified": null,
+          "peak_kB": 4424
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.022506602999783354,
+          "witness_verified": null,
+          "peak_kB": 4420
+        }
+      ],
+      "z3_total_seconds": 1.7925517989997388,
+      "z3_first_sat": "f2",
+      "z3_seconds_to_first_sat": 0.2558541250000417,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 5868
+    },
+    {
+      "input": "conjugate of f3",
+      "map": [
+        [
+          "5/2",
+          "15",
+          "25",
+          "-50/3",
+          "-110/3",
+          "356/9"
+        ],
+        [
+          "41/20",
+          "81/5",
+          "161/5",
+          "68/15",
+          "58/3",
+          "1051/180"
+        ]
+      ],
+      "exact_orbit": "f3",
+      "local": {
+        "quadplane_exact": {
+          "ms": 0.9979660007957136,
+          "peak_kB": 17.0546875,
+          "answer": "f3"
+        },
+        "quadplane_float": {
+          "ms": 0.4471319998629042,
+          "peak_kB": 16.29296875,
+          "answer": [
+            "f3",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.08131000049615977,
+          "peak_kB": 2.859375,
+          "answer": "f3"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.16013691699936317,
+          "witness_verified": null,
+          "peak_kB": 5664
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.11949536400061334,
+          "witness_verified": null,
+          "peak_kB": 5592
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.06571742100004485,
+          "witness_verified": null,
+          "peak_kB": 4516
+        },
+        {
+          "normal_form": "f3",
+          "answer": "sat",
+          "seconds": 0.07377248000011605,
+          "witness_verified": true,
+          "peak_kB": 4864
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.04184126899963303,
+          "witness_verified": null,
+          "peak_kB": 4464
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.1145310560004873,
+          "witness_verified": null,
+          "peak_kB": 5596
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.09420200800013845,
+          "witness_verified": null,
+          "peak_kB": 4524
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.09039477800070017,
+          "witness_verified": null,
+          "peak_kB": 4516
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.02463954399991053,
+          "witness_verified": null,
+          "peak_kB": 4444
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.11111780900046142,
+          "witness_verified": null,
+          "peak_kB": 5524
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.013491886999872804,
+          "witness_verified": null,
+          "peak_kB": 4400
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.048367806999522145,
+          "witness_verified": null,
+          "peak_kB": 5492
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.04406534199915768,
+          "witness_verified": null,
+          "peak_kB": 5492
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.04842077000012068,
+          "witness_verified": null,
+          "peak_kB": 5500
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.025318054999843298,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.029599896999570774,
+          "witness_verified": null,
+          "peak_kB": 4436
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.11949933699997928,
+          "witness_verified": null,
+          "peak_kB": 5524
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.045434199999363045,
+          "witness_verified": null,
+          "peak_kB": 5500
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.04225072799999907,
+          "witness_verified": null,
+          "peak_kB": 5492
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.022522219000165933,
+          "witness_verified": null,
+          "peak_kB": 4344
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.016870349999408063,
+          "witness_verified": null,
+          "peak_kB": 4332
+        }
+      ],
+      "z3_total_seconds": 1.351689237998471,
+      "z3_first_sat": "f3",
+      "z3_seconds_to_first_sat": 0.4191221820001374,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 5664
+    },
+    {
+      "input": "conjugate of f4",
+      "map": [
+        [
+          "-29/12",
+          "-13/4",
+          "-35/32",
+          "37/12",
+          "2",
+          "-143/48"
+        ],
+        [
+          "-233/54",
+          "-103/18",
+          "-91/48",
+          "445/54",
+          "50/9",
+          "-515/216"
+        ]
+      ],
+      "exact_orbit": "f4",
+      "local": {
+        "quadplane_exact": {
+          "ms": 0.9893039996313746,
+          "peak_kB": 15.65625,
+          "answer": "f4"
+        },
+        "quadplane_float": {
+          "ms": 0.5892480003240053,
+          "peak_kB": 16.25390625,
+          "answer": [
+            "f4",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.08417099979851628,
+          "peak_kB": 3.078125,
+          "answer": "f4"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.3890404720004881,
+          "witness_verified": null,
+          "peak_kB": 5740
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.19186814200020308,
+          "witness_verified": null,
+          "peak_kB": 5672
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.14311576599993714,
+          "witness_verified": null,
+          "peak_kB": 4536
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.32226641700071923,
+          "witness_verified": null,
+          "peak_kB": 5724
+        },
+        {
+          "normal_form": "f4",
+          "answer": "sat",
+          "seconds": 0.05762917100037157,
+          "witness_verified": true,
+          "peak_kB": 4744
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.21369357900039176,
+          "witness_verified": null,
+          "peak_kB": 5660
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.10631037399980414,
+          "witness_verified": null,
+          "peak_kB": 4532
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.111079831999632,
+          "witness_verified": null,
+          "peak_kB": 4544
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.09279267500005517,
+          "witness_verified": null,
+          "peak_kB": 5540
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.2178889530005108,
+          "witness_verified": null,
+          "peak_kB": 5560
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.018460145999597444,
+          "witness_verified": null,
+          "peak_kB": 4416
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.038872166000146535,
+          "witness_verified": null,
+          "peak_kB": 5492
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.04069106600036321,
+          "witness_verified": null,
+          "peak_kB": 5488
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.04581453799983137,
+          "witness_verified": null,
+          "peak_kB": 5488
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.05485907800084533,
+          "witness_verified": null,
+          "peak_kB": 5476
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.09104606399978366,
+          "witness_verified": null,
+          "peak_kB": 5540
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.1850091380001686,
+          "witness_verified": null,
+          "peak_kB": 5560
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.04296518200044375,
+          "witness_verified": null,
+          "peak_kB": 5488
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.03821244399932766,
+          "witness_verified": null,
+          "peak_kB": 5488
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.06293078299950139,
+          "witness_verified": null,
+          "peak_kB": 5472
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.04923410899937153,
+          "witness_verified": null,
+          "peak_kB": 5472
+        }
+      ],
+      "z3_total_seconds": 2.5137800950014935,
+      "z3_first_sat": "f4",
+      "z3_seconds_to_first_sat": 1.103919968001719,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 5740
+    },
+    {
+      "input": "conjugate of f4_0",
+      "map": [
+        [
+          "-56/225",
+          "6/5",
+          "-1",
+          "-119/90",
+          "19/4",
+          "47/18"
+        ],
+        [
+          "2/225",
+          "-1/3",
+          "1",
+          "-83/180",
+          "29/24",
+          "-59/180"
+        ]
+      ],
+      "exact_orbit": "f4_0",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.0691679999581538,
+          "peak_kB": 14.8583984375,
+          "answer": "f4_0"
+        },
+        "quadplane_float": {
+          "ms": 0.8089799994195346,
+          "peak_kB": 16.4140625,
+          "answer": [
+            "f4_0",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.08957600039138924,
+          "peak_kB": 2.953125,
+          "answer": "f4_0"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.165099421999912,
+          "witness_verified": null,
+          "peak_kB": 4536
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "timeout",
+          "seconds": 60.06663936199948,
+          "witness_verified": null,
+          "peak_kB": 23384
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 1.9309543199997279,
+          "witness_verified": null,
+          "peak_kB": 6160
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.2023643370002901,
+          "witness_verified": null,
+          "peak_kB": 4544
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.1569646420002755,
+          "witness_verified": null,
+          "peak_kB": 4544
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "sat",
+          "seconds": 0.016118370000185678,
+          "witness_verified": true,
+          "peak_kB": 4708
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 1.3966905300003418,
+          "witness_verified": null,
+          "peak_kB": 6108
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 1.63961854199988,
+          "witness_verified": null,
+          "peak_kB": 6100
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.08455447500000446,
+          "witness_verified": null,
+          "peak_kB": 5492
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 22.567135954999685,
+          "witness_verified": null,
+          "peak_kB": 11356
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.1080343260000518,
+          "witness_verified": null,
+          "peak_kB": 4536
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.2165304299996933,
+          "witness_verified": null,
+          "peak_kB": 4796
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.20125164899945958,
+          "witness_verified": null,
+          "peak_kB": 4796
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.1983948099996269,
+          "witness_verified": null,
+          "peak_kB": 4792
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.02666312299970741,
+          "witness_verified": null,
+          "peak_kB": 5356
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.07837714900051651,
+          "witness_verified": null,
+          "peak_kB": 5500
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 21.928702663999502,
+          "witness_verified": null,
+          "peak_kB": 11340
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.2575940819997413,
+          "witness_verified": null,
+          "peak_kB": 4796
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.2565291860000798,
+          "witness_verified": null,
+          "peak_kB": 4796
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.03539379599988024,
+          "witness_verified": null,
+          "peak_kB": 5356
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.03631585499988432,
+          "witness_verified": null,
+          "peak_kB": 5356
+        }
+      ],
+      "z3_total_seconds": 111.56992702499792,
+      "z3_first_sat": "f4_0",
+      "z3_seconds_to_first_sat": 62.53814045299987,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 19,
+        "unknown": 0,
+        "timeout": 1,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 23384
+    },
+    {
+      "input": "conjugate of f5",
+      "map": [
+        [
+          "1/25",
+          "7/50",
+          "-33/10",
+          "-1/50",
+          "-17/10",
+          "-2/5"
+        ],
+        [
+          "-32/25",
+          "59/5",
+          "-33/2",
+          "12/5",
+          "1/2",
+          "1"
+        ]
+      ],
+      "exact_orbit": "f5",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.7708850000417442,
+          "peak_kB": 15.376953125,
+          "answer": "f5"
+        },
+        "quadplane_float": {
+          "ms": 1.1901129992111237,
+          "peak_kB": 16.6796875,
+          "answer": [
+            "f5",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.13731399940297706,
+          "peak_kB": 3.328125,
+          "answer": "f5"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.04323119600030623,
+          "witness_verified": null,
+          "peak_kB": 4432
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.027350537000529584,
+          "witness_verified": null,
+          "peak_kB": 4464
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.08286484699965513,
+          "witness_verified": null,
+          "peak_kB": 4644
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.058773196000402095,
+          "witness_verified": null,
+          "peak_kB": 4444
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.03898171800028649,
+          "witness_verified": null,
+          "peak_kB": 4436
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.042561092999676475,
+          "witness_verified": null,
+          "peak_kB": 4452
+        },
+        {
+          "normal_form": "f5",
+          "answer": "sat",
+          "seconds": 0.03158581200023036,
+          "witness_verified": true,
+          "peak_kB": 4864
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.836990533000062,
+          "witness_verified": null,
+          "peak_kB": 6452
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.027128777999678277,
+          "witness_verified": null,
+          "peak_kB": 4488
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.702575840999998,
+          "witness_verified": null,
+          "peak_kB": 5980
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.03966566500002955,
+          "witness_verified": null,
+          "peak_kB": 4468
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.022843848999400507,
+          "witness_verified": null,
+          "peak_kB": 4408
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.024763577000157966,
+          "witness_verified": null,
+          "peak_kB": 4408
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.018954556000608136,
+          "witness_verified": null,
+          "peak_kB": 4404
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.02928451700063306,
+          "witness_verified": null,
+          "peak_kB": 4432
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.031338502999460616,
+          "witness_verified": null,
+          "peak_kB": 4484
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.9869756230000348,
+          "witness_verified": null,
+          "peak_kB": 5964
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.017378096999891568,
+          "witness_verified": null,
+          "peak_kB": 4404
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.023327453000092646,
+          "witness_verified": null,
+          "peak_kB": 4404
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.027934181999626162,
+          "witness_verified": null,
+          "peak_kB": 4436
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.025104714000008244,
+          "witness_verified": null,
+          "peak_kB": 4424
+        }
+      ],
+      "z3_total_seconds": 3.139614287000768,
+      "z3_first_sat": "f5",
+      "z3_seconds_to_first_sat": 0.32534839900108636,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 6452
+    },
+    {
+      "input": "conjugate of f6",
+      "map": [
+        [
+          "0",
+          "5/8",
+          "-15/32",
+          "-1/2",
+          "33/40",
+          "11/25"
+        ],
+        [
+          "0",
+          "-15/4",
+          "-9/4",
+          "3",
+          "63/20",
+          "-29/50"
+        ]
+      ],
+      "exact_orbit": "f6",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.4918229999238974,
+          "peak_kB": 12.591796875,
+          "answer": "f6"
+        },
+        "quadplane_float": {
+          "ms": 1.0886509999181726,
+          "peak_kB": 12.77734375,
+          "answer": [
+            "f6",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.06978700002946425,
+          "peak_kB": 2.890625,
+          "answer": "f6"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.014550996999787458,
+          "witness_verified": null,
+          "peak_kB": 4332
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.009438068999770621,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.016763251000156743,
+          "witness_verified": null,
+          "peak_kB": 4388
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.009483192999141465,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.01082247200065467,
+          "witness_verified": null,
+          "peak_kB": 4328
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.010474985000655579,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.22274215200013714,
+          "witness_verified": null,
+          "peak_kB": 5756
+        },
+        {
+          "normal_form": "f6",
+          "answer": "sat",
+          "seconds": 0.009797456000342208,
+          "witness_verified": true,
+          "peak_kB": 4564
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.008821499000077893,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.014051382000616286,
+          "witness_verified": null,
+          "peak_kB": 4420
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.008964929999820015,
+          "witness_verified": null,
+          "peak_kB": 4328
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.008235108999542717,
+          "witness_verified": null,
+          "peak_kB": 4316
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.008711946999937936,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.01256101699982537,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.009387930000229971,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.011952705000112473,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.017381859000124678,
+          "witness_verified": null,
+          "peak_kB": 4412
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.008871221999470436,
+          "witness_verified": null,
+          "peak_kB": 4312
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.010865889999877254,
+          "witness_verified": null,
+          "peak_kB": 4316
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.007621893000759883,
+          "witness_verified": null,
+          "peak_kB": 4316
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.012190845000077388,
+          "witness_verified": null,
+          "peak_kB": 4316
+        }
+      ],
+      "z3_total_seconds": 0.4436908030011182,
+      "z3_first_sat": "f6",
+      "z3_seconds_to_first_sat": 0.3040725750006459,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 5756
+    },
+    {
+      "input": "conjugate of f7",
+      "map": [
+        [
+          "-18",
+          "13/5",
+          "12/5",
+          "-24",
+          "222/25",
+          "-19/10"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-10/3",
+          "22/45",
+          "8/3"
+        ]
+      ],
+      "exact_orbit": "f7",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.4189059993441333,
+          "peak_kB": 13.3505859375,
+          "answer": "f7"
+        },
+        "quadplane_float": {
+          "ms": 0.5359059996408178,
+          "peak_kB": 10.23046875,
+          "answer": [
+            "f7",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.1520670002719271,
+          "peak_kB": 2.890625,
+          "answer": "f7"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.006588815000213799,
+          "witness_verified": null,
+          "peak_kB": 4328
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.007477097999981197,
+          "witness_verified": null,
+          "peak_kB": 4336
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.008285579999210313,
+          "witness_verified": null,
+          "peak_kB": 4316
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.009942955999576952,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.008824892999655276,
+          "witness_verified": null,
+          "peak_kB": 4328
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.010268739999446552,
+          "witness_verified": null,
+          "peak_kB": 4336
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.008233188999838603,
+          "witness_verified": null,
+          "peak_kB": 4316
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.00839431400072499,
+          "witness_verified": null,
+          "peak_kB": 4316
+        },
+        {
+          "normal_form": "f7",
+          "answer": "sat",
+          "seconds": 0.012507933000051707,
+          "witness_verified": true,
+          "peak_kB": 4640
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.013682196999980079,
+          "witness_verified": null,
+          "peak_kB": 4404
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.011784866000198235,
+          "witness_verified": null,
+          "peak_kB": 4356
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.009996523999689089,
+          "witness_verified": null,
+          "peak_kB": 4316
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.008364151000023412,
+          "witness_verified": null,
+          "peak_kB": 4316
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.006901863999701163,
+          "witness_verified": null,
+          "peak_kB": 4316
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.03142564300014783,
+          "witness_verified": null,
+          "peak_kB": 4432
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.011438014000304975,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.015478366999559512,
+          "witness_verified": null,
+          "peak_kB": 4404
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.010434742999677837,
+          "witness_verified": null,
+          "peak_kB": 4312
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.007389321000118798,
+          "witness_verified": null,
+          "peak_kB": 4316
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.01607619800051907,
+          "witness_verified": null,
+          "peak_kB": 4356
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.008672976000525523,
+          "witness_verified": null,
+          "peak_kB": 4272
+        }
+      ],
+      "z3_total_seconds": 0.2321683819991449,
+      "z3_first_sat": "f7",
+      "z3_seconds_to_first_sat": 0.08052351799869939,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4640
+    },
+    {
+      "input": "conjugate of f7_0",
+      "map": [
+        [
+          "-15/2",
+          "3/2",
+          "-15/4",
+          "9/4",
+          "57/8",
+          "-401/96"
+        ],
+        [
+          "20/3",
+          "-4/3",
+          "10/3",
+          "-4/5",
+          "-181/30",
+          "349/60"
+        ]
+      ],
+      "exact_orbit": "f7_0",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.6719670002203202,
+          "peak_kB": 13.9296875,
+          "answer": "f7_0"
+        },
+        "quadplane_float": {
+          "ms": 1.1424360000091838,
+          "peak_kB": 16.31640625,
+          "answer": [
+            "f7_0",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.1420700000380748,
+          "peak_kB": 2.828125,
+          "answer": "f7_0"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.009060908999344974,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.008591490000071644,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.006753435000064201,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.007515754999985802,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.009559179999996559,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.008354599000085727,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.008950858999924094,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.006964589000745036,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.008406691999880422,
+          "witness_verified": null,
+          "peak_kB": 4344
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "sat",
+          "seconds": 0.016217038999457145,
+          "witness_verified": true,
+          "peak_kB": 4664
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.00613946900011797,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.01143241299996589,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.012268720999600191,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.007671053000194661,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.010428671999761718,
+          "witness_verified": null,
+          "peak_kB": 4344
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.007413921999614104,
+          "witness_verified": null,
+          "peak_kB": 4336
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.01705929699983244,
+          "witness_verified": null,
+          "peak_kB": 4376
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.008041787999900407,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.009169663999273325,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.006856999999399704,
+          "witness_verified": null,
+          "peak_kB": 4344
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.00936591900062922,
+          "witness_verified": null,
+          "peak_kB": 4344
+        }
+      ],
+      "z3_total_seconds": 0.19622246499784524,
+      "z3_first_sat": "f7_0",
+      "z3_seconds_to_first_sat": 0.0903745469995556,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4664
+    },
+    {
+      "input": "conjugate of f8",
+      "map": [
+        [
+          "4",
+          "-7/2",
+          "3/4",
+          "5",
+          "-5/4",
+          "-29/2"
+        ],
+        [
+          "-4",
+          "7/2",
+          "-3/4",
+          "-2",
+          "-1/4",
+          "22"
+        ]
+      ],
+      "exact_orbit": "f8",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.6994449997582706,
+          "peak_kB": 13.8115234375,
+          "answer": "f8"
+        },
+        "quadplane_float": {
+          "ms": 0.5135699993843446,
+          "peak_kB": 9.35546875,
+          "answer": [
+            "f8",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.13590700018539792,
+          "peak_kB": 2.796875,
+          "answer": "f8"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.007868495999900915,
+          "witness_verified": null,
+          "peak_kB": 4292
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.010324431999833905,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.00951316600003338,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.008257610999862663,
+          "witness_verified": null,
+          "peak_kB": 4292
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.009628238000004785,
+          "witness_verified": null,
+          "peak_kB": 4288
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.012644025000554393,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.010072883000248112,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.012145587999839336,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.013430345999950077,
+          "witness_verified": null,
+          "peak_kB": 4364
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.014476958000159357,
+          "witness_verified": null,
+          "peak_kB": 4372
+        },
+        {
+          "normal_form": "f8",
+          "answer": "sat",
+          "seconds": 0.011835572000563843,
+          "witness_verified": true,
+          "peak_kB": 4652
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.011156075000144483,
+          "witness_verified": null,
+          "peak_kB": 4344
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.009797233999961463,
+          "witness_verified": null,
+          "peak_kB": 4344
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.013902454000344733,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.011467778999758593,
+          "witness_verified": null,
+          "peak_kB": 4292
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.011172341000019514,
+          "witness_verified": null,
+          "peak_kB": 4364
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.018584128999464156,
+          "witness_verified": null,
+          "peak_kB": 4368
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.009822457999689505,
+          "witness_verified": null,
+          "peak_kB": 4344
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.013446949000353925,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.010255123999741045,
+          "witness_verified": null,
+          "peak_kB": 4288
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.01117501099997753,
+          "witness_verified": null,
+          "peak_kB": 4280
+        }
+      ],
+      "z3_total_seconds": 0.2409768690004057,
+      "z3_first_sat": "f8",
+      "z3_seconds_to_first_sat": 0.12019731500095077,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4652
+    },
+    {
+      "input": "conjugate of f9",
+      "map": [
+        [
+          "-4",
+          "40/3",
+          "-100/9",
+          "-21",
+          "83/2",
+          "-133/4"
+        ],
+        [
+          "1",
+          "-10/3",
+          "25/9",
+          "5",
+          "-21/2",
+          "37/4"
+        ]
+      ],
+      "exact_orbit": "f9",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.8192280003859196,
+          "peak_kB": 12.521484375,
+          "answer": "f9"
+        },
+        "quadplane_float": {
+          "ms": 1.0137879999092547,
+          "peak_kB": 15.4609375,
+          "answer": [
+            "f9",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.16669500018906547,
+          "peak_kB": 2.703125,
+          "answer": "f9"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.010436570999445394,
+          "witness_verified": null,
+          "peak_kB": 4160
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.009772081999471993,
+          "witness_verified": null,
+          "peak_kB": 4168
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.009908471000017016,
+          "witness_verified": null,
+          "peak_kB": 4172
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.010693399000047066,
+          "witness_verified": null,
+          "peak_kB": 4160
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.010326065000299423,
+          "witness_verified": null,
+          "peak_kB": 4160
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.013867325999854074,
+          "witness_verified": null,
+          "peak_kB": 4168
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.009705180000310065,
+          "witness_verified": null,
+          "peak_kB": 4168
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.011669342999994115,
+          "witness_verified": null,
+          "peak_kB": 4168
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.009438799999770708,
+          "witness_verified": null,
+          "peak_kB": 4168
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.013268932999380922,
+          "witness_verified": null,
+          "peak_kB": 4160
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.01403284000025451,
+          "witness_verified": null,
+          "peak_kB": 4172
+        },
+        {
+          "normal_form": "f9",
+          "answer": "sat",
+          "seconds": 0.0114056239999627,
+          "witness_verified": true,
+          "peak_kB": 4648
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.010534564000408864,
+          "witness_verified": null,
+          "peak_kB": 4356
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.017509115999928326,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.008737068000300496,
+          "witness_verified": null,
+          "peak_kB": 4164
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.009631335000449326,
+          "witness_verified": null,
+          "peak_kB": 4160
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.01369205500031967,
+          "witness_verified": null,
+          "peak_kB": 4160
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.015818951999790443,
+          "witness_verified": null,
+          "peak_kB": 4356
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.009962287999769615,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.01231570800064219,
+          "witness_verified": null,
+          "peak_kB": 4164
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.007606073000715696,
+          "witness_verified": null,
+          "peak_kB": 4152
+        }
+      ],
+      "z3_total_seconds": 0.2403317930011326,
+      "z3_first_sat": "f9",
+      "z3_seconds_to_first_sat": 0.13452463399880799,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4648
+    },
+    {
+      "input": "conjugate of f10",
+      "map": [
+        [
+          "0",
+          "0",
+          "0",
+          "-9/8",
+          "-9/8",
+          "3/4"
+        ],
+        [
+          "-9/20",
+          "-9/10",
+          "-9/20",
+          "-97/10",
+          "-89/10",
+          "-64/5"
+        ]
+      ],
+      "exact_orbit": "f10",
+      "local": {
+        "quadplane_exact": {
+          "ms": 0.8486400001856964,
+          "peak_kB": 10.7001953125,
+          "answer": "f10"
+        },
+        "quadplane_float": {
+          "ms": 0.25085800007218495,
+          "peak_kB": 8.24609375,
+          "answer": [
+            "f10",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.080339999840362,
+          "peak_kB": 2.859375,
+          "answer": "f10"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.0077297319994613645,
+          "witness_verified": null,
+          "peak_kB": 4148
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.006069628000659577,
+          "witness_verified": null,
+          "peak_kB": 4268
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.009864950000519457,
+          "witness_verified": null,
+          "peak_kB": 4148
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.005932310000389407,
+          "witness_verified": null,
+          "peak_kB": 4148
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.008507041000484605,
+          "witness_verified": null,
+          "peak_kB": 4148
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.006500975000562903,
+          "witness_verified": null,
+          "peak_kB": 4272
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.008326664999913191,
+          "witness_verified": null,
+          "peak_kB": 4148
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.005711202000384219,
+          "witness_verified": null,
+          "peak_kB": 4148
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.008222444000239193,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.008514679999279906,
+          "witness_verified": null,
+          "peak_kB": 4148
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.011520013000335894,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.005724407999878167,
+          "witness_verified": null,
+          "peak_kB": 4164
+        },
+        {
+          "normal_form": "f10",
+          "answer": "sat",
+          "seconds": 0.00871529100004409,
+          "witness_verified": true,
+          "peak_kB": 4572
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.009557424000377068,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.009276390000195534,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.007322780999857059,
+          "witness_verified": null,
+          "peak_kB": 4328
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.010041078000540438,
+          "witness_verified": null,
+          "peak_kB": 4148
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.010483455999747093,
+          "witness_verified": null,
+          "peak_kB": 4332
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.01223280700014584,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.007506371000090439,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.008075909999206488,
+          "witness_verified": null,
+          "peak_kB": 4148
+        }
+      ],
+      "z3_total_seconds": 0.17583555600231193,
+      "z3_first_sat": "f10",
+      "z3_seconds_to_first_sat": 0.10133933900215197,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4572
+    },
+    {
+      "input": "conjugate of f11",
+      "map": [
+        [
+          "-16/25",
+          "8/5",
+          "-1",
+          "34/15",
+          "-17/6",
+          "39/16"
+        ],
+        [
+          "-32/25",
+          "16/5",
+          "-2",
+          "28/15",
+          "-7/3",
+          "19/8"
+        ]
+      ],
+      "exact_orbit": "f11",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.6761440001573646,
+          "peak_kB": 11.16015625,
+          "answer": "f11"
+        },
+        "quadplane_float": {
+          "ms": 1.0150709995286888,
+          "peak_kB": 15.94921875,
+          "answer": [
+            "f11",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.16654499995638616,
+          "peak_kB": 2.671875,
+          "answer": "f11"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.011491531000501709,
+          "witness_verified": null,
+          "peak_kB": 4184
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.01132618000065122,
+          "witness_verified": null,
+          "peak_kB": 4356
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.009755638000569888,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.00975119399936375,
+          "witness_verified": null,
+          "peak_kB": 4188
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.008428828999967664,
+          "witness_verified": null,
+          "peak_kB": 4188
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.006421203999707359,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.012343589999545657,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.00813764499980607,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.00923486400006368,
+          "witness_verified": null,
+          "peak_kB": 4336
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.012094705999516009,
+          "witness_verified": null,
+          "peak_kB": 4176
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.009294266999859246,
+          "witness_verified": null,
+          "peak_kB": 4352
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.009923848000653379,
+          "witness_verified": null,
+          "peak_kB": 4184
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.008639037000648386,
+          "witness_verified": null,
+          "peak_kB": 4184
+        },
+        {
+          "normal_form": "f11",
+          "answer": "sat",
+          "seconds": 0.00844581100045616,
+          "witness_verified": true,
+          "peak_kB": 4588
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.009131993000664806,
+          "witness_verified": null,
+          "peak_kB": 4172
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.008445432000371511,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.008993007000754005,
+          "witness_verified": null,
+          "peak_kB": 4180
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.00816546600071888,
+          "witness_verified": null,
+          "peak_kB": 4188
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.010268248000102176,
+          "witness_verified": null,
+          "peak_kB": 4180
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.008981715000118129,
+          "witness_verified": null,
+          "peak_kB": 4176
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.010816120000527008,
+          "witness_verified": null,
+          "peak_kB": 4168
+        }
+      ],
+      "z3_total_seconds": 0.2000903250045667,
+      "z3_first_sat": "f11",
+      "z3_seconds_to_first_sat": 0.13528834400131018,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4588
+    },
+    {
+      "input": "conjugate of f12",
+      "map": [
+        [
+          "0",
+          "0",
+          "0",
+          "4/3",
+          "12/5",
+          "36/5"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-5/4",
+          "-107/36",
+          "-1"
+        ]
+      ],
+      "exact_orbit": "f12",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.1221619997741072,
+          "peak_kB": 7.5048828125,
+          "answer": "f12"
+        },
+        "quadplane_float": {
+          "ms": 0.4070610002600006,
+          "peak_kB": 7.42578125,
+          "answer": [
+            "f12",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.1482719999330584,
+          "peak_kB": 2.6328125,
+          "answer": "f12"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.0002811859994835686,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.0002769209995676647,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.00025473799996689195,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.0002790509997794288,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.00029819400060659973,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.00022088600053393748,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.00019460299972706707,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.000252277000072354,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.0003199920001861756,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.0003192249996573082,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.00045813300039299065,
+          "witness_verified": null,
+          "peak_kB": 456
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.0002739040000960813,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.00030152299950714223,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.0002514990001145634,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f12",
+          "answer": "sat",
+          "seconds": 0.009388748999299423,
+          "witness_verified": true,
+          "peak_kB": 4576
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.0003731540000444511,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.00029452499984472524,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.00032754100084275706,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.0003031409996765433,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.024442754999654426,
+          "witness_verified": null,
+          "peak_kB": 4308
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.012217693999446055,
+          "witness_verified": null,
+          "peak_kB": 4256
+        }
+      ],
+      "z3_total_seconds": 0.051329690998500155,
+      "z3_first_sat": "f12",
+      "z3_seconds_to_first_sat": 0.013370880998991197,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4576
+    },
+    {
+      "input": "conjugate of f13",
+      "map": [
+        [
+          "0",
+          "3/5",
+          "-5",
+          "-3/5",
+          "-13",
+          "59/3"
+        ],
+        [
+          "0",
+          "-3/5",
+          "5",
+          "3/5",
+          "13",
+          "-18"
+        ]
+      ],
+      "exact_orbit": "f13",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.728019999973185,
+          "peak_kB": 10.455078125,
+          "answer": "f13"
+        },
+        "quadplane_float": {
+          "ms": 0.427664999733679,
+          "peak_kB": 10.06640625,
+          "answer": [
+            "f13",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.09381299969390966,
+          "peak_kB": 2.671875,
+          "answer": "f13"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.009134242999607523,
+          "witness_verified": null,
+          "peak_kB": 4332
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.010510328000236768,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.008562586999687483,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.01263087400002405,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.009337623000647,
+          "witness_verified": null,
+          "peak_kB": 4312
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.01223416199991334,
+          "witness_verified": null,
+          "peak_kB": 4328
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.00871241899949382,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.01089703800062125,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.011011003999556124,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.011630525999862584,
+          "witness_verified": null,
+          "peak_kB": 4280
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.010571658000117168,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.013712465999560663,
+          "witness_verified": null,
+          "peak_kB": 4264
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.010088013999848044,
+          "witness_verified": null,
+          "peak_kB": 4272
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.00997505400027876,
+          "witness_verified": null,
+          "peak_kB": 4264
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.010255160999804502,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f13",
+          "answer": "sat",
+          "seconds": 0.008940503000303579,
+          "witness_verified": true,
+          "peak_kB": 4560
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.011237140999583062,
+          "witness_verified": null,
+          "peak_kB": 4272
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.00885731099970144,
+          "witness_verified": null,
+          "peak_kB": 4264
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.010266420999869297,
+          "witness_verified": null,
+          "peak_kB": 4256
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.009258066000256804,
+          "witness_verified": null,
+          "peak_kB": 4316
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.009827780999330571,
+          "witness_verified": null,
+          "peak_kB": 4308
+        }
+      ],
+      "z3_total_seconds": 0.21765037999830383,
+      "z3_first_sat": "f13",
+      "z3_seconds_to_first_sat": 0.16820365999956266,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4560
+    },
+    {
+      "input": "conjugate of f13_0",
+      "map": [
+        [
+          "4",
+          "13/5",
+          "769/200",
+          "-8",
+          "-63/10",
+          "3"
+        ],
+        [
+          "48/5",
+          "156/25",
+          "2307/250",
+          "-96/5",
+          "-378/25",
+          "21/2"
+        ]
+      ],
+      "exact_orbit": "f13_0",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.8592249998619081,
+          "peak_kB": 11.978515625,
+          "answer": "f13_0"
+        },
+        "quadplane_float": {
+          "ms": 1.2080119995516725,
+          "peak_kB": 16.8046875,
+          "answer": [
+            "f13_0",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.15400899974338245,
+          "peak_kB": 2.828125,
+          "answer": "f13_0"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.009495174000221596,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.01612245799969969,
+          "witness_verified": null,
+          "peak_kB": 4356
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.010891995000747556,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.012851337000029162,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.009403203000147187,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.008948430000600638,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.010725086000093143,
+          "witness_verified": null,
+          "peak_kB": 4356
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.008978736999779358,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.01074197300022206,
+          "witness_verified": null,
+          "peak_kB": 4356
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.011720911999873351,
+          "witness_verified": null,
+          "peak_kB": 4360
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.008177076000720263,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.011887636000210478,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.009601583999938157,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.010143141000298783,
+          "witness_verified": null,
+          "peak_kB": 4344
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.008640099999865924,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.00910310900053446,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "sat",
+          "seconds": 0.01096143300037511,
+          "witness_verified": true,
+          "peak_kB": 4600
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.009298181999838562,
+          "witness_verified": null,
+          "peak_kB": 4344
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.010823669000274094,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.014178274999721907,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.009633851000216964,
+          "witness_verified": null,
+          "peak_kB": 4328
+        }
+      ],
+      "z3_total_seconds": 0.22232736100340844,
+      "z3_first_sat": "f13_0",
+      "z3_seconds_to_first_sat": 0.17839338400335691,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4600
+    },
+    {
+      "input": "conjugate of f14",
+      "map": [
+        [
+          "-27/32",
+          "-9/20",
+          "-3/50",
+          "-21/2",
+          "-18/5",
+          "-151/4"
+        ],
+        [
+          "27/80",
+          "9/50",
+          "3/125",
+          "21/5",
+          "36/25",
+          "151/10"
+        ]
+      ],
+      "exact_orbit": "f14",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.3591409997388837,
+          "peak_kB": 11.33203125,
+          "answer": "f14"
+        },
+        "quadplane_float": {
+          "ms": 1.1880790007126052,
+          "peak_kB": 17.1796875,
+          "answer": [
+            "f14",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.13594800020655384,
+          "peak_kB": 2.609375,
+          "answer": "f14"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.01083206200019049,
+          "witness_verified": null,
+          "peak_kB": 4164
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.009424298000340059,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.00896523800020077,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.009251235999727214,
+          "witness_verified": null,
+          "peak_kB": 4160
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.010230652000245755,
+          "witness_verified": null,
+          "peak_kB": 4168
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.010530402000767936,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.008263925999926869,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.009074841000256129,
+          "witness_verified": null,
+          "peak_kB": 4348
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.008788201000243134,
+          "witness_verified": null,
+          "peak_kB": 4292
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.010030505000031553,
+          "witness_verified": null,
+          "peak_kB": 4168
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.009885992000818078,
+          "witness_verified": null,
+          "peak_kB": 4356
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.012711782000224048,
+          "witness_verified": null,
+          "peak_kB": 4284
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.011028657000679232,
+          "witness_verified": null,
+          "peak_kB": 4344
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.009115232000112883,
+          "witness_verified": null,
+          "peak_kB": 4288
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.0063433509994865744,
+          "witness_verified": null,
+          "peak_kB": 4156
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.015105161000064982,
+          "witness_verified": null,
+          "peak_kB": 4292
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.007284932999937155,
+          "witness_verified": null,
+          "peak_kB": 4168
+        },
+        {
+          "normal_form": "f14",
+          "answer": "sat",
+          "seconds": 0.00954348800041771,
+          "witness_verified": true,
+          "peak_kB": 4588
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.012614287999895168,
+          "witness_verified": null,
+          "peak_kB": 4296
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.008776837000368687,
+          "witness_verified": null,
+          "peak_kB": 4160
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.008930484999837063,
+          "witness_verified": null,
+          "peak_kB": 4160
+        }
+      ],
+      "z3_total_seconds": 0.2067315670037715,
+      "z3_first_sat": "f14",
+      "z3_seconds_to_first_sat": 0.17640995700367057,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4588
+    },
+    {
+      "input": "conjugate of f15",
+      "map": [
+        [
+          "1/5",
+          "-1",
+          "5/4",
+          "8/5",
+          "-4",
+          "53/15"
+        ],
+        [
+          "-5",
+          "25",
+          "-125/4",
+          "-40",
+          "100",
+          "-321/4"
+        ]
+      ],
+      "exact_orbit": "f15",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.017628999761655,
+          "peak_kB": 10.7958984375,
+          "answer": "f15"
+        },
+        "quadplane_float": {
+          "ms": 1.183577999654517,
+          "peak_kB": 13.2890625,
+          "answer": [
+            "f15",
+            "numerical"
+          ]
+        },
+        "baseline": {
+          "ms": 0.06202500026120106,
+          "peak_kB": 2.5703125,
+          "answer": "f15"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.010683055999834323,
+          "witness_verified": null,
+          "peak_kB": 4152
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.008693426999343501,
+          "witness_verified": null,
+          "peak_kB": 4332
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.016008755000257224,
+          "witness_verified": null,
+          "peak_kB": 4328
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.009602282999367162,
+          "witness_verified": null,
+          "peak_kB": 4152
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.009552825999890047,
+          "witness_verified": null,
+          "peak_kB": 4152
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.009923933999743895,
+          "witness_verified": null,
+          "peak_kB": 4328
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.01030962400000135,
+          "witness_verified": null,
+          "peak_kB": 4328
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.011002852999808965,
+          "witness_verified": null,
+          "peak_kB": 4328
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.01095171399992978,
+          "witness_verified": null,
+          "peak_kB": 4336
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.013211528999818256,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.010801999000250362,
+          "witness_verified": null,
+          "peak_kB": 4340
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.00887776999934431,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.009863471999778994,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.009779719000107434,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.009228859999893757,
+          "witness_verified": null,
+          "peak_kB": 4156
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.00986412800011749,
+          "witness_verified": null,
+          "peak_kB": 4320
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.010043248999863863,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.006958418000067468,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f15",
+          "answer": "sat",
+          "seconds": 0.008486647999234265,
+          "witness_verified": true,
+          "peak_kB": 4440
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.008414642999923672,
+          "witness_verified": null,
+          "peak_kB": 4156
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.00862109399986366,
+          "witness_verified": null,
+          "peak_kB": 4144
+        }
+      ],
+      "z3_total_seconds": 0.21088000099643978,
+      "z3_first_sat": "f15",
+      "z3_seconds_to_first_sat": 0.19384426399665244,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4440
+    },
+    {
+      "input": "conjugate of f16",
+      "map": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-1/2",
+          "3/5",
+          "9/2"
+        ]
+      ],
+      "exact_orbit": "f16",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.3326839998626383,
+          "peak_kB": 6.548828125,
+          "answer": "f16"
+        },
+        "quadplane_float": {
+          "ms": 0.3284960002929438,
+          "peak_kB": 6.265625,
+          "answer": [
+            "f16",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.08915900070860516,
+          "peak_kB": 2.5078125,
+          "answer": "f16"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.00028767499952664366,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.0003175210003973916,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.0003029350000360864,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.00026333300047554076,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.00031468699944525724,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.0002782139999908395,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.0002730550004343968,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.0003342239997436991,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.000544684000487905,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.0002596889999040286,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.0013843870001437608,
+          "witness_verified": null,
+          "peak_kB": 380
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.00040447699939250015,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.00027840700022352394,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.0002668370007086196,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.008510120999744686,
+          "witness_verified": null,
+          "peak_kB": 4016
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.0003136810000796686,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.00028272300005482975,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.00026495200017961906,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.0003044619998036069,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f16",
+          "answer": "sat",
+          "seconds": 0.007939997999528714,
+          "witness_verified": true,
+          "peak_kB": 4356
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.009325541999714915,
+          "witness_verified": null,
+          "peak_kB": 4024
+        }
+      ],
+      "z3_total_seconds": 0.03245160400001623,
+      "z3_first_sat": "f16",
+      "z3_seconds_to_first_sat": 0.023126062000301317,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 4356
+    },
+    {
+      "input": "conjugate of f17",
+      "map": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "-2"
+        ]
+      ],
+      "exact_orbit": "f17",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.0795879998113378,
+          "peak_kB": 4.328125,
+          "answer": "f17"
+        },
+        "quadplane_float": {
+          "ms": 0.32723900039854925,
+          "peak_kB": 6.078125,
+          "answer": [
+            "f17",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.08713000079296762,
+          "peak_kB": 2.3515625,
+          "answer": "f17"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.0006040429998392938,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.0002203859994551749,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.0002869529998861253,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.0003175230003762408,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.00030162900020513916,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.00028339400068944087,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.0002669969999260502,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.0002956850003101863,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.00029289800022525014,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.00026994800009561004,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.00044904599963047076,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.0002698819998840918,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.000284562000160804,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.000270864999947662,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.0004752260001623654,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.0002867359999072505,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.00027272599982097745,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.0003979089997301344,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.00028027500047755893,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.00031569000020681415,
+          "witness_verified": null,
+          "peak_kB": 316
+        },
+        {
+          "normal_form": "f17",
+          "answer": "sat",
+          "seconds": 0.005795347999992373,
+          "witness_verified": true,
+          "peak_kB": 3540
+        }
+      ],
+      "z3_total_seconds": 0.012237721000929014,
+      "z3_first_sat": "f17",
+      "z3_seconds_to_first_sat": 0.012237721000929014,
+      "z3_answers": {
+        "sat": 1,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 0,
+        "error": 0
+      },
+      "z3_own_normal_form": "sat",
+      "z3_peak_kB_max": 3540
+    },
+    {
+      "input": "integer map 1",
+      "map": [
+        [
+          "3",
+          "2",
+          "-2",
+          "2",
+          "-1",
+          "-3"
+        ],
+        [
+          "1",
+          "-2",
+          "-1",
+          "0",
+          "-3",
+          "-3"
+        ]
+      ],
+      "exact_orbit": "f1_0",
+      "local": {
+        "quadplane_exact": {
+          "ms": 0.911150000320049,
+          "peak_kB": 12.9443359375,
+          "answer": "f1_0"
+        },
+        "quadplane_float": {
+          "ms": 0.22738799998478498,
+          "peak_kB": 10.515625,
+          "answer": [
+            "f1_0",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.07579300017823698,
+          "peak_kB": 3.078125,
+          "answer": "f1_0"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.2598475140002847,
+          "witness_verified": null,
+          "peak_kB": 5592
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "timeout",
+          "seconds": 60.06524116699984,
+          "witness_verified": null,
+          "peak_kB": 23128
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 1.6382960010005263,
+          "witness_verified": null,
+          "peak_kB": 6056
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.25254518400015513,
+          "witness_verified": null,
+          "peak_kB": 5596
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.1487190690004354,
+          "witness_verified": null,
+          "peak_kB": 5592
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "timeout",
+          "seconds": 60.06683407499986,
+          "witness_verified": null,
+          "peak_kB": 20452
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 1.4876010130001305,
+          "witness_verified": null,
+          "peak_kB": 6056
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 1.9460918830000082,
+          "witness_verified": null,
+          "peak_kB": 6052
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.09640217200012557,
+          "witness_verified": null,
+          "peak_kB": 5476
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "timeout",
+          "seconds": 60.06424198100012,
+          "witness_verified": null,
+          "peak_kB": 14924
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.17862599700038118,
+          "witness_verified": null,
+          "peak_kB": 5636
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.24080551200040645,
+          "witness_verified": null,
+          "peak_kB": 5628
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.34711347299980844,
+          "witness_verified": null,
+          "peak_kB": 5628
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.3378125560002445,
+          "witness_verified": null,
+          "peak_kB": 5628
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.030582305999814707,
+          "witness_verified": null,
+          "peak_kB": 5356
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.12382574399998703,
+          "witness_verified": null,
+          "peak_kB": 5480
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "timeout",
+          "seconds": 60.06531687700044,
+          "witness_verified": null,
+          "peak_kB": 13760
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.24799566700039577,
+          "witness_verified": null,
+          "peak_kB": 5628
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.28130188199975237,
+          "witness_verified": null,
+          "peak_kB": 5632
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.02729291900050157,
+          "witness_verified": null,
+          "peak_kB": 5360
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.03243719700003567,
+          "witness_verified": null,
+          "peak_kB": 5364
+        }
+      ],
+      "z3_total_seconds": 247.93893018900326,
+      "z3_first_sat": null,
+      "z3_seconds_to_first_sat": null,
+      "z3_answers": {
+        "sat": 0,
+        "unsat": 17,
+        "unknown": 0,
+        "timeout": 4,
+        "error": 0
+      },
+      "z3_own_normal_form": "timeout",
+      "z3_peak_kB_max": 23128
+    },
+    {
+      "input": "integer map 2",
+      "map": [
+        [
+          "-1",
+          "3",
+          "-2",
+          "-1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "2",
+          "-3",
+          "-2",
+          "0",
+          "3"
+        ]
+      ],
+      "exact_orbit": "f1_0",
+      "local": {
+        "quadplane_exact": {
+          "ms": 0.8346499998879153,
+          "peak_kB": 13.3251953125,
+          "answer": "f1_0"
+        },
+        "quadplane_float": {
+          "ms": 0.3098580000369111,
+          "peak_kB": 9.97265625,
+          "answer": [
+            "f1_0",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.0646779999442515,
+          "peak_kB": 2.796875,
+          "answer": "f1_0"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.0882856840007662,
+          "witness_verified": null,
+          "peak_kB": 4488
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "timeout",
+          "seconds": 60.06551421400036,
+          "witness_verified": null,
+          "peak_kB": 21240
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 1.0674752519998947,
+          "witness_verified": null,
+          "peak_kB": 5868
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.11584174600011465,
+          "witness_verified": null,
+          "peak_kB": 4484
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.10730190800040873,
+          "witness_verified": null,
+          "peak_kB": 4468
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "timeout",
+          "seconds": 60.04746096999952,
+          "witness_verified": null,
+          "peak_kB": 17004
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.8607083039996724,
+          "witness_verified": null,
+          "peak_kB": 5872
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 1.274155095000424,
+          "witness_verified": null,
+          "peak_kB": 5872
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.053395621000163374,
+          "witness_verified": null,
+          "peak_kB": 4416
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 8.732650977999583,
+          "witness_verified": null,
+          "peak_kB": 8548
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.05694682899957115,
+          "witness_verified": null,
+          "peak_kB": 4464
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.13617417299974477,
+          "witness_verified": null,
+          "peak_kB": 4584
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.13194232499972713,
+          "witness_verified": null,
+          "peak_kB": 4584
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.11340182700041623,
+          "witness_verified": null,
+          "peak_kB": 4584
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.023337924000770727,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.051778447999822674,
+          "witness_verified": null,
+          "peak_kB": 4428
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 8.413642195000648,
+          "witness_verified": null,
+          "peak_kB": 8572
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.1534044560003167,
+          "witness_verified": null,
+          "peak_kB": 4584
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.15638880000005884,
+          "witness_verified": null,
+          "peak_kB": 4580
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.015147963999879721,
+          "witness_verified": null,
+          "peak_kB": 4324
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.023969001000295975,
+          "witness_verified": null,
+          "peak_kB": 4316
+        }
+      ],
+      "z3_total_seconds": 141.68892371400216,
+      "z3_first_sat": null,
+      "z3_seconds_to_first_sat": null,
+      "z3_answers": {
+        "sat": 0,
+        "unsat": 19,
+        "unknown": 0,
+        "timeout": 2,
+        "error": 0
+      },
+      "z3_own_normal_form": "timeout",
+      "z3_peak_kB_max": 21240
+    },
+    {
+      "input": "integer map 3",
+      "map": [
+        [
+          "0",
+          "-2",
+          "-2",
+          "1",
+          "2",
+          "2"
+        ],
+        [
+          "-2",
+          "0",
+          "-1",
+          "-1",
+          "1",
+          "2"
+        ]
+      ],
+      "exact_orbit": "f1",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.3338110002223402,
+          "peak_kB": 11.69921875,
+          "answer": "f1"
+        },
+        "quadplane_float": {
+          "ms": 0.36120099957770435,
+          "peak_kB": 9.9609375,
+          "answer": [
+            "f1",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.12099200012016809,
+          "peak_kB": 2.734375,
+          "answer": "f1"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "timeout",
+          "seconds": 60.060551436000424,
+          "witness_verified": null,
+          "peak_kB": 20676
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.2552759979998882,
+          "witness_verified": null,
+          "peak_kB": 5964
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.06572819299981347,
+          "witness_verified": null,
+          "peak_kB": 5544
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 3.1312759590000496,
+          "witness_verified": null,
+          "peak_kB": 6508
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.09686545099975774,
+          "witness_verified": null,
+          "peak_kB": 5496
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.2798775569999634,
+          "witness_verified": null,
+          "peak_kB": 5976
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.0781645799997932,
+          "witness_verified": null,
+          "peak_kB": 5544
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.08662948700020934,
+          "witness_verified": null,
+          "peak_kB": 5540
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.04725543799941079,
+          "witness_verified": null,
+          "peak_kB": 5444
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.26017833199966844,
+          "witness_verified": null,
+          "peak_kB": 5580
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.017140795000159414,
+          "witness_verified": null,
+          "peak_kB": 4400
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.03209900199999538,
+          "witness_verified": null,
+          "peak_kB": 5444
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.048941785000351956,
+          "witness_verified": null,
+          "peak_kB": 5444
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.03895718500007206,
+          "witness_verified": null,
+          "peak_kB": 5444
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.04493590200036124,
+          "witness_verified": null,
+          "peak_kB": 5404
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.04539853799997218,
+          "witness_verified": null,
+          "peak_kB": 5448
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.24724534100005258,
+          "witness_verified": null,
+          "peak_kB": 5576
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.04591117099971598,
+          "witness_verified": null,
+          "peak_kB": 5440
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.049540183000317484,
+          "witness_verified": null,
+          "peak_kB": 5440
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.03275741600009496,
+          "witness_verified": null,
+          "peak_kB": 5404
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.04373315700013336,
+          "witness_verified": null,
+          "peak_kB": 5408
+        }
+      ],
+      "z3_total_seconds": 65.0084629060002,
+      "z3_first_sat": null,
+      "z3_seconds_to_first_sat": null,
+      "z3_answers": {
+        "sat": 0,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 1,
+        "error": 0
+      },
+      "z3_own_normal_form": "timeout",
+      "z3_peak_kB_max": 20676
+    },
+    {
+      "input": "integer map 4",
+      "map": [
+        [
+          "3",
+          "1",
+          "2",
+          "1",
+          "-1",
+          "2"
+        ],
+        [
+          "1",
+          "2",
+          "-1",
+          "3",
+          "0",
+          "-3"
+        ]
+      ],
+      "exact_orbit": "f1",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.4583470001525711,
+          "peak_kB": 13.0712890625,
+          "answer": "f1"
+        },
+        "quadplane_float": {
+          "ms": 0.35128500076098135,
+          "peak_kB": 10.48046875,
+          "answer": [
+            "f1",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.12296099976083497,
+          "peak_kB": 2.890625,
+          "answer": "f1"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "timeout",
+          "seconds": 60.060661370999696,
+          "witness_verified": null,
+          "peak_kB": 13356
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "unsat",
+          "seconds": 0.2541959149994,
+          "witness_verified": null,
+          "peak_kB": 5672
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.12991145800060622,
+          "witness_verified": null,
+          "peak_kB": 5544
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.6056233389999761,
+          "witness_verified": null,
+          "peak_kB": 5936
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.3048358770001869,
+          "witness_verified": null,
+          "peak_kB": 5776
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "unsat",
+          "seconds": 0.30100273300013214,
+          "witness_verified": null,
+          "peak_kB": 5664
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 0.13561853700048232,
+          "witness_verified": null,
+          "peak_kB": 5540
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 0.12181317700014915,
+          "witness_verified": null,
+          "peak_kB": 5544
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.11261478600044939,
+          "witness_verified": null,
+          "peak_kB": 5488
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 0.10737843500010058,
+          "witness_verified": null,
+          "peak_kB": 5480
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.009474327999669185,
+          "witness_verified": null,
+          "peak_kB": 4376
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.07193233300040447,
+          "witness_verified": null,
+          "peak_kB": 5468
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.08429886500016437,
+          "witness_verified": null,
+          "peak_kB": 5480
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.06563150500005577,
+          "witness_verified": null,
+          "peak_kB": 5468
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.03687910799999372,
+          "witness_verified": null,
+          "peak_kB": 5368
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.10400614099944505,
+          "witness_verified": null,
+          "peak_kB": 5488
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 0.07225304099938512,
+          "witness_verified": null,
+          "peak_kB": 5480
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.07196424900030252,
+          "witness_verified": null,
+          "peak_kB": 5472
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.09071026499987056,
+          "witness_verified": null,
+          "peak_kB": 5488
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.062250558999949135,
+          "witness_verified": null,
+          "peak_kB": 5372
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.06265724600052636,
+          "witness_verified": null,
+          "peak_kB": 5372
+        }
+      ],
+      "z3_total_seconds": 62.865713268000945,
+      "z3_first_sat": null,
+      "z3_seconds_to_first_sat": null,
+      "z3_answers": {
+        "sat": 0,
+        "unsat": 20,
+        "unknown": 0,
+        "timeout": 1,
+        "error": 0
+      },
+      "z3_own_normal_form": "timeout",
+      "z3_peak_kB_max": 13356
+    },
+    {
+      "input": "integer map 5",
+      "map": [
+        [
+          "3",
+          "-2",
+          "-1",
+          "-1",
+          "3",
+          "0"
+        ],
+        [
+          "-2",
+          "3",
+          "0",
+          "2",
+          "-1",
+          "2"
+        ]
+      ],
+      "exact_orbit": "f1_0",
+      "local": {
+        "quadplane_exact": {
+          "ms": 1.235589000316395,
+          "peak_kB": 13.26171875,
+          "answer": "f1_0"
+        },
+        "quadplane_float": {
+          "ms": 0.42297599975427147,
+          "peak_kB": 10.5390625,
+          "answer": [
+            "f1_0",
+            "certified"
+          ]
+        },
+        "baseline": {
+          "ms": 0.1257659996554139,
+          "peak_kB": 2.671875,
+          "answer": "f1_0"
+        }
+      },
+      "z3_queries": [
+        {
+          "normal_form": "f1",
+          "answer": "unsat",
+          "seconds": 0.0784145419993365,
+          "witness_verified": null,
+          "peak_kB": 4456
+        },
+        {
+          "normal_form": "f1_0",
+          "answer": "timeout",
+          "seconds": 60.06592760300009,
+          "witness_verified": null,
+          "peak_kB": 19964
+        },
+        {
+          "normal_form": "f2",
+          "answer": "unsat",
+          "seconds": 0.7410211930000514,
+          "witness_verified": null,
+          "peak_kB": 5936
+        },
+        {
+          "normal_form": "f3",
+          "answer": "unsat",
+          "seconds": 0.07300441500046873,
+          "witness_verified": null,
+          "peak_kB": 4448
+        },
+        {
+          "normal_form": "f4",
+          "answer": "unsat",
+          "seconds": 0.07210854400000244,
+          "witness_verified": null,
+          "peak_kB": 4448
+        },
+        {
+          "normal_form": "f4_0",
+          "answer": "timeout",
+          "seconds": 60.066601929999706,
+          "witness_verified": null,
+          "peak_kB": 20896
+        },
+        {
+          "normal_form": "f5",
+          "answer": "unsat",
+          "seconds": 1.1982377129997985,
+          "witness_verified": null,
+          "peak_kB": 5928
+        },
+        {
+          "normal_form": "f6",
+          "answer": "unsat",
+          "seconds": 1.5289975450004931,
+          "witness_verified": null,
+          "peak_kB": 5968
+        },
+        {
+          "normal_form": "f7",
+          "answer": "unsat",
+          "seconds": 0.03604240300046513,
+          "witness_verified": null,
+          "peak_kB": 4416
+        },
+        {
+          "normal_form": "f7_0",
+          "answer": "unsat",
+          "seconds": 1.4282760309997684,
+          "witness_verified": null,
+          "peak_kB": 6300
+        },
+        {
+          "normal_form": "f8",
+          "answer": "unsat",
+          "seconds": 0.09490671299954556,
+          "witness_verified": null,
+          "peak_kB": 4536
+        },
+        {
+          "normal_form": "f9",
+          "answer": "unsat",
+          "seconds": 0.16827185599959193,
+          "witness_verified": null,
+          "peak_kB": 5568
+        },
+        {
+          "normal_form": "f10",
+          "answer": "unsat",
+          "seconds": 0.1716817810001885,
+          "witness_verified": null,
+          "peak_kB": 5592
+        },
+        {
+          "normal_form": "f11",
+          "answer": "unsat",
+          "seconds": 0.1356237140007579,
+          "witness_verified": null,
+          "peak_kB": 5572
+        },
+        {
+          "normal_form": "f12",
+          "answer": "unsat",
+          "seconds": 0.010362504000113404,
+          "witness_verified": null,
+          "peak_kB": 4296
+        },
+        {
+          "normal_form": "f13",
+          "answer": "unsat",
+          "seconds": 0.03024173899939342,
+          "witness_verified": null,
+          "peak_kB": 4416
+        },
+        {
+          "normal_form": "f13_0",
+          "answer": "unsat",
+          "seconds": 1.6886219360003452,
+          "witness_verified": null,
+          "peak_kB": 6312
+        },
+        {
+          "normal_form": "f14",
+          "answer": "unsat",
+          "seconds": 0.1708917449996079,
+          "witness_verified": null,
+          "peak_kB": 5564
+        },
+        {
+          "normal_form": "f15",
+          "answer": "unsat",
+          "seconds": 0.11762001799979771,
+          "witness_verified": null,
+          "peak_kB": 5564
+        },
+        {
+          "normal_form": "f16",
+          "answer": "unsat",
+          "seconds": 0.011743199999727949,
+          "witness_verified": null,
+          "peak_kB": 4296
+        },
+        {
+          "normal_form": "f17",
+          "answer": "unsat",
+          "seconds": 0.00911696499952086,
+          "witness_verified": null,
+          "peak_kB": 4296
+        }
+      ],
+      "z3_total_seconds": 127.89771408999877,
+      "z3_first_sat": null,
+      "z3_seconds_to_first_sat": null,
+      "z3_answers": {
+        "sat": 0,
+        "unsat": 19,
+        "unknown": 0,
+        "timeout": 2,
+        "error": 0
+      },
+      "z3_own_normal_form": "timeout",
+      "z3_peak_kB_max": 20896
     }
   ],
-  "a_sat": 19,
-  "a_sat_max_seconds": 0.10459385899957852,
-  "a_no_answer": [
-    "f1",
-    "f1_0"
+  "inputs_count": 26,
+  "quadplane_exact_ms": {
+    "median": 1.346475999980612,
+    "max": 1.8592249998619081
+  },
+  "quadplane_float_ms": {
+    "median": 0.4976864997843222,
+    "max": 1.2080119995516725
+  },
+  "baseline_ms": {
+    "median": 0.11759549988710205,
+    "max": 0.16669500018906547
+  },
+  "quadplane_exact_peak_kB": {
+    "median": 13.0078125,
+    "max": 17.43359375
+  },
+  "quadplane_float_peak_kB": {
+    "median": 13.033203125,
+    "max": 17.1796875
+  },
+  "baseline_peak_kB": {
+    "median": 2.828125,
+    "max": 3.765625
+  },
+  "baseline_agrees_with_exact_orbit": 26,
+  "float_mode_answers": [
+    "f1/certified",
+    "f10/certified",
+    "f11/numerical",
+    "f12/certified",
+    "f13/certified",
+    "f13_0/numerical",
+    "f14/numerical",
+    "f15/numerical",
+    "f16/certified",
+    "f17/certified",
+    "f1_0/certified",
+    "f2/numerical",
+    "f3/numerical",
+    "f4/numerical",
+    "f4_0/numerical",
+    "f5/numerical",
+    "f6/numerical",
+    "f7/certified",
+    "f7_0/numerical",
+    "f8/certified",
+    "f9/numerical"
   ],
-  "a_witnesses_verified": 19,
-  "b_true_orbits": [
-    "f1_0",
-    "f1_0",
-    "f1",
-    "f1",
-    "f1_0"
+  "float_mode_certified_and_correct": 14,
+  "z3_total_seconds": {
+    "median": 0.34233383600076195,
+    "max": 247.93893018900326
+  },
+  "z3_own_normal_form_confirmed": 19,
+  "z3_inputs_without_sat": [
+    "conjugate of f1",
+    "conjugate of f1_0",
+    "integer map 1",
+    "integer map 2",
+    "integer map 3",
+    "integer map 4",
+    "integer map 5"
   ],
-  "b_true_orbit_confirmed": 0,
-  "b_refuted_min_max": [
-    17,
-    20
-  ],
-  "b_refuted_max_seconds": 4.1463815659999455
+  "z3_wrong_sat": [],
+  "z3_answers": {
+    "sat": 19,
+    "unsat": 513,
+    "unknown": 0,
+    "timeout": 14,
+    "error": 0
+  },
+  "z3_witnesses_verified": 19,
+  "z3_peak_kB_max": 23400
 }

@@ -13,39 +13,39 @@ Perturbation model
 ------------------
 Let ``z`` be the ten non-constant coefficients of ``f = (g, h)`` (the constant
 terms never enter the invariants).  For a tolerance ``tol >= 0`` the *box*
-``Box(z, tol)`` consists of all real coefficient vectors ``z + d`` with
-``|d_i| <= r_i``, where
+``Box(z, tol)`` consists of all real coefficient vectors ``z + xi`` with
+``|xi_i| <= theta_i``, where
 
-    r_i = tol * s_g   for the coefficients of g,
-    r_i = tol * s_h   for the coefficients of h,
+    theta_i = tol * s_g   for the coefficients of g,
+    theta_i = tol * s_h   for the coefficients of h,
 
 and ``s_g`` (``s_h``) is the largest absolute value among the non-constant
 coefficients of ``g`` (``h``).
 
 Bound
 -----
-Write a perturbation as ``d_i = r_i u_i`` with ``|u_i| <= 1``.  Every quantity
+Write a perturbation as ``xi_i = theta_i u_i`` with ``|u_i| <= 1``.  Every quantity
 ``q`` that occurs while an invariant is evaluated is a polynomial in ``z`` and
-is carried as ``(v, w, sigma, rho)``:
+is carried as ``(v, w, omega, rho)``:
 
-    v     = q(z)                                (exact value),
-    w_i   = r_i * dq/dz_i (z)                   (exact gradient, forward differentiation),
-    sigma = sum_i |w_i|                         (bound of the first-order change),
-    rho  >= |q(z + d) - q(z) - sum_i w_i u_i|   for every ``z + d`` in the box.
+    v     = q(z)                                 (exact value),
+    w_i   = theta_i * dq/dz_i (z)                (exact gradient, forward differentiation),
+    omega = sum_i |w_i|                          (bound of the first-order change),
+    rho  >= |q(z + xi) - q(z) - sum_i w_i u_i|   for every ``z + xi`` in the box.
 
-A coefficient has ``rho = 0``.  With ``Delta(q) = sigma(q) + rho(q)`` the rules
+A coefficient has ``rho = 0``.  With ``Delta(q) = omega(q) + rho(q)`` the rules
 
     rho(a + b) = rho(a - b) = rho(a) + rho(b),        rho(k a) = |k| rho(a),
     rho(a b)   = |a(z)| rho(b) + |b(z)| rho(a) + Delta(a) Delta(b)
 
-preserve the inequality in the last line: write ``a(z + d) = a(z) + w_a.u + e_a``
-with ``|w_a.u| <= sigma(a)`` and ``|e_a| <= rho(a)``, likewise for ``b``, and
-multiply out.  Consequently, for every ``z + d`` in the box,
+preserve the inequality in the last line: write ``a(z + xi) = a(z) + w_a.u + e_a``
+with ``|w_a.u| <= omega(a)`` and ``|e_a| <= rho(a)``, likewise for ``b``, and
+multiply out.  Consequently, for every ``z + xi`` in the box,
 
-    |p(z + d) - p(z)|  <=  Delta(p)  =  sigma(p) + rho(p).
+    |p(z + xi) - p(z)|  <=  Delta(p)  =  omega(p) + rho(p).
 
-The first-order term ``sigma(p) = sum_i r_i |dp/dz_i (z)|`` is exact and
-``rho(p)`` bounds all higher-order terms.  As functions of ``tol``, ``sigma`` is
+The first-order term ``omega(p) = sum_i theta_i |dp/dz_i (z)|`` is exact and
+``rho(p)`` bounds all higher-order terms.  As functions of ``tol``, ``omega`` is
 proportional to ``tol`` and ``rho`` is a polynomial with non-negative
 coefficients and without terms of degree 0 and 1; hence
 ``Delta(tol / b) <= Delta(tol) / b`` for every ``b >= 1``.  All of these numbers
@@ -64,6 +64,20 @@ For small ``tol`` the term ``rho`` is negligible and ``1/(tol * margin)`` is the
 condition number ``sum_i s_i |dp/dz_i| / |p|`` of the zero test: ``tol * margin``
 is, to first order, the relative distance from ``z`` to the set ``{p = 0}``.
 
+Compatibility with the orbits
+-----------------------------
+A component whose absolute value exceeds its bound (margin > 1; in particular
+every component with status NONZERO) has the same sign at every point of the
+box.  :data:`ORBIT_SIGNS` records, for each real orbit, the tests that vanish or have
+a fixed sign at all its maps, and :data:`ORBIT_PAIR_SIGNS` and
+:data:`ORBIT_TRIPLE_SIGNS` the pairs and triples of components whose product
+has a fixed sign there.  :func:`excluded_orbits`
+returns the orbits that contradict one of these tabulated relations and
+therefore contain no map of the box (an orbit that is not returned need not
+contain one).  :func:`quadplane.classify` and :func:`quadplane.critical_analyze`
+never report an excluded orbit (or its critical set) and remove it from the
+candidates.
+
 All comparisons are exact integer comparisons, so the outcome does not depend
 on the platform, on rounding modes or on any linear-algebra library.  Because
 the invariants are homogeneous in the coefficients of ``g`` and in those of
@@ -81,10 +95,12 @@ from decimal import Decimal
 from enum import Enum
 from fractions import Fraction
 from math import inf, lcm
+from typing import Any, cast
 
 from .exceptions import InvalidMapError
+from .orbits import ORBIT_IDS_REAL
 
-# A quantity: (v, w, sigma, rho) as described in the module docstring.
+# A quantity: (v, w, omega, rho) as described in the module docstring.
 Num = tuple[int, list[int], int, int]
 
 
@@ -118,10 +134,20 @@ class TestOutcome:
     sign_conflict:
         ``True`` iff two components that are not ZERO have opposite signs
         (meaningful only for vector tests whose sign is used).
+    certified_signs:
+        For each component (in the order of :data:`COMPONENTS`), its sign if
+        its absolute value exceeds its bound (margin > 1, which holds for every
+        component of status NONZERO), else 0.  A component with a nonzero entry
+        has this sign at every point of the perturbation box.
+    bound:
+        ``"taylor"`` if the status of a component was decided with the bound of
+        its exact Taylor expansion, ``"propagated"`` otherwise (see the module
+        docstring).
 
     The sign of a test is *decided* if its status is NONZERO and
-    ``sign_conflict`` is false; it is then the sign of every component that is
-    not ZERO, at every point of the perturbation box.
+    ``sign_conflict`` is false; the component with the largest margin then
+    has this sign at every point of the perturbation box, and no component
+    that is not ZERO has the opposite sign at the stored input.
     """
 
     __test__ = False  # not a pytest test class
@@ -132,6 +158,8 @@ class TestOutcome:
     sign: int
     margin: float
     sign_conflict: bool = False
+    certified_signs: tuple[int, ...] = ()
+    bound: str = "propagated"
 
     def as_dict(self) -> dict[str, object]:
         """Plain-dict form used in ``ClassificationResult.diagnostics``."""
@@ -140,6 +168,7 @@ class TestOutcome:
             "status": self.status.value,
             "exact_nonzero": self.exact_nonzero,
             "margin": self.margin,
+            "bound": self.bound,
         }
 
 
@@ -149,35 +178,120 @@ TEST_DESCRIPTIONS: dict[str, str] = {
     "jac_quadratic": "(A, B, C): quadratic coefficients of the Jacobian J",
     "det_phi2": "det Phi2",
     "degenerate_parabola": "(BD - 2AE, 2CD - BE): zero iff (D, E) lies in the range of Phi1",
-    "psi1_minors": "the four 3x3 minors of Psi1",
+    "psi1_minors": "the 3x3 minors of Psi1 with the columns 123, 124, 134, 234",
     "jac_linear": "(D, E): linear coefficients of J",
     "jac_constant": "F: constant coefficient of J",
     "jac_trace": "A + C",
     "parallel_lines": "D^2 + E^2 - 4F(A + C)",
-    "quadratic_parts": "the six quadratic coefficients of g and h",
-    "linear_parts": "the four linear coefficients of g and h",
-    "disc_quadratic": "discriminants b^2 - 4ac of the quadratic parts of g and h",
-    "null_direction": "quadratic parts of g and h evaluated at the direction (E, -D)",
-    "mixed_minors": "2x2 minors of Phi4 pairing a quadratic column with a linear column",
-    "hess_on_linear": "(2ae - bd, be - 2cd) for g and for h: Hessian of the quadratic part "
-    "applied to the direction (e, -d) of the linear part",
+    "quadratic_parts": "(a1, b1, c1, a2, b2, c2): the quadratic coefficients of g and h",
+    "linear_parts": "(d1, e1, d2, e2): the linear coefficients of g and h",
+    "disc_quadratic": "(b1^2 - 4a1c1, b2^2 - 4a2c2): discriminants of the quadratic parts",
+    "null_direction": "(g2(E, -D), h2(E, -D)): quadratic parts of g and h at the direction (E, -D)",
+    "mixed_minors": "(a1d2 - a2d1, a1e2 - a2e1, b1d2 - b2d1, b1e2 - b2e1, c1d2 - c2d1, "
+    "c1e2 - c2e1): 2x2 minors of Phi4 pairing a quadratic column with a linear column",
+    "hess_on_linear": "(2a1e1 - b1d1, b1e1 - 2c1d1, 2a2e2 - b2d2, b2e2 - 2c2d2): Hessian of "
+    "the quadratic part applied to the direction (e, -d) of the linear part, for g and for h",
+}
+
+#: Name of each component of each test, in the order in which it is evaluated.
+COMPONENTS: dict[str, tuple[str, ...]] = {
+    "det_phi1": ("det Phi1",),
+    "det_phi2": ("det Phi2",),
+    "jac_quadratic": ("A", "B", "C"),
+    "degenerate_parabola": ("BD - 2AE", "2CD - BE"),
+    "psi1_minors": ("Psi1 minor 123", "Psi1 minor 124", "Psi1 minor 134", "Psi1 minor 234"),
+    "jac_linear": ("D", "E"),
+    "jac_constant": ("F",),
+    "jac_trace": ("A + C",),
+    "parallel_lines": ("D^2 + E^2 - 4F(A + C)",),
+    "quadratic_parts": ("a1", "b1", "c1", "a2", "b2", "c2"),
+    "linear_parts": ("d1", "e1", "d2", "e2"),
+    "disc_quadratic": ("b1^2 - 4a1c1", "b2^2 - 4a2c2"),
+    "null_direction": ("g2(E, -D)", "h2(E, -D)"),
+    "mixed_minors": (
+        "a1d2 - a2d1",
+        "a1e2 - a2e1",
+        "b1d2 - b2d1",
+        "b1e2 - b2e1",
+        "c1d2 - c2d1",
+        "c1e2 - c2e1",
+    ),
+    "hess_on_linear": ("2a1e1 - b1d1", "b1e1 - 2c1d1", "2a2e2 - b2d2", "b2e2 - 2c2d2"),
 }
 
 
 # ---------------------------------- arithmetic ----------------------------------
 
 
+class _Taylor:
+    """
+    Exact Taylor expansion of a quantity at the stored input.
+
+    A polynomial with integer coefficients in the variables ``u_i`` of a
+    perturbation ``xi_i = theta_i u_i``, ``|u_i| <= 1``; a monomial is stored as its
+    exponent vector, 8 bits per variable, packed into an int.  The test formulas
+    below accept these objects in place of quantities ``(v, w, omega, rho)``.
+    """
+
+    __slots__ = ("terms",)
+
+    def __init__(self, terms: dict[int, int]) -> None:
+        self.terms = terms
+
+    @classmethod
+    def coefficient(cls, value: int, index: int, radius: int) -> _Taylor:
+        """The coefficient ``value + radius * u_index``."""
+        terms = {0: value} if value else {}
+        if radius:
+            terms[1 << (8 * index)] = radius
+        return cls(terms)
+
+    def add(self, other: _Taylor, sign: int = 1) -> _Taylor:
+        terms = dict(self.terms)
+        for m, c in other.terms.items():
+            total = terms.get(m, 0) + sign * c
+            if total:
+                terms[m] = total
+            else:
+                del terms[m]
+        return _Taylor(terms)
+
+    def mul(self, other: _Taylor) -> _Taylor:
+        terms: dict[int, int] = {}
+        for m1, c1 in self.terms.items():
+            for m2, c2 in other.terms.items():
+                terms[m1 + m2] = terms.get(m1 + m2, 0) + c1 * c2
+        return _Taylor({m: c for m, c in terms.items() if c})
+
+    def scale(self, k: int) -> _Taylor:
+        return _Taylor({m: k * c for m, c in self.terms.items()} if k else {})
+
+    def bound(self) -> int:
+        """``sum |c_alpha|`` over the non-constant monomials: ``|q(z + xi) - q(z)|`` at most."""
+        return sum(abs(c) for m, c in self.terms.items() if m)
+
+
+def _is_taylor(x: object) -> bool:
+    return type(x) is _Taylor
+
+
 def _add(x: Num, y: Num) -> Num:
+    if _is_taylor(x):
+        return cast(Any, x).add(y)
     w = [a + b for a, b in zip(x[1], y[1])]
     return (x[0] + y[0], w, sum(map(abs, w)), x[3] + y[3])
 
 
 def _sub(x: Num, y: Num) -> Num:
+    if _is_taylor(x):
+        return cast(Any, x).add(y, -1)
     w = [a - b for a, b in zip(x[1], y[1])]
     return (x[0] - y[0], w, sum(map(abs, w)), x[3] + y[3])
 
 
 def _mul(x: Num, y: Num) -> Num:
+    if _is_taylor(x):
+        return cast(Any, x).mul(y)
     xv, yv = x[0], y[0]
     w = [xv * b + yv * a for a, b in zip(x[1], y[1])]
     rho = abs(xv) * y[3] + abs(yv) * x[3] + (x[2] + x[3]) * (y[2] + y[3])
@@ -185,6 +299,8 @@ def _mul(x: Num, y: Num) -> Num:
 
 
 def _scale(k: int, x: Num) -> Num:
+    if _is_taylor(x):
+        return cast(Any, x).scale(k)
     ka = abs(k)
     return (k * x[0], [k * a for a in x[1]], ka * x[2], ka * x[3])
 
@@ -281,6 +397,17 @@ class _Evaluator:
         self._band = band
         self._cache: dict[str, Num] = {}
         self._outcomes: dict[str, TestOutcome] = {}
+        self._twin: _Evaluator | None = None
+
+    def _taylor_twin(self) -> _Evaluator:
+        """The same evaluator with every input coefficient replaced by a :class:`_Taylor`."""
+        raise NotImplementedError
+
+    def _taylor_components(self, name: str) -> list[_Taylor]:
+        """Exact Taylor expansions of the components of the test ``name``."""
+        if self._twin is None:
+            self._twin = self._taylor_twin()
+        return cast(list[_Taylor], self._twin._components(name))
 
     def _get(self, name: str, build: Callable[[], Num]) -> Num:
         try:
@@ -295,14 +422,13 @@ class _Evaluator:
 
     @staticmethod
     def _delta(t: Num) -> int:
-        """Bound ``Delta = sigma + rho`` on the change of the quantity over the box."""
+        """Bound ``Delta = omega + rho`` on the change of the quantity over the box."""
         return t[2] + t[3]
 
-    def _status(self, t: Num) -> tuple[Status, float]:
-        v = t[0]
+    def _decide(self, v: int, delta: int) -> tuple[Status, float]:
+        """Status and margin of a value ``v`` that changes by at most ``delta`` on the box."""
         if v == 0:
             return Status.ZERO, 0.0
-        delta = self._delta(t)
         av = abs(v)
         if delta == 0:
             return Status.NONZERO, inf
@@ -328,8 +454,20 @@ class _Evaluator:
         sign = 0
         exact_nonzero = False
         signs_seen: set[int] = set()
-        for t in self._components(name):
-            status, margin = self._status(t)
+        certified: list[int] = []
+        taylor: list[_Taylor] | None = None
+        bound = "propagated"
+        for k, t in enumerate(self._components(name)):
+            used = self._delta(t)
+            status, margin = self._decide(t[0], used)
+            if status is not Status.NONZERO and self._decide(t[0], t[2])[0] is not status:
+                # The first-order term alone would decide otherwise, so the higher-order part
+                # of Delta matters: use the bound of the exact Taylor expansion (never larger).
+                if taylor is None:
+                    taylor = self._taylor_components(name)
+                used = min(taylor[k].bound(), used)
+                status, margin = self._decide(t[0], used)
+                bound = "taylor"
             if t[0] != 0:
                 exact_nonzero = True
                 if margin > best_margin:
@@ -337,6 +475,8 @@ class _Evaluator:
                     sign = 1 if t[0] > 0 else -1
                 if status is not Status.ZERO:
                     signs_seen.add(1 if t[0] > 0 else -1)
+            # |v| > bound: the component has the sign of v at every point of the box.
+            certified.append((1 if t[0] > 0 else -1) if abs(t[0]) > used else 0)
             if status is Status.NONZERO:
                 best_status = Status.NONZERO
             elif status is Status.BORDERLINE and best_status is Status.ZERO:
@@ -349,6 +489,8 @@ class _Evaluator:
             sign=sign,
             margin=max(best_margin, 0.0),
             sign_conflict=len(signs_seen) > 1,
+            certified_signs=tuple(certified),
+            bound=bound,
         )
         self._outcomes[name] = out
         return out
@@ -461,6 +603,15 @@ class ConicEvaluator(JacobianEvaluator):
         self.A, self.B, self.C, self.D, self.E, self.F = nums
         self._jac_factor = factor
 
+    def _taylor_twin(self) -> ConicEvaluator:
+        twin = ConicEvaluator.__new__(ConicEvaluator)
+        _Evaluator.__init__(twin, self._band)
+        twin._jac_factor = self._jac_factor
+        for index, name in enumerate("ABCDEF"):
+            t: Num = getattr(self, name)
+            setattr(twin, name, _Taylor.coefficient(t[0], index, t[2]))
+        return twin
+
 
 class InvariantEvaluator(JacobianEvaluator):
     """
@@ -497,6 +648,16 @@ class InvariantEvaluator(JacobianEvaluator):
         self._jac_factor = g_factor * h_factor
         self.a1, self.b1, self.c1, self.d1, self.e1 = gt
         self.a2, self.b2, self.c2, self.d2, self.e2 = ht
+
+    def _taylor_twin(self) -> InvariantEvaluator:
+        twin = InvariantEvaluator.__new__(InvariantEvaluator)
+        _Evaluator.__init__(twin, self._band)
+        twin._factors = self._factors
+        twin._jac_factor = self._jac_factor
+        for index, name in enumerate(("a1", "b1", "c1", "d1", "e1", "a2", "b2", "c2", "d2", "e2")):
+            t: Num = getattr(self, name)
+            setattr(twin, name, _Taylor.coefficient(t[0], index, t[2]))
+        return twin
 
     # ----- Jacobian coefficients -----
 
@@ -735,6 +896,452 @@ def conic_tree(nonzero: Nonzero, sign: Sign) -> tuple[str, str]:
     return "parallel_lines", "empty"
 
 
+# --------------------------- signs of the tests on the orbits ---------------------------
+
+#: The tests of :func:`orbit_tree` and :func:`conic_tree`, in the order in which
+#: :func:`excluded_orbits` compares them with the orbits.
+SIGN_TESTS: tuple[str, ...] = (
+    "det_phi1",
+    "det_phi2",
+    "jac_quadratic",
+    "degenerate_parabola",
+    "psi1_minors",
+    "jac_linear",
+    "jac_constant",
+    "jac_trace",
+    "parallel_lines",
+    "quadratic_parts",
+    "linear_parts",
+    "disc_quadratic",
+    "null_direction",
+    "mixed_minors",
+    "hess_on_linear",
+)
+
+# The real orbits on which every component of a test vanishes at every map ("0"), is >= 0 at every
+# map ("+") or is <= 0 at every map ("-").  On the orbits not listed for a test, each component of
+# the test takes both signs.  Proofs: docs/method.md, "Signs of the tests on the orbits"; the
+# table is checked in tests/test_consistency.py.
+_VANISHES = {
+    "det_phi1": "f2 f5 f6 f7 f7_0 f8 f9 f10 f11 f12 f13 f13_0 f14 f15 f16 f17",
+    "det_phi2": "f3 f4 f4_0 f5 f6 f7 f7_0 f8 f9 f10 f11 f12 f13 f13_0 f14 f15 f16 f17",
+    "jac_quadratic": "f7 f7_0 f8 f9 f10 f11 f12 f13 f13_0 f14 f15 f16 f17",
+    "degenerate_parabola": "f5 f6 f7 f7_0 f8 f9 f10 f11 f12 f13 f13_0 f14 f15 f16 f17",
+    "psi1_minors": "f4 f4_0 f6 f9 f10 f11 f12 f13 f13_0 f14 f15 f16 f17",
+    "jac_linear": "f10 f11 f12 f13 f13_0 f14 f15 f16 f17",
+    "jac_constant": "f11 f13 f13_0 f14 f15 f16 f17",
+    "jac_trace": "f7 f7_0 f8 f9 f10 f11 f12 f13 f13_0 f14 f15 f16 f17",
+    "parallel_lines": "f6 f10 f11 f12 f13 f13_0 f14 f15 f16 f17",
+    "quadratic_parts": "f12 f16 f17",
+    "linear_parts": "f17",
+    "disc_quadratic": "f9 f10 f11 f12 f14 f15 f16 f17",
+    "null_direction": "f5 f6 f8 f9 f10 f11 f12 f13 f13_0 f14 f15 f16 f17",
+    "mixed_minors": "f12 f13 f13_0 f14 f15 f16 f17",
+    "hess_on_linear": "f11 f12 f15 f16 f17",
+}
+_NONNEGATIVE = {
+    "det_phi1": "f1_0 f4_0",
+    "parallel_lines": "f3 f4 f5 f7 f7_0 f8 f9",
+    "disc_quadratic": "f1_0 f2 f4_0 f5 f6 f7 f8 f13",
+}
+_NONPOSITIVE = {
+    "det_phi1": "f1 f3 f4",
+    "parallel_lines": "f4_0",
+    "disc_quadratic": "f7_0 f13_0",
+}
+
+
+def _sign_table() -> dict[str, dict[str, str]]:
+    table: dict[str, dict[str, str]] = {oid: {} for oid in ORBIT_IDS_REAL}
+    for mark, entries in (("0", _VANISHES), ("+", _NONNEGATIVE), ("-", _NONPOSITIVE)):
+        for test, orbits in entries.items():
+            for oid in orbits.split():
+                table[oid][test] = mark
+    return table
+
+
+#: ``ORBIT_SIGNS[orbit][test]`` is ``"0"`` if every component of the test vanishes at
+#: every real map of the orbit, ``"+"`` (``"-"``) if every component is ``>= 0``
+#: (``<= 0``) there.  A test that is missing takes both signs on the orbit.
+ORBIT_SIGNS: dict[str, dict[str, str]] = _sign_table()
+
+#: Type of the critical set of the maps of each real orbit, as the pair
+#: ``(type over C, type over R)`` returned by :func:`conic_tree`.
+CRITICAL_SET_TYPES: dict[str, tuple[str, str]] = {
+    "f1": ("hyperbola", "hyperbola"),
+    "f1_0": ("ellipse", "ellipse"),
+    "f2": ("parabola", "parabola"),
+    "f3": ("intersecting_lines", "intersecting_lines"),
+    "f4": ("intersecting_lines", "intersecting_lines"),
+    "f4_0": ("intersecting_lines", "point"),
+    "f5": ("parallel_lines", "parallel_lines"),
+    "f6": ("double_line", "double_line"),
+    **dict.fromkeys(("f7", "f7_0", "f8", "f9"), ("line", "line")),
+    **dict.fromkeys(("f10", "f12"), ("empty", "empty")),
+    **dict.fromkeys(("f11", "f13", "f13_0", "f14", "f15", "f16", "f17"), ("plane", "plane")),
+}
+
+
+# Pairs of components whose product is >= 0 or <= 0 at every map of the orbit, for the
+# pairs of components that take both signs on the orbit.  Proofs: docs/method.md, "Signs of
+# the tests on the orbits"; the relations are checked in tests/test_consistency.py.
+_SEMIDEFINITE_QUADRATIC_PART = (  # the quadratic part of J is semidefinite
+    "jac_quadratic[0]*jac_quadratic[2] >= 0",
+    "jac_quadratic[0]*jac_trace[0] >= 0",
+    "jac_quadratic[2]*jac_trace[0] >= 0",
+)
+# f1_0: (A + C) det Phi2 < 0, the critical set is a real ellipse; f2: 2A det Phi2 = -(BD - 2AE)^2.
+_SIGN_OF_DET_PHI2 = (
+    "det_phi2[0]*jac_quadratic[0] <= 0",
+    "det_phi2[0]*jac_quadratic[2] <= 0",
+    "det_phi2[0]*jac_trace[0] <= 0",
+)
+_SEMIDEFINITE_JACOBIAN = (  # J is a constant times a sum of squares of affine functions
+    "jac_quadratic[0]*jac_constant[0] >= 0",
+    "jac_quadratic[2]*jac_constant[0] >= 0",
+    "jac_constant[0]*jac_trace[0] >= 0",
+)
+_HESSIANS = ("hess_on_linear[0]*hess_on_linear[2] >= 0", "hess_on_linear[1]*hess_on_linear[3] >= 0")
+_SEMIDEFINITE_FORMS = (  # the quadratic parts of g and h are semidefinite
+    "quadratic_parts[0]*quadratic_parts[2] >= 0",
+    "quadratic_parts[3]*quadratic_parts[5] >= 0",
+)
+_MIXED_AC = ("mixed_minors[0]*mixed_minors[4] >= 0", "mixed_minors[1]*mixed_minors[5] >= 0")
+_MIXED_AB_BC = ("mixed_minors[0]*mixed_minors[3] >= 0", "mixed_minors[2]*mixed_minors[5] >= 0")
+_MIXED_SQUARE = (
+    *_MIXED_AC,
+    *_MIXED_AB_BC,
+    "mixed_minors[1]*mixed_minors[2] >= 0",
+    "mixed_minors[3]*mixed_minors[4] >= 0",
+)
+_PAIRS = {
+    "f1_0": (*_SEMIDEFINITE_QUADRATIC_PART, *_SIGN_OF_DET_PHI2),
+    "f2": (*_SEMIDEFINITE_QUADRATIC_PART, *_SIGN_OF_DET_PHI2),
+    "f4_0": (
+        *_SEMIDEFINITE_QUADRATIC_PART,
+        *_SEMIDEFINITE_JACOBIAN,
+        *_HESSIANS,
+        *_MIXED_AB_BC,
+        "degenerate_parabola[0]*hess_on_linear[0] >= 0",
+        "degenerate_parabola[0]*hess_on_linear[2] >= 0",
+        "degenerate_parabola[1]*hess_on_linear[1] >= 0",
+        "degenerate_parabola[1]*hess_on_linear[3] >= 0",
+    ),
+    "f5": _SEMIDEFINITE_QUADRATIC_PART,
+    "f6": (*_SEMIDEFINITE_QUADRATIC_PART, *_SEMIDEFINITE_JACOBIAN, *_HESSIANS, *_MIXED_AB_BC),
+    "f7_0": (
+        *_SEMIDEFINITE_FORMS,
+        *_MIXED_AC,
+        "quadratic_parts[0]*null_direction[0] >= 0",
+        "quadratic_parts[2]*null_direction[0] >= 0",
+        "quadratic_parts[3]*null_direction[1] >= 0",
+        "quadratic_parts[5]*null_direction[1] >= 0",
+    ),
+    "f9": (*_SEMIDEFINITE_FORMS, *_MIXED_AC),
+    "f10": (*_SEMIDEFINITE_FORMS, *_HESSIANS, *_MIXED_SQUARE),
+    "f11": (*_SEMIDEFINITE_FORMS, *_MIXED_SQUARE),
+    "f13": _HESSIANS,
+    "f13_0": (*_SEMIDEFINITE_FORMS, *_HESSIANS),
+    "f14": (*_SEMIDEFINITE_FORMS, *_HESSIANS),
+    "f15": _SEMIDEFINITE_FORMS,
+}
+
+Component = tuple[str, int]
+
+
+def _component(text: str) -> Component:
+    """``"test[i]"`` as the pair ``("test", i)``."""
+    name, index = text.rstrip("]").split("[")
+    return name, int(index)
+
+
+def _pair_table() -> dict[str, tuple[tuple[Component, Component, str], ...]]:
+    table: dict[str, tuple[tuple[Component, Component, str], ...]] = {}
+    for oid in ORBIT_IDS_REAL:
+        rows = []
+        for relation in _PAIRS.get(oid, ()):
+            product, sign = relation.split(" ")[0], relation.split(" ")[1]
+            first, second = product.split("*")
+            rows.append((_component(first), _component(second), "+" if sign == ">=" else "-"))
+        table[oid] = tuple(rows)
+    return table
+
+
+#: ``ORBIT_PAIR_SIGNS[orbit]`` lists triples ``((test, i), (test2, j), mark)``: the product of
+#: component ``i`` of ``test`` and component ``j`` of ``test2`` is ``>= 0`` (mark ``"+"``) or
+#: ``<= 0`` (mark ``"-"``) at every real map of the orbit, although each of the two components
+#: takes both signs there.
+ORBIT_PAIR_SIGNS: dict[str, tuple[tuple[Component, Component, str], ...]] = _pair_table()
+
+
+# Products of three components with a fixed sign at every map of the orbit, for components that
+# take both signs on the orbit and of which no two form a pair of ORBIT_PAIR_SIGNS.  Proofs:
+# polynomial identities checked in tests/test_consistency.py.
+_TRIPLES = {
+    "f4": """
+        degenerate_parabola[0]*disc_quadratic[0]*hess_on_linear[0] <= 0
+        degenerate_parabola[0]*disc_quadratic[1]*hess_on_linear[2] <= 0
+        degenerate_parabola[1]*disc_quadratic[0]*hess_on_linear[1] <= 0
+        degenerate_parabola[1]*disc_quadratic[1]*hess_on_linear[3] <= 0
+        jac_quadratic[0]*degenerate_parabola[0]*mixed_minors[0] >= 0
+        jac_quadratic[0]*degenerate_parabola[1]*mixed_minors[2] >= 0
+        jac_quadratic[2]*degenerate_parabola[0]*mixed_minors[3] >= 0
+        jac_quadratic[2]*degenerate_parabola[1]*mixed_minors[5] >= 0
+    """,
+    "f4_0": """
+        degenerate_parabola[0]*jac_constant[0]*mixed_minors[0] <= 0
+        degenerate_parabola[0]*jac_constant[0]*mixed_minors[3] <= 0
+        degenerate_parabola[0]*jac_trace[0]*mixed_minors[0] <= 0
+        degenerate_parabola[0]*jac_trace[0]*mixed_minors[3] <= 0
+        degenerate_parabola[1]*jac_constant[0]*mixed_minors[2] <= 0
+        degenerate_parabola[1]*jac_constant[0]*mixed_minors[5] <= 0
+        degenerate_parabola[1]*jac_trace[0]*mixed_minors[2] <= 0
+        degenerate_parabola[1]*jac_trace[0]*mixed_minors[5] <= 0
+        jac_constant[0]*mixed_minors[0]*hess_on_linear[0] <= 0
+        jac_constant[0]*mixed_minors[0]*hess_on_linear[2] <= 0
+        jac_constant[0]*mixed_minors[2]*hess_on_linear[1] <= 0
+        jac_constant[0]*mixed_minors[2]*hess_on_linear[3] <= 0
+        jac_constant[0]*mixed_minors[3]*hess_on_linear[0] <= 0
+        jac_constant[0]*mixed_minors[3]*hess_on_linear[2] <= 0
+        jac_constant[0]*mixed_minors[5]*hess_on_linear[1] <= 0
+        jac_constant[0]*mixed_minors[5]*hess_on_linear[3] <= 0
+        jac_quadratic[0]*degenerate_parabola[0]*mixed_minors[0] <= 0
+        jac_quadratic[0]*degenerate_parabola[0]*mixed_minors[3] <= 0
+        jac_quadratic[0]*degenerate_parabola[1]*mixed_minors[2] <= 0
+        jac_quadratic[0]*degenerate_parabola[1]*mixed_minors[5] <= 0
+        jac_quadratic[0]*mixed_minors[0]*hess_on_linear[0] <= 0
+        jac_quadratic[0]*mixed_minors[0]*hess_on_linear[2] <= 0
+        jac_quadratic[0]*mixed_minors[2]*hess_on_linear[1] <= 0
+        jac_quadratic[0]*mixed_minors[2]*hess_on_linear[3] <= 0
+        jac_quadratic[0]*mixed_minors[3]*hess_on_linear[0] <= 0
+        jac_quadratic[0]*mixed_minors[3]*hess_on_linear[2] <= 0
+        jac_quadratic[0]*mixed_minors[5]*hess_on_linear[1] <= 0
+        jac_quadratic[0]*mixed_minors[5]*hess_on_linear[3] <= 0
+        jac_quadratic[2]*degenerate_parabola[0]*mixed_minors[0] <= 0
+        jac_quadratic[2]*degenerate_parabola[0]*mixed_minors[3] <= 0
+        jac_quadratic[2]*degenerate_parabola[1]*mixed_minors[2] <= 0
+        jac_quadratic[2]*degenerate_parabola[1]*mixed_minors[5] <= 0
+        jac_quadratic[2]*mixed_minors[0]*hess_on_linear[0] <= 0
+        jac_quadratic[2]*mixed_minors[0]*hess_on_linear[2] <= 0
+        jac_quadratic[2]*mixed_minors[2]*hess_on_linear[1] <= 0
+        jac_quadratic[2]*mixed_minors[2]*hess_on_linear[3] <= 0
+        jac_quadratic[2]*mixed_minors[3]*hess_on_linear[0] <= 0
+        jac_quadratic[2]*mixed_minors[3]*hess_on_linear[2] <= 0
+        jac_quadratic[2]*mixed_minors[5]*hess_on_linear[1] <= 0
+        jac_quadratic[2]*mixed_minors[5]*hess_on_linear[3] <= 0
+        jac_trace[0]*mixed_minors[0]*hess_on_linear[0] <= 0
+        jac_trace[0]*mixed_minors[0]*hess_on_linear[2] <= 0
+        jac_trace[0]*mixed_minors[2]*hess_on_linear[1] <= 0
+        jac_trace[0]*mixed_minors[2]*hess_on_linear[3] <= 0
+        jac_trace[0]*mixed_minors[3]*hess_on_linear[0] <= 0
+        jac_trace[0]*mixed_minors[3]*hess_on_linear[2] <= 0
+        jac_trace[0]*mixed_minors[5]*hess_on_linear[1] <= 0
+        jac_trace[0]*mixed_minors[5]*hess_on_linear[3] <= 0
+    """,
+    "f6": """
+        jac_constant[0]*mixed_minors[0]*hess_on_linear[0] <= 0
+        jac_constant[0]*mixed_minors[0]*hess_on_linear[2] <= 0
+        jac_constant[0]*mixed_minors[2]*hess_on_linear[1] <= 0
+        jac_constant[0]*mixed_minors[2]*hess_on_linear[3] <= 0
+        jac_constant[0]*mixed_minors[3]*hess_on_linear[0] <= 0
+        jac_constant[0]*mixed_minors[3]*hess_on_linear[2] <= 0
+        jac_constant[0]*mixed_minors[5]*hess_on_linear[1] <= 0
+        jac_constant[0]*mixed_minors[5]*hess_on_linear[3] <= 0
+        jac_quadratic[0]*mixed_minors[0]*hess_on_linear[0] <= 0
+        jac_quadratic[0]*mixed_minors[0]*hess_on_linear[2] <= 0
+        jac_quadratic[0]*mixed_minors[2]*hess_on_linear[1] <= 0
+        jac_quadratic[0]*mixed_minors[2]*hess_on_linear[3] <= 0
+        jac_quadratic[0]*mixed_minors[3]*hess_on_linear[0] <= 0
+        jac_quadratic[0]*mixed_minors[3]*hess_on_linear[2] <= 0
+        jac_quadratic[0]*mixed_minors[5]*hess_on_linear[1] <= 0
+        jac_quadratic[0]*mixed_minors[5]*hess_on_linear[3] <= 0
+        jac_quadratic[2]*mixed_minors[0]*hess_on_linear[0] <= 0
+        jac_quadratic[2]*mixed_minors[0]*hess_on_linear[2] <= 0
+        jac_quadratic[2]*mixed_minors[2]*hess_on_linear[1] <= 0
+        jac_quadratic[2]*mixed_minors[2]*hess_on_linear[3] <= 0
+        jac_quadratic[2]*mixed_minors[3]*hess_on_linear[0] <= 0
+        jac_quadratic[2]*mixed_minors[3]*hess_on_linear[2] <= 0
+        jac_quadratic[2]*mixed_minors[5]*hess_on_linear[1] <= 0
+        jac_quadratic[2]*mixed_minors[5]*hess_on_linear[3] <= 0
+        jac_trace[0]*mixed_minors[0]*hess_on_linear[0] <= 0
+        jac_trace[0]*mixed_minors[0]*hess_on_linear[2] <= 0
+        jac_trace[0]*mixed_minors[2]*hess_on_linear[1] <= 0
+        jac_trace[0]*mixed_minors[2]*hess_on_linear[3] <= 0
+        jac_trace[0]*mixed_minors[3]*hess_on_linear[0] <= 0
+        jac_trace[0]*mixed_minors[3]*hess_on_linear[2] <= 0
+        jac_trace[0]*mixed_minors[5]*hess_on_linear[1] <= 0
+        jac_trace[0]*mixed_minors[5]*hess_on_linear[3] <= 0
+    """,
+    "f7": """
+        psi1_minors[0]*quadratic_parts[0]*mixed_minors[0] <= 0
+        psi1_minors[0]*quadratic_parts[1]*mixed_minors[2] <= 0
+        psi1_minors[0]*quadratic_parts[2]*mixed_minors[4] <= 0
+        psi1_minors[1]*quadratic_parts[0]*mixed_minors[1] <= 0
+        psi1_minors[1]*quadratic_parts[1]*mixed_minors[3] <= 0
+        psi1_minors[1]*quadratic_parts[2]*mixed_minors[5] <= 0
+        psi1_minors[2]*quadratic_parts[3]*mixed_minors[0] >= 0
+        psi1_minors[2]*quadratic_parts[4]*mixed_minors[2] >= 0
+        psi1_minors[2]*quadratic_parts[5]*mixed_minors[4] >= 0
+        psi1_minors[3]*quadratic_parts[3]*mixed_minors[1] >= 0
+        psi1_minors[3]*quadratic_parts[4]*mixed_minors[3] >= 0
+        psi1_minors[3]*quadratic_parts[5]*mixed_minors[5] >= 0
+    """,
+    "f7_0": """
+        psi1_minors[0]*null_direction[0]*mixed_minors[0] >= 0
+        psi1_minors[0]*null_direction[0]*mixed_minors[4] >= 0
+        psi1_minors[0]*quadratic_parts[0]*mixed_minors[0] >= 0
+        psi1_minors[0]*quadratic_parts[0]*mixed_minors[4] >= 0
+        psi1_minors[0]*quadratic_parts[1]*mixed_minors[2] >= 0
+        psi1_minors[0]*quadratic_parts[2]*mixed_minors[0] >= 0
+        psi1_minors[0]*quadratic_parts[2]*mixed_minors[4] >= 0
+        psi1_minors[1]*null_direction[0]*mixed_minors[1] >= 0
+        psi1_minors[1]*null_direction[0]*mixed_minors[5] >= 0
+        psi1_minors[1]*quadratic_parts[0]*mixed_minors[1] >= 0
+        psi1_minors[1]*quadratic_parts[0]*mixed_minors[5] >= 0
+        psi1_minors[1]*quadratic_parts[1]*mixed_minors[3] >= 0
+        psi1_minors[1]*quadratic_parts[2]*mixed_minors[1] >= 0
+        psi1_minors[1]*quadratic_parts[2]*mixed_minors[5] >= 0
+        psi1_minors[2]*null_direction[1]*mixed_minors[0] <= 0
+        psi1_minors[2]*null_direction[1]*mixed_minors[4] <= 0
+        psi1_minors[2]*quadratic_parts[3]*mixed_minors[0] <= 0
+        psi1_minors[2]*quadratic_parts[3]*mixed_minors[4] <= 0
+        psi1_minors[2]*quadratic_parts[4]*mixed_minors[2] <= 0
+        psi1_minors[2]*quadratic_parts[5]*mixed_minors[0] <= 0
+        psi1_minors[2]*quadratic_parts[5]*mixed_minors[4] <= 0
+        psi1_minors[3]*null_direction[1]*mixed_minors[1] <= 0
+        psi1_minors[3]*null_direction[1]*mixed_minors[5] <= 0
+        psi1_minors[3]*quadratic_parts[3]*mixed_minors[1] <= 0
+        psi1_minors[3]*quadratic_parts[3]*mixed_minors[5] <= 0
+        psi1_minors[3]*quadratic_parts[4]*mixed_minors[3] <= 0
+        psi1_minors[3]*quadratic_parts[5]*mixed_minors[1] <= 0
+        psi1_minors[3]*quadratic_parts[5]*mixed_minors[5] <= 0
+    """,
+    "f8": """
+        psi1_minors[0]*quadratic_parts[0]*mixed_minors[0] <= 0
+        psi1_minors[0]*quadratic_parts[1]*mixed_minors[2] <= 0
+        psi1_minors[0]*quadratic_parts[2]*mixed_minors[4] <= 0
+        psi1_minors[1]*quadratic_parts[0]*mixed_minors[1] <= 0
+        psi1_minors[1]*quadratic_parts[1]*mixed_minors[3] <= 0
+        psi1_minors[1]*quadratic_parts[2]*mixed_minors[5] <= 0
+        psi1_minors[2]*quadratic_parts[3]*mixed_minors[0] >= 0
+        psi1_minors[2]*quadratic_parts[4]*mixed_minors[2] >= 0
+        psi1_minors[2]*quadratic_parts[5]*mixed_minors[4] >= 0
+        psi1_minors[3]*quadratic_parts[3]*mixed_minors[1] >= 0
+        psi1_minors[3]*quadratic_parts[4]*mixed_minors[3] >= 0
+        psi1_minors[3]*quadratic_parts[5]*mixed_minors[5] >= 0
+    """,
+    "f10": """
+        jac_constant[0]*mixed_minors[0]*hess_on_linear[0] <= 0
+        jac_constant[0]*mixed_minors[0]*hess_on_linear[2] <= 0
+        jac_constant[0]*mixed_minors[1]*hess_on_linear[1] <= 0
+        jac_constant[0]*mixed_minors[1]*hess_on_linear[3] <= 0
+        jac_constant[0]*mixed_minors[2]*hess_on_linear[1] <= 0
+        jac_constant[0]*mixed_minors[2]*hess_on_linear[3] <= 0
+        jac_constant[0]*mixed_minors[3]*hess_on_linear[0] <= 0
+        jac_constant[0]*mixed_minors[3]*hess_on_linear[2] <= 0
+        jac_constant[0]*mixed_minors[4]*hess_on_linear[0] <= 0
+        jac_constant[0]*mixed_minors[4]*hess_on_linear[2] <= 0
+        jac_constant[0]*mixed_minors[5]*hess_on_linear[1] <= 0
+        jac_constant[0]*mixed_minors[5]*hess_on_linear[3] <= 0
+    """,
+}
+
+
+def _triple_table() -> dict[str, tuple[tuple[tuple[Component, Component, Component], str], ...]]:
+    table: dict[str, tuple[tuple[tuple[Component, Component, Component], str], ...]] = {}
+    for oid in ORBIT_IDS_REAL:
+        rows = []
+        for line in _TRIPLES.get(oid, "").split("\n"):
+            if line.strip():
+                product, relation = line.split()[0], line.split()[1]
+                first, second, third = (_component(c) for c in product.split("*"))
+                rows.append(((first, second, third), "+" if relation == ">=" else "-"))
+        table[oid] = tuple(rows)
+    return table
+
+
+#: ``ORBIT_TRIPLE_SIGNS[orbit]`` lists pairs ``((c1, c2, c3), mark)``: the product of the three
+#: components ``ci = (test, index)`` is ``>= 0`` (mark ``"+"``) or ``<= 0`` (mark ``"-"``) at every
+#: real map of the orbit, although each component takes both signs there and no two of them form
+#: a pair of :data:`ORBIT_PAIR_SIGNS`.
+ORBIT_TRIPLE_SIGNS: dict[str, tuple[tuple[tuple[Component, Component, Component], str], ...]] = (
+    _triple_table()
+)
+
+
+def excluded_orbits(
+    ev: InvariantEvaluator, orbits: Iterable[str] = ORBIT_IDS_REAL
+) -> dict[str, str]:
+    """
+    Those of the real ``orbits`` that contain no map of the perturbation box, with the reason.
+
+    A component of a test whose absolute value exceeds its bound (margin > 1)
+    has the same sign at every point of the box.  An orbit is excluded if such
+    a component vanishes on the orbit or has the opposite sign there
+    (:data:`ORBIT_SIGNS`), or if two or three such components have signs whose
+    product has the opposite sign of the product on the orbit
+    (:data:`ORBIT_PAIR_SIGNS`, :data:`ORBIT_TRIPLE_SIGNS`).  Only the tests that occur in
+    these tables for the given orbits are evaluated.  The orbit of the stored
+    input is never excluded, because the stored input lies in the box.
+    """
+    wanted = set(orbits)
+    out: dict[str, str] = {}
+    for oid in ORBIT_IDS_REAL:
+        if oid in wanted:
+            reason = _single_reason(ev, oid) or _pair_reason(ev, oid) or _triple_reason(ev, oid)
+            if reason:
+                out[oid] = reason
+    return out
+
+
+def _label(name: str, j: int) -> str:
+    label = COMPONENTS[name][j]
+    return f"({label})" if " " in label and not label.startswith(("det", "Psi1")) else label
+
+
+def _single_reason(ev: InvariantEvaluator, oid: str) -> str | None:
+    rules = ORBIT_SIGNS[oid]
+    for name in SIGN_TESTS:
+        rule = rules.get(name)
+        if rule is None:
+            continue
+        for j, s in enumerate(ev.outcome(name).certified_signs):
+            if s and (rule == "0" or (rule == "+" and s < 0) or (rule == "-" and s > 0)):
+                label = COMPONENTS[name][j]
+                if rule == "0":
+                    return f"{label} != 0 on the box, but {label} = 0 on {oid}"
+                box, orbit = ("> 0", "<= 0") if s > 0 else ("< 0", ">= 0")
+                return f"{label} {box} on the box, but {label} {orbit} on {oid}"
+    return None
+
+
+def _triple_reason(ev: InvariantEvaluator, oid: str) -> str | None:
+    for components, mark in ORBIT_TRIPLE_SIGNS[oid]:
+        signs = [ev.outcome(name).certified_signs[j] for name, j in components]
+        if signs[0] * signs[1] * signs[2] == (-1 if mark == "+" else 1):
+            on_box = ", ".join(
+                f"{COMPONENTS[name][j]} {'>' if s > 0 else '<'} 0"
+                for (name, j), s in zip(components, signs, strict=True)
+            )
+            product = "*".join(_label(name, j) for name, j in components)
+            return f"{on_box} on the box, but {product} {'>=' if mark == '+' else '<='} 0 on {oid}"
+    return None
+
+
+def _pair_reason(ev: InvariantEvaluator, oid: str) -> str | None:
+    for (n1, j1), (n2, j2), mark in ORBIT_PAIR_SIGNS[oid]:
+        s1 = ev.outcome(n1).certified_signs[j1]
+        s2 = ev.outcome(n2).certified_signs[j2]
+        if s1 * s2 == (-1 if mark == "+" else 1):
+            first, second = COMPONENTS[n1][j1], COMPONENTS[n2][j2]
+            product = f"{_label(n1, j1)}*{_label(n2, j2)} {'>=' if mark == '+' else '<='} 0"
+            return (
+                f"{first} {'>' if s1 > 0 else '<'} 0 and {second} {'>' if s2 > 0 else '<'} 0 "
+                f"on the box, but {product} on {oid}"
+            )
+    return None
+
+
 # ------------------------------ tree evaluations ------------------------------
 
 
@@ -814,7 +1421,7 @@ def evaluate_tree(
 
     candidates: set[tuple[str, str]] = {exact, at_tol}
     if borderline or undecided_signs:
-        candidates |= _explore(ev, tree)
+        candidates |= explore_tree(ev, tree)
 
     return TreeEvaluation(
         exact=exact,
@@ -826,11 +1433,16 @@ def evaluate_tree(
     )
 
 
-def _explore(
+def explore_tree(
     ev: _Evaluator,
     tree: Callable[[Nonzero, Sign], tuple[str, str]],
+    undecided: tuple[str, ...] = (),
 ) -> set[tuple[str, str]]:
-    """All leaves reachable by resolving every undecided test both ways."""
+    """
+    All leaves reachable by resolving every undecided test both ways.
+
+    The tests named in ``undecided`` are resolved both ways whatever their status.
+    """
     leaves: set[tuple[str, str]] = set()
     stack: list[dict[tuple[str, str], int]] = [{}]
     while stack:
@@ -838,7 +1450,7 @@ def _explore(
 
         def nonzero(name: str, choice: dict[tuple[str, str], int] = choice) -> bool:
             out = ev.outcome(name)
-            if out.status is not Status.BORDERLINE:
+            if out.status is not Status.BORDERLINE and name not in undecided:
                 return out.status is Status.NONZERO
             key = (name, "zero?")
             if key not in choice:
@@ -961,6 +1573,12 @@ def _short(value: object, limit: int = 40) -> str:
 
 
 __all__ = [
+    "COMPONENTS",
+    "CRITICAL_SET_TYPES",
+    "ORBIT_PAIR_SIGNS",
+    "ORBIT_SIGNS",
+    "ORBIT_TRIPLE_SIGNS",
+    "SIGN_TESTS",
     "TEST_DESCRIPTIONS",
     "ConicEvaluator",
     "InvariantEvaluator",
@@ -971,6 +1589,7 @@ __all__ = [
     "conic_tree",
     "evaluate_tree",
     "exact_ratios",
+    "excluded_orbits",
     "finite_floats",
     "orbit_tree",
     "ratio_to_float",

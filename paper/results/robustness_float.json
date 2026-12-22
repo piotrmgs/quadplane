@@ -1,10 +1,10 @@
 {
   "script": "robustness_float.py",
   "environment": {
-    "quadplane": "1.1.0",
+    "quadplane": "1.1.1",
     "python": "3.13.18",
     "sympy": "1.14.0",
-    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
     "machine": "x86_64"
   },
   "seed": 20261130,
@@ -523,13 +523,13 @@
         "A",
         "A",
         "A",
-        "A",
-        "A",
-        "A",
-        "A",
-        "A",
-        "A",
-        "A",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
+        "uncertain",
         "uncertain",
         "uncertain",
         "uncertain",
@@ -561,13 +561,13 @@
         "B",
         "B"
       ],
-      "smallest_eps_with_A": 1e-06,
+      "smallest_eps_with_A": 0.0002,
       "largest_eps_with_B": 2e-08,
       "uncertain_from_to": [
         5e-08,
-        5e-07
+        0.0001
       ],
-      "uncertain_values": 4,
+      "uncertain_values": 11,
       "other": []
     },
     {
@@ -1095,9 +1095,9 @@
         "uncertain",
         "uncertain",
         "uncertain",
-        "B",
-        "B",
-        "B",
+        "uncertain",
+        "uncertain",
+        "uncertain",
         "B",
         "B",
         "B",
@@ -1122,12 +1122,12 @@
         "B"
       ],
       "smallest_eps_with_A": 5e-07,
-      "largest_eps_with_B": 1e-08,
+      "largest_eps_with_B": 1e-09,
       "uncertain_from_to": [
-        2e-08,
+        2e-09,
         2e-07
       ],
-      "uncertain_values": 4,
+      "uncertain_values": 7,
       "other": []
     },
     {
@@ -1751,25 +1751,22 @@
         "unperturbed": 18
       },
       "1e-09": {
-        "uncertain": 95,
-        "other": 5,
-        "other:f3": 5,
-        "other:f3:corners_examined": 5,
-        "other:f3:sign_change_found": 3
+        "uncertain": 99,
+        "other": 1,
+        "other:f3": 1,
+        "other:f3:corners_examined": 1,
+        "other:f3:sign_change_found": 1,
+        "other:f3:taylor_bound_excludes_f3": 0
       },
       "1e-08": {
-        "uncertain": 36,
-        "perturbed": 58,
-        "perturbed_generic": 58,
-        "other": 6,
-        "other:f3": 6,
-        "other:f3:corners_examined": 6,
-        "other:f3:sign_change_found": 5
+        "uncertain": 33,
+        "perturbed": 67,
+        "perturbed_generic": 67
       },
       "1e-07": {
-        "perturbed": 96,
-        "perturbed_generic": 96,
-        "uncertain": 4
+        "perturbed": 97,
+        "perturbed_generic": 97,
+        "uncertain": 3
       },
       "1e-06": {
         "perturbed": 100,
@@ -1823,21 +1820,16 @@
         "unperturbed": 27
       },
       "1e-09": {
-        "uncertain": 99,
-        "other": 1,
-        "other:f3": 1,
-        "other:f3:corners_examined": 1,
-        "other:f3:sign_change_found": 0
+        "uncertain": 100
       },
       "1e-08": {
-        "uncertain": 21,
-        "perturbed": 79,
-        "perturbed_generic": 79
+        "perturbed": 87,
+        "perturbed_generic": 87,
+        "uncertain": 13
       },
       "1e-07": {
-        "perturbed": 98,
-        "perturbed_generic": 98,
-        "uncertain": 2
+        "perturbed": 100,
+        "perturbed_generic": 100
       },
       "1e-06": {
         "perturbed": 100,
@@ -1960,18 +1952,19 @@
         "uncertain": 100
       },
       "1e-08": {
-        "uncertain": 40,
-        "perturbed": 55,
-        "perturbed_generic": 55,
-        "other": 5,
-        "other:f3": 5,
-        "other:f3:corners_examined": 5,
-        "other:f3:sign_change_found": 2
+        "perturbed": 67,
+        "perturbed_generic": 67,
+        "uncertain": 32,
+        "other": 1,
+        "other:f3": 1,
+        "other:f3:corners_examined": 1,
+        "other:f3:sign_change_found": 1,
+        "other:f3:taylor_bound_excludes_f3": 0
       },
       "1e-07": {
-        "perturbed": 93,
-        "perturbed_generic": 93,
-        "uncertain": 7
+        "perturbed": 96,
+        "perturbed_generic": 96,
+        "uncertain": 4
       },
       "1e-06": {
         "perturbed": 99,
@@ -2155,9 +2148,8 @@
         "uncertain": 85
       },
       "1e-09": {
-        "uncertain": 98,
-        "other": 2,
-        "other:f5": 1,
+        "uncertain": 99,
+        "other": 1,
         "other:f2": 1,
         "other:f2:corners_examined": 1,
         "other:f2:sign_change_found": 1
@@ -2165,9 +2157,7 @@
       "1e-08": {
         "perturbed": 77,
         "perturbed_generic": 77,
-        "uncertain": 22,
-        "other": 1,
-        "other:f5": 1
+        "uncertain": 23
       },
       "1e-07": {
         "perturbed": 96,
@@ -2229,20 +2219,14 @@
         "uncertain": 100
       },
       "1e-08": {
-        "uncertain": 43,
-        "perturbed": 56,
-        "perturbed_generic": 56,
-        "other": 1,
-        "other:f3": 1,
-        "other:f3:corners_examined": 1,
-        "other:f3:sign_change_found": 1
+        "uncertain": 40,
+        "perturbed": 60,
+        "perturbed_generic": 60
       },
       "1e-07": {
-        "perturbed": 91,
-        "perturbed_generic": 91,
-        "uncertain": 8,
-        "other": 1,
-        "other:f5": 1
+        "perturbed": 92,
+        "perturbed_generic": 92,
+        "uncertain": 8
       },
       "1e-06": {
         "perturbed": 100,
@@ -2299,12 +2283,8 @@
         "uncertain": 100
       },
       "1e-08": {
-        "perturbed": 69,
-        "perturbed_generic": 69,
-        "other": 2,
-        "other:f2": 2,
-        "other:f2:corners_examined": 2,
-        "other:f2:sign_change_found": 0,
+        "perturbed": 71,
+        "perturbed_generic": 71,
         "uncertain": 29
       },
       "1e-07": {
@@ -2368,13 +2348,14 @@
         "uncertain": 100
       },
       "1e-08": {
-        "perturbed": 52,
-        "perturbed_generic": 52,
-        "uncertain": 47,
+        "perturbed": 61,
+        "perturbed_generic": 61,
+        "uncertain": 38,
         "other": 1,
         "other:f3": 1,
         "other:f3:corners_examined": 1,
-        "other:f3:sign_change_found": 1
+        "other:f3:sign_change_found": 1,
+        "other:f3:taylor_bound_excludes_f3": 0
       },
       "1e-07": {
         "perturbed": 97,
@@ -2435,13 +2416,14 @@
         "uncertain": 100
       },
       "1e-08": {
-        "uncertain": 50,
-        "perturbed": 49,
-        "perturbed_generic": 49,
+        "uncertain": 49,
+        "perturbed": 50,
+        "perturbed_generic": 50,
         "other": 1,
         "other:f3": 1,
         "other:f3:corners_examined": 1,
-        "other:f3:sign_change_found": 1
+        "other:f3:sign_change_found": 1,
+        "other:f3:taylor_bound_excludes_f3": 0
       },
       "1e-07": {
         "perturbed": 98,
@@ -2503,21 +2485,22 @@
         "uncertain": 100
       },
       "1e-08": {
-        "uncertain": 63,
-        "perturbed": 33,
-        "perturbed_generic": 33,
+        "uncertain": 55,
+        "perturbed": 41,
+        "perturbed_generic": 41,
         "other": 4,
         "other:f3": 3,
         "other:f3:corners_examined": 3,
         "other:f3:sign_change_found": 3,
+        "other:f3:taylor_bound_excludes_f3": 0,
         "other:f2": 1,
         "other:f2:corners_examined": 1,
         "other:f2:sign_change_found": 1
       },
       "1e-07": {
-        "perturbed": 91,
-        "perturbed_generic": 91,
-        "uncertain": 9
+        "perturbed": 94,
+        "perturbed_generic": 94,
+        "uncertain": 6
       },
       "1e-06": {
         "perturbed": 100,
@@ -2574,22 +2557,19 @@
         "uncertain": 100
       },
       "1e-08": {
-        "uncertain": 60,
-        "perturbed": 34,
-        "perturbed_generic": 34,
-        "other": 6,
-        "other:f3": 6,
-        "other:f3:corners_examined": 6,
-        "other:f3:sign_change_found": 4
+        "uncertain": 46,
+        "perturbed": 51,
+        "perturbed_generic": 51,
+        "other": 3,
+        "other:f3": 3,
+        "other:f3:corners_examined": 3,
+        "other:f3:sign_change_found": 3,
+        "other:f3:taylor_bound_excludes_f3": 0
       },
       "1e-07": {
-        "perturbed": 95,
-        "perturbed_generic": 95,
-        "uncertain": 4,
-        "other": 1,
-        "other:f3": 1,
-        "other:f3:corners_examined": 1,
-        "other:f3:sign_change_found": 0
+        "perturbed": 97,
+        "perturbed_generic": 97,
+        "uncertain": 3
       },
       "1e-06": {
         "perturbed": 100,
@@ -2642,27 +2622,26 @@
         "uncertain": 100
       },
       "1e-09": {
-        "uncertain": 99,
-        "other": 1,
-        "other:f5": 1
+        "uncertain": 100
       },
       "1e-08": {
-        "uncertain": 70,
-        "perturbed": 28,
-        "perturbed_generic": 28,
+        "perturbed": 51,
+        "perturbed_generic": 51,
+        "uncertain": 47,
         "other": 2,
         "other:f3": 2,
         "other:f3:corners_examined": 2,
-        "other:f3:sign_change_found": 2
+        "other:f3:sign_change_found": 2,
+        "other:f3:taylor_bound_excludes_f3": 0
       },
       "1e-07": {
-        "perturbed": 96,
-        "perturbed_generic": 96,
+        "perturbed": 97,
+        "perturbed_generic": 97,
         "other": 2,
         "other:f2": 2,
         "other:f2:corners_examined": 2,
         "other:f2:sign_change_found": 2,
-        "uncertain": 2
+        "uncertain": 1
       },
       "1e-06": {
         "perturbed": 100,
@@ -2718,33 +2697,27 @@
         "uncertain": 100
       },
       "1e-08": {
-        "other": 77,
-        "other:f3": 76,
-        "other:f3:corners_examined": 76,
-        "other:f3:sign_change_found": 5,
-        "uncertain": 23,
-        "other:f5": 1
+        "uncertain": 55,
+        "perturbed": 44,
+        "perturbed_generic": 44,
+        "other": 1,
+        "other:f3": 1,
+        "other:f3:corners_examined": 1,
+        "other:f3:sign_change_found": 1,
+        "other:f3:taylor_bound_excludes_f3": 0
       },
       "1e-07": {
-        "other": 99,
-        "other:f3": 99,
-        "other:f3:corners_examined": 99,
-        "other:f3:sign_change_found": 0,
-        "uncertain": 1
+        "perturbed": 94,
+        "perturbed_generic": 94,
+        "uncertain": 6
       },
       "1e-06": {
-        "uncertain": 66,
-        "other": 30,
-        "other:f3": 30,
-        "other:f3:corners_examined": 30,
-        "other:f3:sign_change_found": 0,
-        "perturbed": 4,
-        "perturbed_generic": 4
+        "perturbed": 100,
+        "perturbed_generic": 100
       },
       "1e-05": {
-        "perturbed": 98,
-        "perturbed_generic": 98,
-        "uncertain": 2
+        "perturbed": 100,
+        "perturbed_generic": 100
       },
       "1e-04": {
         "perturbed": 99,
@@ -2793,16 +2766,17 @@
         "uncertain": 100
       },
       "1e-08": {
-        "perturbed": 42,
-        "perturbed_generic": 42,
-        "uncertain": 55,
-        "other": 3,
-        "other:f3": 2,
-        "other:f3:corners_examined": 2,
-        "other:f3:sign_change_found": 2,
+        "perturbed": 44,
+        "perturbed_generic": 44,
+        "uncertain": 54,
+        "other": 2,
         "other:f2": 1,
         "other:f2:corners_examined": 1,
-        "other:f2:sign_change_found": 1
+        "other:f2:sign_change_found": 1,
+        "other:f3": 1,
+        "other:f3:corners_examined": 1,
+        "other:f3:sign_change_found": 1,
+        "other:f3:taylor_bound_excludes_f3": 0
       },
       "1e-07": {
         "perturbed": 95,
@@ -2911,46 +2885,45 @@
       },
       "16": {
         "maps": 420,
-        "uncertain": 233,
+        "uncertain": 235,
         "correct": 185,
         "correct_certified": 62,
-        "correct_numerical": 123,
-        "numerical_smaller_orbit": 2
+        "correct_numerical": 123
       },
       "20": {
         "maps": 420,
-        "numerical_smaller_orbit": 215,
-        "uncertain": 3,
+        "uncertain": 134,
+        "numerical_complex_orbit_in_closure": 84,
         "correct": 182,
         "correct_numerical": 119,
-        "numerical_other_orbit": 20,
+        "numerical_complex_orbit_not_in_closure": 20,
         "other:f8->f9": 20,
         "correct_certified": 63
       },
       "24": {
         "maps": 420,
-        "numerical_smaller_orbit": 218,
+        "uncertain": 138,
+        "numerical_complex_orbit_in_closure": 81,
         "correct": 181,
         "correct_numerical": 121,
-        "numerical_other_orbit": 20,
+        "numerical_complex_orbit_not_in_closure": 20,
         "other:f8->f9": 20,
-        "correct_certified": 60,
-        "uncertain": 1
+        "correct_certified": 60
       },
       "28": {
         "maps": 420,
-        "numerical_smaller_orbit": 191,
-        "uncertain": 42,
+        "uncertain": 150,
+        "numerical_complex_orbit_in_closure": 83,
         "correct": 171,
         "correct_numerical": 111,
-        "numerical_other_orbit": 16,
+        "numerical_complex_orbit_not_in_closure": 16,
         "other:f8->f9": 16,
         "correct_certified": 60
       },
       "32": {
         "maps": 420,
         "uncertain": 308,
-        "numerical_smaller_orbit": 27,
+        "numerical_complex_orbit_in_closure": 27,
         "correct": 85,
         "correct_numerical": 45,
         "correct_certified": 40
@@ -2977,52 +2950,48 @@
       },
       "12": {
         "maps": 420,
-        "numerical_smaller_orbit": 95,
-        "uncertain": 63,
-        "numerical_other_orbit": 1,
-        "other:f4->f2": 1,
-        "correct": 261,
-        "correct_numerical": 221,
+        "numerical_complex_orbit_in_closure": 36,
+        "uncertain": 122,
+        "correct": 262,
+        "correct_numerical": 222,
         "correct_certified": 40
       },
       "16": {
         "maps": 420,
-        "uncertain": 261,
-        "numerical_smaller_orbit": 31,
+        "uncertain": 275,
+        "numerical_complex_orbit_in_closure": 17,
         "correct": 128,
         "correct_numerical": 96,
         "correct_certified": 32
       },
       "20": {
         "maps": 420,
-        "numerical_smaller_orbit": 289,
-        "uncertain": 30,
+        "uncertain": 257,
+        "numerical_complex_orbit_in_closure": 62,
         "correct": 101,
         "correct_numerical": 80,
         "correct_certified": 21
       },
       "24": {
         "maps": 420,
-        "numerical_smaller_orbit": 312,
-        "uncertain": 6,
+        "uncertain": 255,
+        "numerical_complex_orbit_in_closure": 64,
         "correct": 101,
         "correct_numerical": 81,
-        "numerical_other_orbit": 1,
-        "other:f8->f10": 1,
         "correct_certified": 20
       },
       "28": {
         "maps": 420,
-        "numerical_smaller_orbit": 228,
-        "uncertain": 98,
+        "uncertain": 259,
+        "numerical_complex_orbit_in_closure": 67,
         "correct": 94,
         "correct_numerical": 72,
         "correct_certified": 22
       },
       "32": {
         "maps": 420,
-        "uncertain": 260,
-        "numerical_smaller_orbit": 96,
+        "uncertain": 287,
+        "numerical_complex_orbit_in_closure": 69,
         "correct": 64,
         "correct_certified": 22,
         "correct_numerical": 42
@@ -3095,7 +3064,7 @@
   "guarantee_checks": {
     "cases": 45964,
     "exact_id_differs_from_exact_backend": 0,
-    "certified": 22383,
+    "certified": 22727,
     "certified_but_not_exact_orbit": 0
   },
   "summary_perturbation": {
@@ -3203,50 +3172,50 @@
       "1e-09": {
         "maps": 1800,
         "unperturbed_orbit": 10,
-        "uncertain": 1754,
-        "uncertain_percent": 97.4,
+        "uncertain": 1761,
+        "uncertain_percent": 97.8,
         "certified_orbit_of_perturbed_input": 27,
         "of_these_generic": 27,
-        "another_orbit_numerical": 9,
-        "another_orbit_percent": 0.5
+        "another_orbit_numerical": 2,
+        "another_orbit_percent": 0.1
       },
       "1e-08": {
         "maps": 1800,
         "unperturbed_orbit": 1,
-        "uncertain": 651,
-        "uncertain_percent": 36.2,
-        "certified_orbit_of_perturbed_input": 1039,
-        "of_these_generic": 1039,
-        "another_orbit_numerical": 109,
-        "another_orbit_percent": 6.1
+        "uncertain": 606,
+        "uncertain_percent": 33.7,
+        "certified_orbit_of_perturbed_input": 1178,
+        "of_these_generic": 1178,
+        "another_orbit_numerical": 15,
+        "another_orbit_percent": 0.8
       },
       "1e-07": {
         "maps": 1800,
         "unperturbed_orbit": 0,
-        "uncertain": 66,
-        "uncertain_percent": 3.7,
-        "certified_orbit_of_perturbed_input": 1631,
-        "of_these_generic": 1631,
-        "another_orbit_numerical": 103,
-        "another_orbit_percent": 5.7
+        "uncertain": 60,
+        "uncertain_percent": 3.3,
+        "certified_orbit_of_perturbed_input": 1738,
+        "of_these_generic": 1738,
+        "another_orbit_numerical": 2,
+        "another_orbit_percent": 0.1
       },
       "1e-06": {
         "maps": 1800,
         "unperturbed_orbit": 0,
-        "uncertain": 69,
-        "uncertain_percent": 3.8,
-        "certified_orbit_of_perturbed_input": 1701,
-        "of_these_generic": 1701,
-        "another_orbit_numerical": 30,
-        "another_orbit_percent": 1.7
+        "uncertain": 3,
+        "uncertain_percent": 0.2,
+        "certified_orbit_of_perturbed_input": 1797,
+        "of_these_generic": 1797,
+        "another_orbit_numerical": 0,
+        "another_orbit_percent": 0.0
       },
       "1e-05": {
         "maps": 1800,
         "unperturbed_orbit": 0,
-        "uncertain": 2,
-        "uncertain_percent": 0.1,
-        "certified_orbit_of_perturbed_input": 1798,
-        "of_these_generic": 1798,
+        "uncertain": 0,
+        "uncertain_percent": 0.0,
+        "certified_orbit_of_perturbed_input": 1800,
+        "of_these_generic": 1800,
         "another_orbit_numerical": 0,
         "another_orbit_percent": 0.0
       },
@@ -3292,14 +3261,15 @@
       }
     },
     "another_orbit_for_delta_1e-8_to_1e-6": {
-      "maps": 242,
-      "perturbations_of_f15": 206,
-      "perturbations_of_f15_reported_as_f3": 205,
-      "of_these_corners_examined": 205,
-      "of_these_sign_change_of_det_phi2_found": 5
+      "maps": 17,
+      "perturbations_of_f15": 1,
+      "perturbations_of_f15_reported_as_f3": 1,
+      "of_these_corners_examined": 1,
+      "of_these_sign_change_of_det_phi2_found": 1,
+      "of_these_taylor_bound_excludes_f3": 0
     },
     "maps_with_delta_ge_1e-5": 9000,
-    "not_certified_with_delta_ge_1e-5": 3
+    "not_certified_with_delta_ge_1e-5": 1
   },
   "summary_conditioning": {
     "log2_product_le_28": {
@@ -3307,7 +3277,7 @@
       "correct": 6300,
       "uncertain": 0,
       "numerical_another_orbit": 0,
-      "of_these_not_in_closure_of_correct_orbit": 0,
+      "of_these_complex_orbit_not_in_closure_of_correct_complex_orbit": 0,
       "certified_orbit_of_rounded_input": 0,
       "percent_correct_uncertain_another": [
         100,
@@ -3317,15 +3287,15 @@
     },
     "log2_product_ge_32": {
       "maps": 5040,
-      "correct": 1673,
-      "uncertain": 1605,
-      "numerical_another_orbit": 1762,
-      "of_these_not_in_closure_of_correct_orbit": 58,
+      "correct": 1674,
+      "uncertain": 2720,
+      "numerical_another_orbit": 646,
+      "of_these_complex_orbit_not_in_closure_of_correct_complex_orbit": 56,
       "certified_orbit_of_rounded_input": 0,
       "percent_correct_uncertain_another": [
         33,
-        32,
-        35
+        54,
+        13
       ]
     }
   }

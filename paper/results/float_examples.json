@@ -1,0 +1,765 @@
+{
+  "script": "float_examples.py",
+  "environment": {
+    "quadplane": "1.1.1",
+    "python": "3.13.18",
+    "sympy": "1.14.0",
+    "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "tol": "1/10000000000",
+  "band": 5,
+  "worked_example": {
+    "A": {
+      "value": "0",
+      "sigma": "2*tau",
+      "rho": "4*tau**2"
+    },
+    "B": {
+      "value": "4",
+      "sigma": "8*tau",
+      "rho": "8*tau**2"
+    },
+    "C": {
+      "value": "0",
+      "sigma": "2*tau",
+      "rho": "4*tau**2"
+    },
+    "D": {
+      "value": "0",
+      "sigma": "5*tau",
+      "rho": "6*tau**2"
+    },
+    "E": {
+      "value": "0",
+      "sigma": "5*tau",
+      "rho": "6*tau**2"
+    },
+    "F": {
+      "value": "-1",
+      "sigma": "2*tau",
+      "rho": "2*tau**2"
+    },
+    "det_phi1": {
+      "value": "-16",
+      "gradient": [
+        "-32*tau",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "-32*tau",
+        "0",
+        "0"
+      ],
+      "sigma": "64*tau",
+      "rho": "128*tau**4 + 192*tau**3 + 144*tau**2",
+      "margin_at_1e-10": 2499999999.4375,
+      "margin_reported_by_quadplane": 2499999999.4375
+    },
+    "det_phi2": {
+      "value": "32",
+      "gradient": [
+        "64*tau",
+        "0",
+        "0",
+        "0",
+        "32*tau",
+        "0",
+        "0",
+        "64*tau",
+        "32*tau",
+        "0"
+      ],
+      "sigma": "192*tau",
+      "rho": "1664*tau**6 + 4064*tau**5 + 4128*tau**4 + 2296*tau**3 + 808*tau**2",
+      "margin_at_1e-10": 1666666665.9652777,
+      "margin_reported_by_quadplane": 1666666665.9652777
+    },
+    "det_phi1_change_at_a_point": "-16*tau**4 - 64*tau**3 - 96*tau**2 - 64*tau",
+    "answer": [
+      "f1",
+      "certified"
+    ]
+  },
+  "first_order_tests": [
+    {
+      "eps": "1e-3",
+      "det_phi2_margin": 9960.119648005204,
+      "det_phi2_status": "nonzero",
+      "det_phi2_margin_taylor": 9960.119667873778,
+      "det_phi2_status_taylor": "nonzero",
+      "pair_margin": 4992511.228662249,
+      "pair_status_reported_by_quadplane": "nonzero",
+      "pair_margin_reported_by_quadplane": 4992511.228662249,
+      "pair_bound_reported_by_quadplane": "propagated",
+      "answer": [
+        "f2",
+        "certified"
+      ]
+    },
+    {
+      "eps": "1e-4",
+      "det_phi2_margin": 99.96001166700871,
+      "det_phi2_status": "nonzero",
+      "det_phi2_margin_taylor": 99.96001186687677,
+      "det_phi2_status_taylor": "nonzero",
+      "pair_margin": 499925.01079843275,
+      "pair_status_reported_by_quadplane": "nonzero",
+      "pair_margin_reported_by_quadplane": 499925.01079843275,
+      "pair_bound_reported_by_quadplane": "propagated",
+      "answer": [
+        "f2",
+        "certified"
+      ]
+    },
+    {
+      "eps": "1e-5",
+      "det_phi2_margin": 0.999959997900176,
+      "det_phi2_status": "borderline",
+      "det_phi2_margin_taylor": 0.999959999900044,
+      "det_phi2_status_taylor": "borderline",
+      "pair_margin": 49999.24996625103,
+      "pair_status_reported_by_quadplane": "nonzero",
+      "pair_margin_reported_by_quadplane": 49999.24996625103,
+      "pair_bound_reported_by_quadplane": "propagated",
+      "answer": [
+        "f2",
+        "certified"
+      ]
+    },
+    {
+      "eps": "1e-6",
+      "det_phi2_margin": 0.009999959967120208,
+      "det_phi2_status": "zero",
+      "det_phi2_margin_taylor": 0.009999959987120076,
+      "det_phi2_status_taylor": "zero",
+      "pair_margin": 4999.992495511262,
+      "pair_status_reported_by_quadplane": "nonzero",
+      "pair_margin_reported_by_quadplane": 4999.992495511262,
+      "pair_bound_reported_by_quadplane": "propagated",
+      "answer": [
+        "f2",
+        "certified"
+      ]
+    },
+    {
+      "eps": "1e-7",
+      "det_phi2_margin": 9.999995967001222e-05,
+      "det_phi2_status": "zero",
+      "det_phi2_margin_taylor": 9.999995987001208e-05,
+      "det_phi2_status_taylor": "zero",
+      "pair_margin": 499.9999245500114,
+      "pair_status_reported_by_quadplane": "nonzero",
+      "pair_margin_reported_by_quadplane": 499.9999245500114,
+      "pair_bound_reported_by_quadplane": "propagated",
+      "answer": [
+        "f2",
+        "certified"
+      ]
+    },
+    {
+      "eps": "1e-8",
+      "det_phi2_margin": 9.999999567000014e-07,
+      "det_phi2_status": "zero",
+      "det_phi2_margin_taylor": 9.999999587000014e-07,
+      "det_phi2_status_taylor": "zero",
+      "pair_margin": 49.999999205000016,
+      "pair_status_reported_by_quadplane": "nonzero",
+      "pair_margin_reported_by_quadplane": 49.999999205000016,
+      "pair_bound_reported_by_quadplane": "propagated",
+      "answer": [
+        "f2",
+        "certified"
+      ]
+    },
+    {
+      "eps": "1e-9",
+      "det_phi2_margin": 9.999999927000001e-09,
+      "det_phi2_status": "zero",
+      "det_phi2_margin_taylor": 9.999999947e-09,
+      "det_phi2_status_taylor": "zero",
+      "pair_margin": 4.999999988,
+      "pair_status_reported_by_quadplane": "borderline",
+      "pair_margin_reported_by_quadplane": 4.999999988,
+      "pair_bound_reported_by_quadplane": "propagated",
+      "answer": [
+        "f2",
+        "uncertain"
+      ]
+    },
+    {
+      "eps": "1e-10",
+      "det_phi2_margin": 9.999999963e-11,
+      "det_phi2_status": "zero",
+      "det_phi2_margin_taylor": 9.999999983e-11,
+      "det_phi2_status_taylor": "zero",
+      "pair_margin": 0.499999999475,
+      "pair_status_reported_by_quadplane": "borderline",
+      "pair_margin_reported_by_quadplane": 0.499999999475,
+      "pair_bound_reported_by_quadplane": "propagated",
+      "answer": [
+        "f2",
+        "uncertain"
+      ]
+    },
+    {
+      "eps": "1e-11",
+      "det_phi2_margin": 9.9999999666e-13,
+      "det_phi2_status": "zero",
+      "det_phi2_margin_taylor": 9.9999999866e-13,
+      "det_phi2_status_taylor": "zero",
+      "pair_margin": 0.04999999995425,
+      "pair_status_reported_by_quadplane": "zero",
+      "pair_margin_reported_by_quadplane": 0.04999999995425,
+      "pair_bound_reported_by_quadplane": "propagated",
+      "answer": [
+        "f5",
+        "numerical"
+      ]
+    },
+    {
+      "eps": "1e-12",
+      "det_phi2_margin": 9.99999996696e-15,
+      "det_phi2_status": "zero",
+      "det_phi2_margin_taylor": 9.99999998696e-15,
+      "det_phi2_status_taylor": "zero",
+      "pair_margin": 0.0049999999954925,
+      "pair_status_reported_by_quadplane": "zero",
+      "pair_margin_reported_by_quadplane": 0.0049999999954925,
+      "pair_bound_reported_by_quadplane": "propagated",
+      "answer": [
+        "f5",
+        "numerical"
+      ]
+    }
+  ],
+  "two_maps": {
+    "f1_0 map, t = 2^-13": {
+      "R": {
+        "reported": "f1_0",
+        "confidence": "certified",
+        "exact": "f1_0",
+        "candidates": [
+          "f1_0"
+        ],
+        "tests": [
+          [
+            "det_phi1",
+            "nonzero",
+            120769.97307584847,
+            "propagated"
+          ],
+          [
+            "det_phi2",
+            "nonzero",
+            9.068773725792704,
+            "taylor"
+          ]
+        ],
+        "uncertain_reasons": []
+      },
+      "C": {
+        "reported": "f1",
+        "confidence": "certified",
+        "exact": "f1",
+        "candidates": [
+          "f1"
+        ],
+        "tests": [
+          [
+            "det_phi1",
+            "nonzero",
+            120769.97307584847,
+            "propagated"
+          ],
+          [
+            "det_phi2",
+            "nonzero",
+            9.068773725792704,
+            "taylor"
+          ]
+        ],
+        "uncertain_reasons": []
+      },
+      "det_phi2_margin_with_delta": 0.021109644749546127,
+      "critical set (FLOAT)": {
+        "reported": "ellipse",
+        "exact": "ellipse",
+        "confidence": "certified"
+      },
+      "R, tol=1e-12": {
+        "reported": "f1_0",
+        "confidence": "certified",
+        "exact": "f1_0"
+      },
+      "R, tol=1e-13": {
+        "reported": "f1_0",
+        "confidence": "certified",
+        "exact": "f1_0"
+      }
+    },
+    "(x^2 + 2^-40 y, y^2)": {
+      "R": {
+        "reported": "f4",
+        "confidence": "numerical",
+        "exact": "f3",
+        "candidates": [
+          "f3",
+          "f4"
+        ],
+        "tests": [
+          [
+            "det_phi1",
+            "nonzero",
+            2499999999.4375,
+            "propagated"
+          ],
+          [
+            "det_phi2",
+            "zero",
+            0.0,
+            "propagated"
+          ],
+          [
+            "psi1_minors",
+            "zero",
+            0.009094947014529507,
+            "propagated"
+          ]
+        ],
+        "uncertain_reasons": []
+      },
+      "C": {
+        "reported": "f4",
+        "confidence": "numerical",
+        "exact": "f3",
+        "candidates": [
+          "f3",
+          "f4"
+        ],
+        "tests": [
+          [
+            "det_phi1",
+            "nonzero",
+            2499999999.4375,
+            "propagated"
+          ],
+          [
+            "det_phi2",
+            "zero",
+            0.0,
+            "propagated"
+          ],
+          [
+            "psi1_minors",
+            "zero",
+            0.009094947014529507,
+            "propagated"
+          ]
+        ],
+        "uncertain_reasons": []
+      },
+      "det_phi2_margin_with_delta": 0.0,
+      "critical set (FLOAT)": {
+        "reported": "intersecting_lines",
+        "exact": "intersecting_lines",
+        "confidence": "numerical"
+      },
+      "R, tol=1e-12": {
+        "reported": "f3",
+        "confidence": "uncertain",
+        "exact": "f3"
+      },
+      "R, tol=1e-13": {
+        "reported": "f3",
+        "confidence": "certified",
+        "exact": "f3"
+      }
+    }
+  },
+  "limits": {
+    "(x^2 - x, xy + 2^-20 y^2)": {
+      "R": {
+        "reported": "f3",
+        "confidence": "uncertain",
+        "exact": "f3",
+        "candidates": [
+          "f1",
+          "f1_0",
+          "f2",
+          "f3"
+        ],
+        "excluded": {},
+        "tests": [
+          [
+            "det_phi1",
+            "zero",
+            0.009094920992387592,
+            "propagated"
+          ],
+          [
+            "jac_quadratic",
+            "nonzero",
+            4999999999.5,
+            "propagated"
+          ],
+          [
+            "degenerate_parabola",
+            "nonzero",
+            4768.360209083065,
+            "propagated"
+          ],
+          [
+            "det_phi2",
+            "zero",
+            0.0,
+            "propagated"
+          ]
+        ],
+        "uncertain_reasons": [
+          "f2 reached at the tolerance requires det Phi2 != 0, but det_phi2 is zero"
+        ]
+      },
+      "C": {
+        "reported": "f3",
+        "confidence": "uncertain",
+        "exact": "f3",
+        "candidates": [
+          "f1",
+          "f2",
+          "f3"
+        ],
+        "excluded": {},
+        "tests": [
+          [
+            "det_phi1",
+            "zero",
+            0.009094920992387592,
+            "propagated"
+          ],
+          [
+            "jac_quadratic",
+            "nonzero",
+            4999999999.5,
+            "propagated"
+          ],
+          [
+            "degenerate_parabola",
+            "nonzero",
+            4768.360209083065,
+            "propagated"
+          ],
+          [
+            "det_phi2",
+            "zero",
+            0.0,
+            "propagated"
+          ]
+        ],
+        "uncertain_reasons": [
+          "f2 reached at the tolerance requires det Phi2 != 0, but det_phi2 is zero"
+        ]
+      },
+      "det_phi1": "-1/68719476736",
+      "det_phi2": "0",
+      "pair": [
+        "1/262144",
+        "1/137438953472"
+      ],
+      "critical set (FLOAT)": [
+        "intersecting_lines",
+        "uncertain",
+        "intersecting_lines"
+      ]
+    },
+    "(x, x^2 + 2^-k xy)": {
+      "8": [
+        "f8",
+        "certified",
+        "f8"
+      ],
+      "9": [
+        "f8",
+        "certified",
+        "f8"
+      ],
+      "10": [
+        "f8",
+        "certified",
+        "f8"
+      ],
+      "11": [
+        "f8",
+        "certified",
+        "f8"
+      ],
+      "12": [
+        "f8",
+        "certified",
+        "f8"
+      ],
+      "13": [
+        "f8",
+        "certified",
+        "f8"
+      ],
+      "14": [
+        "f8",
+        "certified",
+        "f8"
+      ],
+      "15": [
+        "f8",
+        "uncertain",
+        "f8"
+      ],
+      "16": [
+        "f8",
+        "uncertain",
+        "f8"
+      ],
+      "17": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "18": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "19": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "20": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "21": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "22": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "23": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "24": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "25": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "26": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "27": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "28": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "29": [
+        "f9",
+        "numerical",
+        "f8"
+      ],
+      "30": [
+        "f9",
+        "uncertain",
+        "f8"
+      ],
+      "31": [
+        "f9",
+        "uncertain",
+        "f8"
+      ],
+      "32": [
+        "f9",
+        "uncertain",
+        "f8"
+      ],
+      "33": [
+        "f9",
+        "uncertain",
+        "f8"
+      ],
+      "34": [
+        "f11",
+        "numerical",
+        "f8"
+      ],
+      "35": [
+        "f11",
+        "numerical",
+        "f8"
+      ],
+      "36": [
+        "f11",
+        "numerical",
+        "f8"
+      ],
+      "37": [
+        "f11",
+        "numerical",
+        "f8"
+      ],
+      "38": [
+        "f11",
+        "numerical",
+        "f8"
+      ],
+      "39": [
+        "f11",
+        "numerical",
+        "f8"
+      ],
+      "40": [
+        "f11",
+        "numerical",
+        "f8"
+      ],
+      "41": [
+        "f11",
+        "numerical",
+        "f8"
+      ]
+    },
+    "map of f1_0 near f8": {
+      "g": [
+        1.1999999986961485,
+        -3.099999999866954,
+        1.250000001047738,
+        1.750000000776102,
+        -2.4583333305393658,
+        -0.7083333326089714
+      ],
+      "h": [
+        2.3999999983701854,
+        -6.200000000724362,
+        2.500000001117587,
+        3.4999999995860787,
+        -4.916666666666667,
+        0.8500000007982765
+      ],
+      "signs_fixed_on_the_box": {
+        "D": -1,
+        "b1 d2 - b2 d1": 1,
+        "c1 e2 - c2 e1": -1
+      },
+      "relation_on_f8_verified": true,
+      "band 1": {
+        "reported": "f8",
+        "confidence": "numerical",
+        "exact": "f1_0",
+        "candidates": [
+          "f1_0",
+          "f8"
+        ],
+        "excluded": {},
+        "tests": [
+          [
+            "det_phi1",
+            "zero",
+            0.04213097210772743,
+            "propagated"
+          ],
+          [
+            "jac_quadratic",
+            "zero",
+            0.7915318793002446,
+            "propagated"
+          ],
+          [
+            "jac_linear",
+            "nonzero",
+            1.142900893942778,
+            "propagated"
+          ],
+          [
+            "disc_quadratic",
+            "nonzero",
+            727822581.2367085,
+            "propagated"
+          ],
+          [
+            "null_direction",
+            "zero",
+            0.11880755096593587,
+            "propagated"
+          ]
+        ],
+        "uncertain_reasons": []
+      },
+      "band 5": {
+        "reported": "f5",
+        "confidence": "uncertain",
+        "exact": "f1_0",
+        "candidates": [
+          "f1_0",
+          "f5",
+          "f7",
+          "f8"
+        ],
+        "excluded": {
+          "f6": "Psi1 minor 124 != 0 on the box, but Psi1 minor 124 = 0 on f6",
+          "f10": "Psi1 minor 124 != 0 on the box, but Psi1 minor 124 = 0 on f10",
+          "f11": "Psi1 minor 124 != 0 on the box, but Psi1 minor 124 = 0 on f11",
+          "f13": "Psi1 minor 124 != 0 on the box, but Psi1 minor 124 = 0 on f13"
+        },
+        "tests": [
+          [
+            "det_phi1",
+            "zero",
+            0.04213097210772743,
+            "propagated"
+          ],
+          [
+            "jac_quadratic",
+            "borderline",
+            0.7915318793002446,
+            "propagated"
+          ],
+          [
+            "degenerate_parabola",
+            "zero",
+            0.11037394346893876,
+            "propagated"
+          ],
+          [
+            "psi1_minors",
+            "borderline",
+            1.655978693281992,
+            "propagated"
+          ]
+        ],
+        "uncertain_reasons": [
+          "jac_quadratic: margin inside the uncertainty band",
+          "psi1_minors: margin inside the uncertainty band"
+        ]
+      }
+    }
+  }
+}

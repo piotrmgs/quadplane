@@ -16,8 +16,9 @@ reproducible answer to "which map is this, up to coordinates?".
 
 - Two modes: `EXACT` (rational coefficients, rational arithmetic) and `FLOAT` (floating-point
   coefficients, with a statement of how reliable the answer is).
-- Pure Python (3.10 or newer, tested with 3.10 to 3.14), no compiled code. `FLOAT` mode has no
-  dependencies; `EXACT` mode and the critical values need [SymPy](https://www.sympy.org).
+- Pure Python (3.10 or newer; tested with CPython 3.10 to 3.14 on Linux and 3.13 on Windows), no
+  compiled code. `FLOAT` mode has no dependencies; `EXACT` mode and the critical values need
+  [SymPy](https://www.sympy.org).
 
 ## Installation
 
@@ -113,7 +114,7 @@ More examples are in [`examples/`](examples) and in the [user guide](docs/user_g
 | `orbit_id_real`, `orbit_id_complex` | the reported orbit over R and over C (`best_orbit_id()` returns the real one when `field=Field.REAL`) |
 | `confidence` | how the answer was obtained: `exact`, `certified`, `numerical` or `uncertain` (see below) |
 | `exact_orbit_id_real`, `exact_orbit_id_complex` | the orbit of the stored input: rational coefficients as given, floats as the binary numbers they are |
-| `candidates` | all orbits compatible with the tests when the answer is `numerical` or `uncertain` |
+| `candidates` | the orbits compatible with the tests when the answer is `numerical` or `uncertain` (orbits excluded by the certified signs are not listed) |
 | `certificate` | the invariants behind the decision (Jacobian, the matrices Φ1, Φ2, Ψ1, their determinants and ranks) |
 | `diagnostics` | the individual tests with their margins |
 
@@ -168,9 +169,9 @@ coefficients of relative size `tol` (default `1e-10`):
 
 | `confidence` | meaning |
 |---|---|
-| `certified` | The reported orbit is the orbit of the stored input, and no step of the decision is sensitive to perturbations up to `tol`. For the two open orbits `f1`, `f1_0` this means: every map whose coefficients differ from the input by at most `tol` (relative to the largest coefficient of the same component) lies in the same orbit. |
-| `numerical` | The stored input lies in `exact_orbit_id_*`, but the quantities that distinguish it from a more special orbit are below their perturbation bounds, so the tests cannot tell the two apart at this tolerance. The more special orbit is reported. Typical cause: coefficients of a special map that were rounded or computed in floating point. It is not a proof that a map of the reported orbit lies within the tolerance. |
-| `uncertain` | At least one quantity is too close to its threshold to decide between the two cases; `candidates` lists the possibilities. |
+| `certified` | The reported orbit is the orbit of the stored input, and no step of the decision is sensitive to perturbations up to `tol`. For the two open orbits `f1`, `f1_0` this means: every map whose coefficients differ from the input by at most `tol` (relative to the largest coefficient of the same component) lies in the same orbit. It is a statement about the stored numbers and this neighbourhood, not about a map that they approximate, and no transformation `L`, `R` is computed. |
+| `numerical` | The stored input lies in `exact_orbit_id_*`, but the quantities that distinguish it from another orbit are below their perturbation bounds, so the tests cannot tell the two apart at this tolerance. This other orbit is reported: in most cases a more special one, in some cases one of the same dimension (`f9` for an input in `f8`). Typical cause: coefficients of a special map that were rounded or computed in floating point. It is not a proof that a map of the reported orbit lies within the tolerance, nor that a map which the input approximates lies in it. |
+| `uncertain` | At least one quantity is too close to its threshold to decide between the two cases, or the tests lead to an orbit that does not fit them; only in this second case is the orbit of the stored input reported instead. Examples of the second case: `f3`, whose real maps have `det Φ1 < 0`, when `det Φ1 > 0` on all perturbed maps; `f2`, whose maps have `det Φ2 ≠ 0`, when `det Φ2` is judged zero. `candidates` lists the orbits compatible with the tests; it can consist of the orbit of the stored input alone, which is not `certified` then, because the tests did not lead to it by themselves. |
 
 ```python
 # (x^2 + eps*y, y^2 + eps*x) is in f1 for eps != 0 and equals the normal form f4 for eps = 0.
@@ -194,7 +195,7 @@ from quadplane import critical_type, critical_values
 
 print(critical_type(f))  # type of the critical set {J(f) = 0}, a conic
 
-cv = critical_values(f)  # closure of f(critical set), in target coordinates (u, v)
+cv = critical_values(f)  # Zariski closure of f(critical set), in target coordinates (u, v)
 print(cv.kind.value, cv.degree)
 print(cv.generators[0].as_expr())
 print(len(cv.singularities))
@@ -215,8 +216,9 @@ polynomials in `(u, v)`, together with its factorization, singular points and is
 `mode=Mode.EXACT` is given. `critical_values`, `discriminant` and `critical_analyze` return exact
 objects (polynomials, lines) and use `Mode.EXACT`: they need SymPy and rational coefficients (`int`,
 `Fraction`, `Decimal`; a decimal number `c` can be converted with `Fraction(str(c))`).
-`critical_analyze(f, mode=Mode.FLOAT)` gives the type of the critical set of a map with
-floating-point coefficients.
+`critical_analyze(f, mode=Mode.FLOAT)` and `critical_type(f)` give, for a map with floating-point
+coefficients, the type of the critical set of the orbit that `classify(f)` reports, with the same
+confidence.
 
 ## Limitations
 
@@ -226,14 +228,17 @@ floating-point coefficients.
   and also accept SymPy expressions, for example the coefficients of a family of maps with
   parameters (see the [user guide](docs/user_guide.md)).
 - The affine maps `L` and `R` that bring a map to its normal form are not computed.
-- Critical values and discriminant are given by polynomial equations, i.e. as Zariski closures. Over
-  the reals the actual set of critical values can be smaller than the real zero set of these
-  equations (for `(x^2, y^2)` it consists of two half-lines, the equation `uv = 0` describes two lines).
+- Critical values and discriminant are returned as ideals of polynomials, computed exactly; their
+  zero sets are Zariski closures. Over the reals the actual set of critical values can be smaller
+  than the real zero set of these equations (for `(x^2, y^2)` it consists of two half-lines, the
+  equation `uv = 0` describes two lines); a semialgebraic description of it is not computed.
 - In `FLOAT` mode the statements `certified` and `exact_orbit_id_*` concern the stored input. For a
   `float` this is the binary number in the computer, which may differ from the number you typed
   (`0.1` is not 1/10; write `Fraction("0.1")` or `Decimal("0.1")` for the exact decimal). A `numerical`
-  answer says that the tests cannot distinguish the input from a more special orbit at the given
-  tolerance; it is not a proof that a map of that orbit lies within the tolerance.
+  answer says that the tests cannot distinguish the input from the reported orbit at the given
+  tolerance; it is not a proof that a map of that orbit lies within the tolerance, and it does not
+  identify the orbit of a map that the input approximates (see
+  [docs/float_mode.md](docs/float_mode.md), "What is guaranteed").
 - The tolerance is measured in the given source coordinates `(x, y)`. Multiplying `g` or `h` by a
   power of two (for rational coefficients: by any nonzero rational) changes nothing in the result, but rescaling `x` or `y` can change the reported orbit
   and its confidence (`exact_orbit_id_*` stays the same whenever the rescaled coefficients are stored
@@ -253,18 +258,25 @@ floating-point coefficients.
   quadplane
 - [CHANGELOG.md](CHANGELOG.md)
 
-## Tests and development
+## Tests and reproducibility
 
 ```bash
+git clone https://github.com/piotrmgs/quadplane
+cd quadplane
+git checkout v1.1.1                       # the version described in the article
 python -m pip install -e ".[exact,dev]"
-pytest                 # test suite; also runs every code block of this README and of docs/
-ruff check .           # lint
-ruff format --check .  # formatting
-mypy                   # static types of src/quadplane
+python -m pytest                          # test suite; also runs every code block of this README and of docs/
+ruff check .                              # lint
+ruff format --check .                     # formatting
+mypy                                      # static types of src/quadplane
 ```
 
 `pytest` also works without installing the package (from the repository root), and without SymPy;
-the tests that need SymPy are then skipped.
+the tests that need SymPy are then skipped. The test suite runs in continuous integration on Linux
+with CPython 3.10 to 3.14, on Windows with CPython 3.13 and on Linux without SymPy
+([.github/workflows/ci.yml](.github/workflows/ci.yml)). The numbers, tables and figures of the
+article are regenerated by the scripts in [paper/](paper); [paper/README.md](paper/README.md) gives
+the commands, their run times and the software versions of the reference run.
 
 ## How to cite
 

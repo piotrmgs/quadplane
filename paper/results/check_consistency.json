@@ -1,0 +1,1381 @@
+{
+  "script": "check_consistency.py",
+  "environment": {
+    "quadplane": "1.1.1",
+    "python": "3.13.18",
+    "sympy": "1.14.0",
+    "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+    "machine": "x86_64"
+  },
+  "seed": 20261221,
+  "maps_per_orbit": 2000,
+  "tolerance": "1/10000000000",
+  "relations": {
+    "f1": {
+      "sets_of_2": {
+        "sets": 741,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 9139,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 82251,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "components_with_both_signs": 39,
+      "table_relations_not_found": 0
+    },
+    "f1_0": {
+      "sets_of_2": {
+        "sets": 666,
+        "relations_found": 6,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 7770,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 66045,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "components_with_both_signs": 37,
+      "table_relations_not_found": 0
+    },
+    "f2": {
+      "sets_of_2": {
+        "sets": 666,
+        "relations_found": 6,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 7770,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 66045,
+        "relations_found": 4,
+        "of_these_not_in_the_tables": 4
+      },
+      "components_with_both_signs": 37,
+      "table_relations_not_found": 0
+    },
+    "f3": {
+      "sets_of_2": {
+        "sets": 666,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 7770,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 66045,
+        "relations_found": 1,
+        "of_these_not_in_the_tables": 1
+      },
+      "components_with_both_signs": 37,
+      "table_relations_not_found": 0
+    },
+    "f4": {
+      "sets_of_2": {
+        "sets": 528,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 5456,
+        "relations_found": 8,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 40920,
+        "relations_found": 22,
+        "of_these_not_in_the_tables": 22
+      },
+      "components_with_both_signs": 33,
+      "table_relations_not_found": 0
+    },
+    "f4_0": {
+      "sets_of_2": {
+        "sets": 465,
+        "relations_found": 14,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 4495,
+        "relations_found": 48,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 31465,
+        "relations_found": 36,
+        "of_these_not_in_the_tables": 36
+      },
+      "components_with_both_signs": 31,
+      "table_relations_not_found": 0
+    },
+    "f5": {
+      "sets_of_2": {
+        "sets": 465,
+        "relations_found": 3,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 4495,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 31465,
+        "relations_found": 12,
+        "of_these_not_in_the_tables": 12
+      },
+      "components_with_both_signs": 31,
+      "table_relations_not_found": 0
+    },
+    "f6": {
+      "sets_of_2": {
+        "sets": 351,
+        "relations_found": 10,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 2925,
+        "relations_found": 32,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 17550,
+        "relations_found": 20,
+        "of_these_not_in_the_tables": 20
+      },
+      "components_with_both_signs": 27,
+      "table_relations_not_found": 0
+    },
+    "f7": {
+      "sets_of_2": {
+        "sets": 406,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 3654,
+        "relations_found": 12,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 23751,
+        "relations_found": 36,
+        "of_these_not_in_the_tables": 36
+      },
+      "components_with_both_signs": 29,
+      "table_relations_not_found": 0
+    },
+    "f7_0": {
+      "sets_of_2": {
+        "sets": 406,
+        "relations_found": 8,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 3654,
+        "relations_found": 28,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 23751,
+        "relations_found": 68,
+        "of_these_not_in_the_tables": 68
+      },
+      "components_with_both_signs": 29,
+      "table_relations_not_found": 0
+    },
+    "f8": {
+      "sets_of_2": {
+        "sets": 351,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 2925,
+        "relations_found": 12,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 17550,
+        "relations_found": 36,
+        "of_these_not_in_the_tables": 36
+      },
+      "components_with_both_signs": 27,
+      "table_relations_not_found": 0
+    },
+    "f9": {
+      "sets_of_2": {
+        "sets": 253,
+        "relations_found": 4,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 1771,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 8855,
+        "relations_found": 51,
+        "of_these_not_in_the_tables": 51
+      },
+      "components_with_both_signs": 23,
+      "table_relations_not_found": 0
+    },
+    "f10": {
+      "sets_of_2": {
+        "sets": 210,
+        "relations_found": 10,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 1330,
+        "relations_found": 12,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 5985,
+        "relations_found": 92,
+        "of_these_not_in_the_tables": 92
+      },
+      "components_with_both_signs": 21,
+      "table_relations_not_found": 0
+    },
+    "f11": {
+      "sets_of_2": {
+        "sets": 120,
+        "relations_found": 8,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 560,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 1820,
+        "relations_found": 67,
+        "of_these_not_in_the_tables": 67
+      },
+      "components_with_both_signs": 16,
+      "table_relations_not_found": 0
+    },
+    "f12": {
+      "sets_of_2": {
+        "sets": 10,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 10,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 5,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "components_with_both_signs": 5,
+      "table_relations_not_found": 0
+    },
+    "f13": {
+      "sets_of_2": {
+        "sets": 91,
+        "relations_found": 2,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 364,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 1001,
+        "relations_found": 10,
+        "of_these_not_in_the_tables": 10
+      },
+      "components_with_both_signs": 14,
+      "table_relations_not_found": 0
+    },
+    "f13_0": {
+      "sets_of_2": {
+        "sets": 91,
+        "relations_found": 4,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 364,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 1001,
+        "relations_found": 15,
+        "of_these_not_in_the_tables": 15
+      },
+      "components_with_both_signs": 14,
+      "table_relations_not_found": 0
+    },
+    "f14": {
+      "sets_of_2": {
+        "sets": 91,
+        "relations_found": 4,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 364,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 1001,
+        "relations_found": 31,
+        "of_these_not_in_the_tables": 31
+      },
+      "components_with_both_signs": 14,
+      "table_relations_not_found": 0
+    },
+    "f15": {
+      "sets_of_2": {
+        "sets": 45,
+        "relations_found": 2,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 120,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 210,
+        "relations_found": 31,
+        "of_these_not_in_the_tables": 31
+      },
+      "components_with_both_signs": 10,
+      "table_relations_not_found": 0
+    },
+    "f16": {
+      "sets_of_2": {
+        "sets": 6,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 4,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 1,
+        "relations_found": 1,
+        "of_these_not_in_the_tables": 1
+      },
+      "components_with_both_signs": 4,
+      "table_relations_not_found": 0
+    },
+    "f17": {
+      "sets_of_2": {
+        "sets": 0,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_3": {
+        "sets": 0,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "sets_of_4": {
+        "sets": 0,
+        "relations_found": 0,
+        "of_these_not_in_the_tables": 0
+      },
+      "components_with_both_signs": 0,
+      "table_relations_not_found": 0
+    }
+  },
+  "relations_not_in_the_tables": {
+    "sets_of_2": 0,
+    "sets_of_3": 0,
+    "sets_of_4": 533
+  },
+  "answers": {
+    "robustness_inputs_band_5": {
+      "counts": {
+        "changed_by_the_rule": 1703,
+        "f2_reached_with_det_phi2_zero": 253,
+        "contradicted_reported": 0,
+        "contradicted_candidate": 111,
+        "impossible_on_f8_reported": 0,
+        "impossible_on_f8_candidate": 52,
+        "answers": 45964,
+        "certified": 22727,
+        "candidates_removed": 5334,
+        "uncertain": 6755,
+        "numerical": 16482,
+        "contradicted_candidate_uncertain_4_components": 111
+      },
+      "by_orbit": {
+        "contradicted_candidate f3": 32,
+        "contradicted_candidate f4": 1,
+        "contradicted_candidate f5": 5,
+        "contradicted_candidate f7": 2,
+        "contradicted_candidate f8": 70,
+        "contradicted_candidate f9": 1
+      },
+      "examples": [
+        {
+          "input": [
+            [
+              -7.9999999998,
+              -4.0000000006,
+              -0.49999999955,
+              7.4000000005,
+              2.89999999925,
+              -4.7499999996875
+            ],
+            [
+              -11.9999999997,
+              -6.0000000009,
+              -0.749999999325,
+              13.333333334083333,
+              0.999999998875,
+              -1.3333333328645833
+            ]
+          ],
+          "answer": "orbit f7 over R (uncertain); stored input: f1; candidates: f1, f7, f7_0, f8, f9",
+          "orbit": "f8",
+          "relation": [
+            [
+              [
+                "jac_linear",
+                0
+              ],
+              [
+                "jac_linear",
+                1
+              ],
+              [
+                "mixed_minors",
+                0
+              ],
+              [
+                "mixed_minors",
+                1
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              -7.9999999999,
+              -4.0000000003,
+              -0.499999999775,
+              7.40000000025,
+              2.899999999625,
+              -4.74999999984375
+            ],
+            [
+              -11.99999999985,
+              -6.00000000045,
+              -0.7499999996625,
+              13.333333333708334,
+              0.9999999994375,
+              -1.3333333330989583
+            ]
+          ],
+          "answer": "orbit f7 over R (uncertain); stored input: f1; candidates: f1, f7, f7_0, f8, f9",
+          "orbit": "f8",
+          "relation": [
+            [
+              [
+                "jac_linear",
+                0
+              ],
+              [
+                "jac_linear",
+                1
+              ],
+              [
+                "mixed_minors",
+                0
+              ],
+              [
+                "mixed_minors",
+                1
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              -3.8000000227736206,
+              29.999999996119094,
+              -77.00000007377687,
+              -12.400000079243265,
+              89.99999995507487,
+              -28.799999924970827
+            ],
+            [
+              1.8499999571536891,
+              -16.999999996007784,
+              46.666666711622526,
+              8.80000001665844,
+              -57.99999994948186,
+              18.933333322992535
+            ]
+          ],
+          "answer": "orbit f1 over R (uncertain); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              3.0791666524629773,
+              2.5277777844915588,
+              3.012962955801353,
+              14.99999998723993,
+              1.9999999909522037,
+              20.20000000700274
+            ],
+            [
+              -2.0099999916392983,
+              1.000000010904795,
+              2.62666667252083,
+              -11.999999990614262,
+              -1.5999999962392712,
+              -16.000000008725173
+            ]
+          ],
+          "answer": "orbit f1 over R (uncertain); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              3.687499999934049,
+              -8.999999998140838,
+              -18.999999986301006,
+              0.800000010729446,
+              -0.39999998839732775,
+              -0.9600000112695123
+            ],
+            [
+              15.9875000074265,
+              -16.199999986598883,
+              3.1999999851894163,
+              3.200000000163542,
+              -1.6000000032556805,
+              -0.639999997458551
+            ]
+          ],
+          "answer": "orbit f1 over R (uncertain); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        }
+      ]
+    },
+    "robustness_inputs_band_1": {
+      "counts": {
+        "changed_by_the_rule": 2042,
+        "f2_reached_with_det_phi2_zero": 251,
+        "contradicted_reported": 32,
+        "contradicted_candidate": 4,
+        "impossible_on_f8_reported": 2,
+        "impossible_on_f8_candidate": 0,
+        "answers": 45964,
+        "certified": 24091,
+        "candidates_removed": 2103,
+        "numerical": 19679,
+        "uncertain": 2194,
+        "contradicted_reported_numerical_4_components": 32,
+        "contradicted_candidate_uncertain_4_components": 4
+      },
+      "by_orbit": {
+        "contradicted_candidate f3": 4,
+        "contradicted_reported f3": 7,
+        "contradicted_reported f5": 4,
+        "contradicted_reported f7": 1,
+        "contradicted_reported f8": 20
+      },
+      "examples": [
+        {
+          "input": [
+            [
+              3.0791666524629773,
+              2.5277777844915588,
+              3.012962955801353,
+              14.99999998723993,
+              1.9999999909522037,
+              20.20000000700274
+            ],
+            [
+              -2.0099999916392983,
+              1.000000010904795,
+              2.62666667252083,
+              -11.999999990614262,
+              -1.5999999962392712,
+              -16.000000008725173
+            ]
+          ],
+          "answer": "orbit f3 over R (numerical); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              -19.259999989883376,
+              4.740000006316152,
+              -3.5670000005586044,
+              -10.050000006460738,
+              4.334999999334406,
+              -3.0437499818361404
+            ],
+            [
+              -9.57999999336191,
+              1.619999993877852,
+              1.0289999989501868,
+              -4.650000004222758,
+              -0.6450000047969479,
+              -2.318750007329738
+            ]
+          ],
+          "answer": "orbit f3 over R (numerical); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              3.4776089280342242e-09,
+              -5.043418333579477e-09,
+              2.989111678287304e-10,
+              0.4999999993702748,
+              -6.999999997911664,
+              -3.5000000000377405
+            ],
+            [
+              -3.805014588727307e-10,
+              -4.660003282793112e-10,
+              -5.095704977902713e-10,
+              0.8541666662383653,
+              0.7083333339242142,
+              -0.8125000007471718
+            ]
+          ],
+          "answer": "orbit f1 over R (uncertain); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              5.415556425526594e-10,
+              -1.570692781519751e-10,
+              1.1303821047618593e-11,
+              0.3333333329820645,
+              1.066666667131553,
+              0.7333333327870147
+            ],
+            [
+              6.526543223419764e-09,
+              -5.930733274482435e-09,
+              -1.0048808176901332e-09,
+              -11.000000004607593,
+              3.0500000022319913,
+              0.7999999958685436
+            ]
+          ],
+          "answer": "orbit f8 over R (numerical); stored input: f1; candidates: f1, f8",
+          "orbit": "f8",
+          "relation": [
+            [
+              [
+                "jac_linear",
+                0
+              ],
+              [
+                "jac_linear",
+                1
+              ],
+              [
+                "mixed_minors",
+                0
+              ],
+              [
+                "mixed_minors",
+                1
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              -3.019453812703981e-08,
+              -1.6317317952403077e-08,
+              -1.8166559640131936e-08,
+              20.50000002090446,
+              -34.7500000064259,
+              2.4999999787780856
+            ],
+            [
+              6.539429483066699e-09,
+              6.304519174050629e-09,
+              -6.082069227064307e-09,
+              -7.450000003279422,
+              -0.7249999981680152,
+              0.5333333344102302
+            ]
+          ],
+          "answer": "orbit f3 over R (numerical); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        }
+      ]
+    },
+    "families_band_5": {
+      "counts": {
+        "changed_by_the_rule": 123,
+        "f2_reached_with_det_phi2_zero": 62,
+        "contradicted_reported": 0,
+        "contradicted_candidate": 28,
+        "impossible_on_f8_reported": 0,
+        "impossible_on_f8_candidate": 11,
+        "answers": 9600,
+        "certified": 4667,
+        "candidates_removed": 997,
+        "uncertain": 1309,
+        "numerical": 3624,
+        "contradicted_candidate_uncertain_4_components": 28
+      },
+      "by_orbit": {
+        "contradicted_candidate f3": 9,
+        "contradicted_candidate f4": 4,
+        "contradicted_candidate f7": 2,
+        "contradicted_candidate f8": 13
+      },
+      "examples": [
+        {
+          "input": [
+            [
+              2.5,
+              -16.250000002128736,
+              18.750000029802322,
+              9.375000002980233,
+              -16.24999986588955,
+              3.387499970197678
+            ],
+            [
+              -1.1250000170298986,
+              6.000000026077032,
+              -8.000000019158636,
+              -2.9999999900658927,
+              7.999999977648258,
+              -4.499999988079071
+            ]
+          ],
+          "answer": "orbit f1 over R (uncertain); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              2.5,
+              -16.249999997871264,
+              18.749999970197678,
+              9.374999997019767,
+              -16.25000013411045,
+              3.3875000298023226
+            ],
+            [
+              -1.1249999829701014,
+              5.999999973922968,
+              -7.999999980841364,
+              -3.0000000099341073,
+              8.000000022351742,
+              -4.500000011920929
+            ]
+          ],
+          "answer": "orbit f1 over R (uncertain); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              -40.83333333812299,
+              8.555555554065439,
+              -0.3888888879575663,
+              -9.399999993480742,
+              0.9999999888241291,
+              4.459999985098839
+            ],
+            [
+              -1.000000013038516,
+              1.0666666610787312,
+              -0.06666665549079577,
+              -0.11999999068677425,
+              0.12000000651925802,
+              1.0000000044703483
+            ]
+          ],
+          "answer": "orbit f1 over R (uncertain); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              10.416666674117247,
+              -6.249999991618097,
+              0.9375,
+              -25.66666666890184,
+              -3.999999997871263,
+              9.416666655490795
+            ],
+            [
+              31.24999999668863,
+              -18.749999977648258,
+              2.812499998137355,
+              -46.40000000372529,
+              18.60000000372529,
+              19.300000002328307
+            ]
+          ],
+          "answer": "orbit f1 over R (uncertain); stored input: f1; candidates: f1, f1_0, f2, f3, f4, f5, f7, f7_0, f8, f9",
+          "orbit": "f8",
+          "relation": [
+            [
+              [
+                "jac_linear",
+                0
+              ],
+              [
+                "jac_linear",
+                1
+              ],
+              [
+                "mixed_minors",
+                0
+              ],
+              [
+                "mixed_minors",
+                1
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              10.416666659216085,
+              -6.250000008381903,
+              0.9375,
+              -25.666666664431492,
+              -4.000000002128737,
+              9.416666677842537
+            ],
+            [
+              31.25000000331137,
+              -18.750000022351742,
+              2.812500001862645,
+              -46.39999999627471,
+              18.59999999627471,
+              19.299999997671694
+            ]
+          ],
+          "answer": "orbit f1 over R (uncertain); stored input: f1; candidates: f1, f1_0, f2, f3, f4, f5, f7, f7_0, f8, f9",
+          "orbit": "f8",
+          "relation": [
+            [
+              [
+                "jac_linear",
+                0
+              ],
+              [
+                "jac_linear",
+                1
+              ],
+              [
+                "mixed_minors",
+                0
+              ],
+              [
+                "mixed_minors",
+                1
+              ]
+            ],
+            1
+          ]
+        }
+      ]
+    },
+    "families_band_1": {
+      "counts": {
+        "changed_by_the_rule": 203,
+        "f2_reached_with_det_phi2_zero": 61,
+        "contradicted_reported": 5,
+        "contradicted_candidate": 2,
+        "impossible_on_f8_reported": 3,
+        "impossible_on_f8_candidate": 0,
+        "answers": 9600,
+        "certified": 5047,
+        "candidates_removed": 207,
+        "numerical": 4321,
+        "uncertain": 232,
+        "contradicted_candidate_uncertain_4_components": 2,
+        "contradicted_reported_numerical_4_components": 5
+      },
+      "by_orbit": {
+        "contradicted_candidate f3": 2,
+        "contradicted_reported f8": 5
+      },
+      "examples": [
+        {
+          "input": [
+            [
+              0.12499999790452421,
+              -0.16666666573534408,
+              0.05555555602121684,
+              -0.5,
+              0.3333333331781129,
+              -2.5
+            ],
+            [
+              0.4166666663562258,
+              -0.5555555574182007,
+              0.18518518891047547,
+              -1.066666665735344,
+              2.1111111129737563,
+              -1.1333333331470687
+            ]
+          ],
+          "answer": "orbit f1 over R (uncertain); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              0.1250000020954758,
+              -0.16666666759798923,
+              0.055555555089894265,
+              -0.5,
+              0.33333333348855376,
+              -2.5
+            ],
+            [
+              0.4166666669771075,
+              -0.5555555536929104,
+              0.18518518145989488,
+              -1.0666666675979892,
+              2.111111109248466,
+              -1.1333333335195979
+            ]
+          ],
+          "answer": "orbit f1 over R (uncertain); stored input: f1; candidates: f1, f3",
+          "orbit": "f3",
+          "relation": [
+            [
+              [
+                "psi1_minors",
+                0
+              ],
+              [
+                "psi1_minors",
+                1
+              ],
+              [
+                "psi1_minors",
+                2
+              ],
+              [
+                "psi1_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              1.1999999986961485,
+              -3.099999999866954,
+              1.250000001047738,
+              1.750000000776102,
+              -2.4583333305393658,
+              -0.7083333326089714
+            ],
+            [
+              2.3999999983701854,
+              -6.200000000724362,
+              2.500000001117587,
+              3.4999999995860787,
+              -4.916666666666667,
+              0.8500000007982765
+            ]
+          ],
+          "answer": "orbit f8 over R (numerical); stored input: f1_0; candidates: f1_0, f8",
+          "orbit": "f8",
+          "relation": [
+            [
+              [
+                "jac_linear",
+                0
+              ],
+              [
+                "jac_linear",
+                1
+              ],
+              [
+                "mixed_minors",
+                2
+              ],
+              [
+                "mixed_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              1.2000000013038516,
+              -3.100000000133046,
+              1.249999998952262,
+              1.749999999223898,
+              -2.458333336127301,
+              -0.7083333340576954
+            ],
+            [
+              2.4000000016298144,
+              -6.199999999275638,
+              2.499999998882413,
+              3.5000000004139213,
+              -4.916666666666667,
+              0.8499999992017235
+            ]
+          ],
+          "answer": "orbit f8 over R (numerical); stored input: f1_0; candidates: f1_0, f8",
+          "orbit": "f8",
+          "relation": [
+            [
+              [
+                "jac_linear",
+                0
+              ],
+              [
+                "jac_linear",
+                1
+              ],
+              [
+                "mixed_minors",
+                2
+              ],
+              [
+                "mixed_minors",
+                3
+              ]
+            ],
+            1
+          ]
+        },
+        {
+          "input": [
+            [
+              -6.790893773237865e-11,
+              -2.9103830456733704e-11,
+              2.494614039148603e-11,
+              4.0745362639427185e-10,
+              1.0000000000232832,
+              1.00000000002587
+            ],
+            [
+              -3.8805107275644936e-11,
+              2.0372681319713593e-10,
+              2.6193447411060333e-10,
+              -1.4551915228366852e-11,
+              0.12499999994825986,
+              -0.09999999994179234
+            ]
+          ],
+          "answer": "orbit f8 over R (numerical); stored input: f1; candidates: f1, f8",
+          "orbit": "f8",
+          "relation": [
+            [
+              [
+                "jac_linear",
+                0
+              ],
+              [
+                "jac_linear",
+                1
+              ],
+              [
+                "mixed_minors",
+                0
+              ],
+              [
+                "mixed_minors",
+                1
+              ]
+            ],
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "run_time_s": 254
+}
